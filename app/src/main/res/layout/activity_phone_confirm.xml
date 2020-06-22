@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.SignInAndUp.PhoneConfirmActivity">
+    <com.example.siiot_android.Util.CustomView.CustomTopTabBoth
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/phoneConfirmTopTab"
+        app:BothTabText=""/>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight = "1"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:layout_above="@+id/phoneConfirmBottom"
+        android:layout_below="@+id/phoneConfirmTopTab">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:background="@color/white"
+            android:id="@+id/phoneConfirmMiddle"
+            android:layout_height="match_parent">
+
+            <EditText
+                android:id="@+id/phoneConfirmPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="80dp"
+                android:layout_marginEnd="24dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:gravity="center_vertical"
+                android:hint="- 없이 번호 입력"
+                android:textColorHint="@color/gray200"
+                app:theme = "@style/EditTextStyle"
+                android:maxLength="12"
+                android:inputType="phone"
+                android:textSize="18sp"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textView2" />
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/spoqahansansbold"
+                android:textSize="24sp"
+                android:textColor="@color/black"
+                android:includeFontPadding="false"
+                android:text="휴대폰 본인 인증"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:includeFontPadding="false"
+                    android:text="시옷"
+                    android:textColor="@color/gray400"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/phoneConfirmTermsOfUse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:includeFontPadding="false"
+                    android:text=" 이용약관 "
+                    android:textColor="@color/gray600"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:includeFontPadding="false"
+                    android:text="및"
+                    android:textColor="@color/gray400"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/phoneConfirmPrivatePolicy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:includeFontPadding="false"
+                    android:text=" 개인정보 처리방침 "
+                    android:textColor="@color/gray600"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="24dp"
+                android:visibility="gone"
+                android:id="@+id/phoneConfirmAlertBox"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/phoneConfirmPhone">
+
+                <TextView
+                    android:id="@+id/textView6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginTop="88dp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:textColor="@color/gray400"
+                    android:text="혹시 비밀번호를 잊으셨나요?"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/phoneConfirmAlert" />
+
+                <TextView
+                    android:id="@+id/phoneConfirmFindPW"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="24dp"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:textColor="@color/gray700"
+                    android:text="비밀번호 찾기>"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView6" />
+
+                <TextView
+                    android:id="@+id/phoneConfirmAlert"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="이미 가입된 번호입니다"
+                    android:textColor="@color/alert"
+                    android:fontFamily="@font/spoqahansansregular"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/findPWAlert"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="8dp"
+                android:text="가입되지 않은 휴대폰 번호입니다"
+                android:fontFamily="@font/spoqahansansregular"
+                android:textColor="@color/alert"
+                android:visibility="gone"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/phoneConfirmPhone" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:id="@+id/phoneConfirmBottom"
+        android:background="@color/white"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+        <com.example.siiot_android.Util.CustomView.CustomBottomBtn
+            android:id="@+id/phoneConfirmGetMsg"
+            android:layout_width="match_parent"
+            android:clickable="false"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            app:bg="@drawable/gray200_roundcorner_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:text="동의 후 인증번호 받기"
+            app:textColor="@color/white" />
+    </RelativeLayout>
+</RelativeLayout>

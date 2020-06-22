@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#000000</color>
+    <color name="colorPrimaryDark">#ffffff</color>
+    <color name="colorAccent">#00C1FF</color>
+    <color name="white">#ffffff</color>
+    <color name="actionBlue">#00C1FF</color>
+    <color name="black">#000000</color>
+    <color name="gray800">#1B1D1F</color>
+    <color name="gray700">#26282B</color>
+    <color name="gray600">#454C53</color>
+    <color name="gray500">#72787F</color>
+    <color name="gray400">#9EA4AA</color>
+    <color name="gray300">#C9CDD2</color>
+    <color name="gray200">#E8EBED</color>
+    <color name="gray150">#E4ECF0</color>
+    <color name="gray100">#F7F8F9</color>
+    <color name="fontBlue">#36C6F4</color>
+    <color name="alert">#EB5757</color>
+</resources>

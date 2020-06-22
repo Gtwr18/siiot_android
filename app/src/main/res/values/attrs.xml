@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CustomBottomBtn">
+        <attr name="bg" format="reference|integer" />
+        <attr name="text" format="reference|string" />
+        <attr name="textColor" format="reference|color" />
+    </declare-styleable>
+    <declare-styleable name="CustomTopTabBack">
+        <attr name="BackTabText" format="reference|string" />
+    </declare-styleable>
+    <declare-styleable name="CustomTopTabClose">
+        <attr name="CloseTabText" format="reference|string" />
+    </declare-styleable>
+    <declare-styleable name="CustomTopTabBoth">
+        <attr name="BothTabText" format="reference|string" />
+    </declare-styleable>
+</resources>
