@@ -18,12 +18,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.SignInAndUp.ResetPWActivity"
-            android:windowSoftInputMode="adjustResize"
-            ></activity>
-        <activity android:name=".Activities.SignInAndUp.FindPWCertificationActivity"
-            android:windowSoftInputMode="adjustResize"
-            />
+        <activity android:name=".Activities.FavoriteActivity"></activity>
+        <activity
+            android:name=".Activities.SignInAndUp.ResetPWActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Activities.SignInAndUp.FindPWCertificationActivity"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".Activities.SignInAndUp.SetNickNameActivity" />
         <activity
             android:name=".Activities.SignInAndUp.SignUpPWActivity"
@@ -31,9 +32,9 @@
         <activity
             android:name=".Activities.SignInAndUp.SMSCertificationActivity"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".Activities.SignInAndUp.FindPWActivity"
-            android:windowSoftInputMode="adjustResize"
-            />
+        <activity
+            android:name=".Activities.SignInAndUp.FindPWActivity"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".Activities.SignInAndUp.LoginActivity" />
         <activity
             android:name=".Activities.SignInAndUp.PhoneConfirmActivity"
