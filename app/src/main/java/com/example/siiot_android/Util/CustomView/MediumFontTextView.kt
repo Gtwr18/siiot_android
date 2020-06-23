@@ -2,10 +2,10 @@ package com.example.siiot_android.Util.CustomView
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.widget.TextView
+import com.example.siiot_android.R
 
 class MediumFontTextView : TextView{
     private var strokeWidth = 0.75f
@@ -29,10 +29,10 @@ class MediumFontTextView : TextView{
     override fun onDraw(canvas: Canvas?) {
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = strokeWidth
-        setTextColor(Color.BLACK)
+        setTextColor(resources.getColor(R.color.gray700))
         super.onDraw(canvas)
         paint.style = Paint.Style.FILL
-        setTextColor(Color.BLACK)
+        setTextColor(resources.getColor(R.color.gray700))
         super.onDraw(canvas)
     }
 }

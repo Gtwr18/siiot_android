@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 
 object Token {
     var token : String? = null
+    var LoggedIn : Boolean = false
     var sellerRegistered : Boolean? = null
     fun retrieveInfo(context: Context){
         val prefs : SharedPreferences = context.getSharedPreferences("Pref", Context.MODE_PRIVATE)
@@ -13,6 +14,7 @@ object Token {
     }
     fun setSiiotToken(context: Context, token : String){
         this.token = token
+        LoggedIn = true
         val prefs : SharedPreferences = context.getSharedPreferences("Pref", Context.MODE_PRIVATE)
         prefs.edit().putString("siiotToken", "token $token").apply()
     }

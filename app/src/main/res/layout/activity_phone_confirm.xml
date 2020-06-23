@@ -39,7 +39,7 @@
                 android:maxLength="12"
                 android:inputType="phone"
                 android:textSize="18sp"
-                android:textColor="@color/black"
+                android:textColor="@color/gray700"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView2" />
@@ -52,7 +52,7 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:textSize="24sp"
-                android:textColor="@color/black"
+                android:textColor="@color/gray700"
                 android:includeFontPadding="false"
                 android:text="휴대폰 본인 인증"
                 app:layout_constraintStart_toStartOf="parent"

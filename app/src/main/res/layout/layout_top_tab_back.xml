@@ -23,7 +23,6 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/topTabText"
                 android:textSize="14sp"
-                android:fontFamily="@font/spoqahansansmedium"
                 android:includeFontPadding="false"
                 android:layout_gravity="center"
                 android:textColor="@color/gray700"

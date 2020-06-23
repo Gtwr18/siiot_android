@@ -31,7 +31,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:includeFontPadding="false"
                 android:text="인증 코드 입력"
-                android:textColor="@color/black"
+                android:textColor="@color/gray700"
                 android:textSize="24sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

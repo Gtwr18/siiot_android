@@ -1,7 +1,8 @@
 package com.example.siiot_android.Activities
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import com.example.siiot_android.R
 
 class FavoriteActivity : AppCompatActivity() {
 

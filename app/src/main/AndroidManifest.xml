@@ -19,6 +19,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name=".Activities.FavoriteActivity"></activity>
+        <activity android:name=".Activities.Upload.PresignedLevel.UploadPresignedActivity"></activity>
         <activity
             android:name=".Activities.SignInAndUp.ResetPWActivity"
             android:windowSoftInputMode="adjustResize" />

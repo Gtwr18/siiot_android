@@ -1,6 +1,7 @@
 package com.example.siiot_android.data.network
 
 import com.example.siiot_android.data.domain.ConfirmSMSClass
+import com.example.siiot_android.data.domain.ShoppingMallItem
 import com.example.siiot_android.data.domain.TempKeyClass
 import com.example.siiot_android.data.domain.TokenClass
 import com.google.gson.JsonObject
@@ -33,4 +34,10 @@ interface SiiotService {
 
     @HTTP(method = "POST", path = "accounts/v1/reset_pw/", hasBody = true)
     fun resetPW(@Body data : JsonObject) : retrofit2.Call<TokenClass>
+
+    @GET("api/v1/shopping_mall/")
+    fun getShoppingMallList(@Header("Authorization") token: String) : retrofit2.Call<ArrayList<ShoppingMallItem>>
+
+    @HTTP(method = "POST", path = "api/v1/shopping_mall/searching/", hasBody = true)
+    fun searchShoppingMallList(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<ArrayList<ShoppingMallItem>>
 }
