@@ -55,6 +55,10 @@ class UploadPresignedSelectMall : Fragment() {
         button.setOnClickListener {
             mallId?.let {
                 listener!!.onSelectMallBtnClick(mallId!!)
+                activity!!.supportFragmentManager.beginTransaction().let{
+                    it.setCustomAnimations(R.anim.rightin_activity, R.anim.leftout_activity)
+                    it.replace(R.id.uploadPresignFrame, UploadPresignedCheckLink()).commit()
+                }
             }
         }
         nocontent.visibility = View.GONE

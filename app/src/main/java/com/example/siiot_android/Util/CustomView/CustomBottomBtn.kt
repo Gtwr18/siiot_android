@@ -68,7 +68,7 @@ class CustomBottomBtn : ConstraintLayout{
         CustomTextView.setTextColor(Color.WHITE)
     }
     fun setColorWhite(){
-        CustomTextView.setBackgroundResource(R.drawable.white_roundcorner_5_background)
+        CustomTextView.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
         CustomTextView.setTextColor(resources.getColor(R.color.actionBlue))
     }
     fun setColorGray(){

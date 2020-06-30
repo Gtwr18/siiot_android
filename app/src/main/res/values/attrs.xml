@@ -5,6 +5,14 @@
         <attr name="text" format="reference|string" />
         <attr name="textColor" format="reference|color" />
     </declare-styleable>
+    <declare-styleable name="CustomPickerBtn">
+        <attr name="pickerBg" format="reference|integer" />
+        <attr name="pickerText" format="reference|string" />
+        <attr name="pickerTextColor" format="reference|color" />
+    </declare-styleable>
+    <declare-styleable name="CustomListItem">
+        <attr name="listItemText" format="reference|string" />
+    </declare-styleable>
     <declare-styleable name="CustomTopTabBack">
         <attr name="BackTabText" format="reference|string" />
     </declare-styleable>

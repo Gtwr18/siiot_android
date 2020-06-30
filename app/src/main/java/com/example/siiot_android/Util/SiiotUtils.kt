@@ -6,8 +6,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.Toast
 import com.example.siiot_android.R
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import java.text.DecimalFormat
 
 object SiiotUtils{
     fun goNextWithAnim(context: Activity){
@@ -41,5 +44,27 @@ object SiiotUtils{
     }
     fun makeToast(context: Context, msg : String, duration : Int = Toast.LENGTH_LONG){
         Toast.makeText(context, msg, duration).show()
+    }
+    fun changePriceFormatOnFocusLos(priceEditText: EditText){
+        priceEditText.setOnFocusChangeListener(object : View.OnFocusChangeListener{
+            override fun onFocusChange(v: View?, hasFocus: Boolean) {
+                if(!hasFocus){
+                    priceEditText.setText(DecimalFormat("###,###").format(priceEditText.text.toString().toInt()).toString() + "원")
+                }else{
+                    priceEditText.setText("")
+                }
+            }
+        })
+    }
+    fun bottomSheetDialog(context : Context, bottomSheetViewId : Int, title : String){
+        val dialog =  BottomSheetDialog(context, R.style.AppBottomSheetDialogTheme)
+        val view = (context as Activity).layoutInflater.inflate(bottomSheetViewId, null)
+
+
+
+        dialog.setContentView(view)
+        dialog.show()
+
+
     }
 }

@@ -91,7 +91,7 @@ class ResetPWActivity : AppCompatActivity() {
                     ) {
                         when(response.code()){
                             SUCCESS -> {
-                                Token.setSiiotToken(this@ResetPWActivity, response.body()!!.token)
+                                Token.setSiiotToken(this@ResetPWActivity, response.body()!!.token, response.body()!!.sellerRegistered)
                                 SiiotUtils.openActivity(this@ResetPWActivity, MainActivity::class.java)
                                 SiiotUtils.makeToast(this@ResetPWActivity,"변경한 비밀번호로 로그인되었습니다!")
                             }

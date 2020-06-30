@@ -2,16 +2,108 @@ package com.example.siiot_android.Activities.Upload.PresignedLevel
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.example.siiot_android.Activities.Upload.MainUploadLevel.UploadInfoActivity
+import com.example.siiot_android.MainActivity
 import com.example.siiot_android.R
+import com.example.siiot_android.Util.SiiotUtils
+import com.example.siiot_android.Util.Token
+import com.example.siiot_android.data.domain.tempUploadCompleted
+import com.example.siiot_android.data.network.HttpCore
+import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_upload_presign.*
+import retrofit2.Call
+import retrofit2.Response
+import java.net.SocketTimeoutException
 
 class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.OnConditionSelected,
-    UploadPresignedSelectMall.OnSelectMallBtnClick {
+    UploadPresignedSelectMall.OnSelectMallBtnClick, UploadPresignedCheckLink.OnLinkValidEvent, UploadPresignedRegister.OnRegisteredSuccess {
     var condition : Int? = null
     var mallId : Int? = null
+    var receiptImgKey : String? = null
+    var productId : Int? = null
+    var receiptImgUrl : String? = null
+    var thumbnailImg : String? = null
+    var productName : String? = null
+    var price : Int? = null
+
+    var transaction = supportFragmentManager.beginTransaction()
+
+    override fun onRegisteredSuccess() {
+        SiiotUtils.openActivity(this@UploadPresignedActivity, UploadInfoActivity::class.java){
+            putInt("productId", productId!!)
+            putString("receiptImgUrl", receiptImgUrl)
+            putString("thumbnailImg", thumbnailImg)
+            putString("productName", productName)
+            price?.let {
+                putInt("price", it)
+            }
+        }
+    }
+    override fun onLinkValidEvent(url: String) {
+        var data = JsonObject()
+        data.apply {
+            addProperty("condition", condition!!)
+            addProperty("shopping_mall", mallId!!)
+            addProperty("product_url", url)
+            if(receiptImgKey != null){
+                addProperty("receipt_image_key", receiptImgKey)
+            }
+        }
+        HttpCore.service.presignProduct(Token.token!!, data).enqueue(object : retrofit2.Callback<tempUploadCompleted>{
+            override fun onFailure(call: Call<tempUploadCompleted>, t: Throwable) {
+                t.printStackTrace()
+                if(t is SocketTimeoutException){
+                    SiiotUtils.openActivity(this@UploadPresignedActivity, UploadInfoActivity::class.java){
+                        putInt("productId", productId!!)
+                        putString("receiptImgUrl", receiptImgUrl)
+                        putString("thumbnailImg", thumbnailImg)
+                        putString("productName", productName)
+                        price?.let {
+                            putInt("price", it)
+                        }
+                    }
+                    SiiotUtils.makeToast(this@UploadPresignedActivity, "데이터를 불러오지 못했어요! 다음에는 꼭 채워드릴게요")
+                }
+            }
+
+            override fun onResponse(
+                call: Call<tempUploadCompleted>,
+                response: Response<tempUploadCompleted>
+            ) {
+                if(response.isSuccessful){
+                    val data = response.body()!!
+                    productId = data.id
+                    receiptImgUrl = data.receiptImgUrl
+                    thumbnailImg = data.crawlData.imageUrl
+                    productName = data.crawlData.name
+                    price = data.crawlData.price
+                    if(Token.sellerRegistered){
+                        SiiotUtils.openActivity(this@UploadPresignedActivity, UploadInfoActivity::class.java){
+                            putInt("productId", productId!!)
+                            putString("receiptImgUrl", receiptImgUrl)
+                            putString("thumbnailImg", thumbnailImg)
+                            putString("productName", productName)
+                            price?.let {
+                                putInt("price", it)
+                            }
+                        }
+                    }else{
+                        transaction = supportFragmentManager.beginTransaction()
+                        transaction.setCustomAnimations(R.anim.rightin_activity, R.anim.leftout_activity)
+                        transaction.replace(R.id.uploadPresignFrame, UploadPresignedRegister()).commit()
+                    }
+                }else{
+                    SiiotUtils.backToActivity(this@UploadPresignedActivity, MainActivity::class.java)
+                    SiiotUtils.makeToast(this@UploadPresignedActivity, "Bad request..")
+                }
+            }
+        })
+
+    }
 
     override fun onSelectMallBtnClick(mMallId: Int) {
         mallId = mMallId
+
     }
 
     override fun onConditionSelected(mCondition: Int) {
@@ -25,8 +117,6 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
         uploadPresignTopTab.tabCloseBtn.setOnClickListener {
             onBackPressed()
         }
-
-        val transaction = supportFragmentManager.beginTransaction()
         transaction.replace(R.id.uploadPresignFrame, UploadPresignedAlertFragment()).commit()
     }
 }

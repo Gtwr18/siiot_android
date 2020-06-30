@@ -34,7 +34,6 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:gravity="center_vertical"
                 android:hint="- 없이 번호 입력"
-                android:textColorHint="@color/gray200"
                 app:theme = "@style/EditTextStyle"
                 android:maxLength="12"
                 android:inputType="phone"

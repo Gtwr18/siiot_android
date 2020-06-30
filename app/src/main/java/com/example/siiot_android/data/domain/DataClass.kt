@@ -3,7 +3,11 @@ package com.example.siiot_android.data.domain
 import com.google.gson.annotations.SerializedName
 
 data class TokenClass(
-    @SerializedName("token") val token : String
+    @SerializedName("token") val token : String,
+    @SerializedName("seller_registered") val sellerRegistered : Boolean = false
+)
+data class CheckInfoClass(
+    @SerializedName("seller_registered") val sellerRegistered: Boolean = false
 )
 
 data class TempKeyClass(
@@ -23,4 +27,38 @@ data class ShoppingMallItem(
     @SerializedName("order") var order : Int,
     @SerializedName("is_active") var isActive : Boolean,
     var isSelected : Boolean = false
+)
+
+data class tempUploadCompleted(
+    @SerializedName("id") val id : Int,
+    @SerializedName("receipt_image_url") val receiptImgUrl : String? = null,
+    @SerializedName("crawl_data") val crawlData : CrawlData
+)
+
+data class CrawlData(
+    @SerializedName("thumbnail_image_url") val imageUrl : String?,
+    @SerializedName("product_name") val name : String?,
+    @SerializedName("int_price") val price : Int?
+)
+
+data class BankClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("bank") val bankName : String
+)
+
+data class CategoryClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("child") var child : Boolean = false
+)
+
+data class ColorClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("color") var color : String,
+    @SerializedName("color_code") var colorCode : String
+)
+
+data class SizeClass(
+    @SerializedName("id") var id : Int,
+    @SerializedName("name") var name : String
 )

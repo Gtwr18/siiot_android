@@ -87,7 +87,7 @@ class SignUpPWActivity : AppCompatActivity() {
                     ) {
                         when(response.code()){
                             SUCCESS -> {
-                                Token.setSiiotToken(this@SignUpPWActivity, response.body()!!.token)
+                                Token.setSiiotToken(this@SignUpPWActivity, response.body()!!.token, response.body()!!.sellerRegistered)
                                 SiiotUtils.openActivity(this@SignUpPWActivity, SetNickNameActivity::class.java)
                             }
                             BAD_REQUEST -> {

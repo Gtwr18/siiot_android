@@ -6,6 +6,7 @@
         <item name="colorPrimary">@color/black</item>
         <item name="colorPrimaryDark">@color/white</item>
         <item name="colorAccent">@color/black</item>
+        <item name="android:windowBackground">@color/white</item>
 
 <!--        appbar-->
         <!--notice bar-->
@@ -26,10 +27,18 @@
         <item name="colorControlActivated">@color/gray400</item>
         <item name="android:textCursorDrawable">@color/gray200</item>
         <item name="android:textColor">@color/black</item>
-        <item name="android:textColorHint">@color/gray200</item>
+        <item name="android:textColorHint">@color/gray300</item>
         <item name="android:textColorHighlight">@color/gray400</item>
     </style>
-
+<!--bottom sheet dialog-->
+    <style name="AppBottomSheetDialogTheme"
+        parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+    </style>
+    <style name="AppModalStyle"
+        parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/rounded_bottom_sheet_dialog</item>
+    </style>
 
 
 </resources>

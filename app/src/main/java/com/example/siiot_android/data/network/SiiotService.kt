@@ -1,18 +1,12 @@
 package com.example.siiot_android.data.network
 
-import com.example.siiot_android.data.domain.ConfirmSMSClass
-import com.example.siiot_android.data.domain.ShoppingMallItem
-import com.example.siiot_android.data.domain.TempKeyClass
-import com.example.siiot_android.data.domain.TokenClass
+import com.example.siiot_android.data.domain.*
 import com.google.gson.JsonObject
-import retrofit2.http.Body
-import retrofit2.http.GET
-import retrofit2.http.HTTP
-import retrofit2.http.Header
+import retrofit2.http.*
 
 interface SiiotService {
     @GET("accounts/v1/check_userinfo/")
-    fun checkUserInfo(@Header("Authorization")token : String) : retrofit2.Call<Unit>
+    fun checkUserInfo(@Header("Authorization")token : String) : retrofit2.Call<CheckInfoClass>
 
     @HTTP(method = "POST", path = "accounts/v1/login/", hasBody = true)
     fun login(@Body info : JsonObject) : retrofit2.Call<TokenClass>
@@ -40,4 +34,28 @@ interface SiiotService {
 
     @HTTP(method = "POST", path = "api/v1/shopping_mall/searching/", hasBody = true)
     fun searchShoppingMallList(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<ArrayList<ShoppingMallItem>>
+
+    @HTTP(method = "POST", path = "api/v1/product/check_url/", hasBody = true)
+    fun checkUrlValid(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<Unit>
+
+    @HTTP(method = "POST", path = "api/v1/product/", hasBody = true)
+    fun presignProduct(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<tempUploadCompleted>
+
+    @GET("api/v1/accounts/bank_list/")
+    fun getBankList(@Header("Authorization") token : String) : retrofit2.Call<ArrayList<BankClass>>
+
+    @HTTP(method = "POST", path = "api/v1/accounts/", hasBody = true)
+    fun registerSeller(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<Unit>
+
+    @GET("api/v1/category/first_category/")
+    fun getFirstCategory(@Header("Authorization") token : String) : retrofit2.Call<ArrayList<CategoryClass>>
+
+    @GET("api/v1/category/{id}/second_category/")
+    fun getSecondCategory(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<ArrayList<CategoryClass>>
+
+    @GET("api/v1/category/color/")
+    fun getColorList(@Header("Authorization") token : String) : retrofit2.Call<ArrayList<ColorClass>>
+
+    @GET("api/v1/category/{id}/size/")
+    fun getSizeList(@Header("Authorization") token : String, @Path("id") categoryId : Int) : retrofit2.Call<ArrayList<SizeClass>>
 }

@@ -113,7 +113,7 @@ class LoginActivity : AppCompatActivity() {
                         response: Response<TokenClass>
                     ) {
                         if (response.isSuccessful){
-                            Token.setSiiotToken(this@LoginActivity, response.body()!!.token)
+                            Token.setSiiotToken(this@LoginActivity, response.body()!!.token, response.body()!!.sellerRegistered)
                             SiiotUtils.openActivity(this@LoginActivity, MainActivity::class.java)
                         }else{
                             loginAlert.visibility = View.VISIBLE

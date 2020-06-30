@@ -18,8 +18,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.FavoriteActivity"></activity>
-        <activity android:name=".Activities.Upload.PresignedLevel.UploadPresignedActivity"></activity>
+        <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoSelectImageActivity"></activity>
+        <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoActivity" />
+        <activity android:name=".Activities.FavoriteActivity" />
+        <activity android:name=".Activities.Upload.PresignedLevel.UploadPresignedActivity" />
         <activity
             android:name=".Activities.SignInAndUp.ResetPWActivity"
             android:windowSoftInputMode="adjustResize" />
