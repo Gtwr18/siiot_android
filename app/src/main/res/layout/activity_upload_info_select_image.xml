@@ -7,7 +7,7 @@
     tools:context=".Activities.Upload.MainUploadLevel.UploadInfoSelectImageActivity">
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="56dp"
         android:background="@color/white"
         android:id="@+id/uploadSelectImgTop">
         <androidx.appcompat.widget.Toolbar
@@ -41,54 +41,61 @@
                 android:layout_marginEnd="4dp"/>
         </androidx.appcompat.widget.Toolbar>
     </com.google.android.material.appbar.AppBarLayout>
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/uploadSelectRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/uploadSelectImgTop">
-        <com.google.android.material.appbar.AppBarLayout
-            android:layout_width="match_parent"
-            android:background="@color/white"
-            android:id="@+id/uploadSelectImgBox"
-            android:layout_height="wrap_content">
-            <androidx.appcompat.widget.Toolbar
-                android:layout_width="match_parent"
-                android:elevation="0dp"
-                app:contentInsetLeft="0dp"
-                app:contentInsetStart="0dp"
-                app:layout_scrollFlags="scroll|enterAlways"
-                app:contentInsetStartWithNavigation="0dp"
-                android:layout_height="wrap_content">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <ScrollView
-                        android:id="@+id/imageRegion" android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:scrollbars="none"
-                        android:overScrollMode="never"
-                        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintDimensionRatio="1"
-                        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-                        <ImageView android:id="@+id/selectPreview" android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:adjustViewBounds="true"
-                            />
-                    </ScrollView>
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.appcompat.widget.Toolbar>
-        </com.google.android.material.appbar.AppBarLayout>
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/uploadSelectNSV"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="visible"
-            app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
+        android:layout_below="@id/uploadSelectImgTop"
+        />
+<!--    <androidx.coordinatorlayout.widget.CoordinatorLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_below="@+id/uploadSelectImgTop">-->
+<!--        <com.google.android.material.appbar.AppBarLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:background="@color/white"-->
+<!--            android:id="@+id/uploadSelectImgBox"-->
+<!--            android:layout_height="wrap_content">-->
+<!--            <androidx.appcompat.widget.Toolbar-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:elevation="0dp"-->
+<!--                app:contentInsetLeft="0dp"-->
+<!--                app:contentInsetStart="0dp"-->
+<!--                android:minHeight="96dp"-->
+<!--                app:layout_scrollFlags="scroll|exitUntilCollapsed"-->
+<!--                app:contentInsetStartWithNavigation="0dp"-->
+<!--                android:layout_height="wrap_content">-->
+<!--                <androidx.constraintlayout.widget.ConstraintLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content">-->
+<!--                    <ScrollView-->
+<!--                        android:id="@+id/imageRegion" android:layout_width="match_parent"-->
+<!--                        android:layout_height="0dp"-->
+<!--                        android:scrollbars="none"-->
+<!--                        android:overScrollMode="never"-->
+<!--                        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintDimensionRatio="1"-->
+<!--                        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent"-->
+<!--                        app:layout_constraintTop_toTopOf="parent">-->
+<!--                        <ImageView android:id="@+id/selectPreview" android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:adjustViewBounds="true"-->
+<!--                            />-->
+<!--                    </ScrollView>-->
+<!--                </androidx.constraintlayout.widget.ConstraintLayout>-->
+<!--            </androidx.appcompat.widget.Toolbar>-->
+<!--        </com.google.android.material.appbar.AppBarLayout>-->
+<!--        <androidx.core.widget.NestedScrollView-->
+<!--            android:id="@+id/uploadSelectNSV"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:visibility="visible"-->
+<!--            app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">-->
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/uploadSelectRecyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-        </androidx.core.widget.NestedScrollView>
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+<!--            <androidx.recyclerview.widget.RecyclerView-->
+<!--                android:id="@+id/uploadSelectRecyclerView"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="match_parent" />-->
+<!--        </androidx.core.widget.NestedScrollView>-->
+<!--    </androidx.coordinatorlayout.widget.CoordinatorLayout>-->
 
 </RelativeLayout>

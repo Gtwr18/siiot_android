@@ -18,9 +18,9 @@ object HttpCore {
 
     init {
         val okHttpClient = OkHttpClient.Builder()
-            .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(10, TimeUnit.SECONDS)
-            .writeTimeout(10, TimeUnit.SECONDS)
+            .connectTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
             .addInterceptor(HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
             .build()
         service = Retrofit.Builder()
@@ -36,7 +36,7 @@ object S3Core {
 //    private const val baseUrl = "http://15.164.101.147:8000/"
 //    private const val baseUrl = "http://1567e764.ngrok.io/"
 //    private const val baseUrl = "http://54.180.150.167/"
-    private const val baseUrl = "https://pepup-storage.s3.amazonaws.com/"
+    private const val baseUrl = "https://siiot-media-storage.s3.amazonaws.com/"
     lateinit var service : S3Service
 
     init {

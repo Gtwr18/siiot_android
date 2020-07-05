@@ -7,12 +7,10 @@ import android.os.Bundle
 import android.provider.MediaStore
 import android.text.TextUtils
 import android.view.View
-import android.widget.ScrollView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.FourRowRecyclerViewItemDecoration
 import com.example.siiot_android.Util.SelectPictureRecyclerViewAdapter
@@ -27,65 +25,49 @@ class UploadInfoSelectImageActivity : AppCompatActivity() {
     var mOffset = 0
     var onLoad:Boolean = false
     var yDelta:Float? = null
-    var onFocus = arrayListOf<Int>(0)
+//    var onFocus = arrayListOf<Int>(0)
     var selectedFiles = arrayListOf<String>()
     var mData = arrayListOf<String>()
     var floatPosition = arrayListOf<Float>()
 
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_upload_info_select_image)
+
+//        ImagePicker.create(this)
+//            .start()
 
         tedPermission()
 
         uploadSelectImgTopTab.setNavigationOnClickListener {
             onBackPressed()
         }
+
     }
-    fun fetchMedia(imageRegion : ScrollView){
+    fun fetchMedia(){
         getImageFromGallery()
         if (mAbsolutePath.size > 0) {
             getRangePets()
-            Glide.with(this@UploadInfoSelectImageActivity)
-                .load(mData.get(0))
-//                .override(resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels)
-//                .centerCrop()
-                .into(selectPreview)
-            var mAdapter = SelectPictureRecyclerViewAdapter(mData, selectedFiles, onFocus)
+//            Glide.with(this@UploadInfoSelectImageActivity)
+//                .load(mData.get(0))
+////                .override(resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels)
+////                .centerCrop()
+//                .into(selectPreview)
+            var mAdapter = SelectPictureRecyclerViewAdapter(mData, selectedFiles)
             mAdapter.setOnClickListener(object : SelectPictureRecyclerViewAdapter.OnClickListener{
                 override fun onClickListener(v: View, pos: Int) {
-                    if(onFocus.contains(pos)){
-                        if(selectedFiles.contains(mData[pos])){
-                            selectedFiles.remove(mData[pos])
-                        }else{
-                            if(selectedFiles.size<8){
-                                selectedFiles.add(mData[pos])
-                            }else{
-                                Toast.makeText(this@UploadInfoSelectImageActivity,"사진은 최대 8장 입니다.", Toast.LENGTH_LONG).show()
-                            }
-                        }
-                        mAdapter.notifyDataSetChanged()
+                    if(selectedFiles.contains(mData[pos])){
+                        selectedFiles.remove(mData[pos])
                     }else{
-                        mFilesMarginF[onFocus[0]] = imageRegion.scrollY.toFloat() / imageRegion.width.toFloat() // img 높이 저장
-                        onFocus.apply {
-                            this.clear()
-                            this.add(pos)
-                        }
-                        //load img
-                        Glide.with(this@UploadInfoSelectImageActivity)
-                            .load(mData[pos])
-                            .into(selectPreview)
-                        if(selectedFiles.size < 8){
-                            if(!selectedFiles.contains(mData[pos])){
-                                selectedFiles.add(mData[pos])
-                            }
+                        if(selectedFiles.size<8){
+                            selectedFiles.add(mData[pos])
                         }else{
                             Toast.makeText(this@UploadInfoSelectImageActivity,"사진은 최대 8장 입니다.", Toast.LENGTH_LONG).show()
                         }
-                        uploadSelectImgBox.setExpanded(true, true)
-                        mAdapter.notifyDataSetChanged()
-                        imageRegion.scrollTo(0, (mFilesMarginF[pos] * imageRegion.width).toInt())
                     }
+                    mAdapter.notifyDataSetChanged()
                 }
             })
             uploadSelectRecyclerView.adapter = mAdapter
@@ -149,20 +131,10 @@ class UploadInfoSelectImageActivity : AppCompatActivity() {
                             }
                         }
                     })
-                    fetchMedia(imageRegion)
-                    uploadSelectNextBtn.setOnClickListener{
-                        mFilesMarginF[onFocus[0]] = imageRegion.scrollY.toFloat() / imageRegion.width.toFloat() // img 높이 저장
-                        floatPosition.clear()
-                        if(selectedFiles.size == 0) {
-                            selectedFiles.add(mData[onFocus[0]])
-                        }
-                        for(i in 0 until selectedFiles.size){
-                            var pos = mData.indexOf(selectedFiles[i])
-                            floatPosition.add(mFilesMarginF[pos])
-                        }
+                    fetchMedia()
+                    uploadSelectNextBtn.setOnClickListener{1
                         val intent = Intent()
                         intent.putExtra("fileArray", selectedFiles)
-                        intent.putExtra("ratioArray", floatPosition)
                         setResult(Activity.RESULT_OK, intent)
                         finish()
                     }

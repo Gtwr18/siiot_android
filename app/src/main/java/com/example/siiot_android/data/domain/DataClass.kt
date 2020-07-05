@@ -21,11 +21,9 @@ data class ConfirmSMSClass(
 
 data class ShoppingMallItem(
     @SerializedName("id") val id : Int,
-    @SerializedName("shoppingmall_img") val mallImg : String = "https://lh3.googleusercontent.com/proxy/A3lPsBgPUnoSLTiEmHyU2dzUCsx0E0TzWSvougRM9OC1NP8AeyOrPGxJcBaKwPj-sfd9mVK4jyIUaV2dlqyUcRl1_vomEOSLo42xQeC3weTSMhB8TlYOrzyRYG0osCfNrrzCj1MV2pcxRGlGVvvgXH0UGhBksqJurfpkWLo7dXy2Ctu44cmVuh7IKAlxxASIPUgFm3Wzmv4_uliOEk87iOfqq88udFQiu3soLarWC9OfXIQa67Wl8HI2tXBokXoMNGZa4IJdPEbaC1pRACZ368NTGlLzjEJIsTD_QbOisiI0XoBfb0Lsbm1GOIgRJWzKld_b8qcgVuvhb853myXmQ2pWi3cUqQUbMg",
+    @SerializedName("image") val mallImg : String = "https://lh3.googleusercontent.com/proxy/A3lPsBgPUnoSLTiEmHyU2dzUCsx0E0TzWSvougRM9OC1NP8AeyOrPGxJcBaKwPj-sfd9mVK4jyIUaV2dlqyUcRl1_vomEOSLo42xQeC3weTSMhB8TlYOrzyRYG0osCfNrrzCj1MV2pcxRGlGVvvgXH0UGhBksqJurfpkWLo7dXy2Ctu44cmVuh7IKAlxxASIPUgFm3Wzmv4_uliOEk87iOfqq88udFQiu3soLarWC9OfXIQa67Wl8HI2tXBokXoMNGZa4IJdPEbaC1pRACZ368NTGlLzjEJIsTD_QbOisiI0XoBfb0Lsbm1GOIgRJWzKld_b8qcgVuvhb853myXmQ2pWi3cUqQUbMg",
     @SerializedName("name") val name : String,
     @SerializedName("domain") val domain : String? = null,
-    @SerializedName("order") var order : Int,
-    @SerializedName("is_active") var isActive : Boolean,
     var isSelected : Boolean = false
 )
 
@@ -61,4 +59,70 @@ data class ColorClass(
 data class SizeClass(
     @SerializedName("id") var id : Int,
     @SerializedName("name") var name : String
+)
+
+data class S3PresignedUrl(
+    @SerializedName("url") var url : String,
+    @SerializedName("image_key") var imageKey : String,
+    @SerializedName("content_type") var contentType : String,
+    @SerializedName("key") var key : String
+)
+
+
+data class ProductClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("possible_upload") val possibleUpload : Boolean,
+    @SerializedName("sold") val sold : Boolean,
+    @SerializedName("is_liked") val isLiked : Boolean,
+    @SerializedName("thumbnail_image_url") val thumbnailImageUrl : String,
+    @SerializedName("int_price") val listPrice: Int?,
+    @SerializedName("valid_url") val validUrl : Boolean,
+    @SerializedName("age") val age : String,
+    @SerializedName("views") val views : Int,
+    @SerializedName("is_receipt") val isReceipt : Boolean,
+    @SerializedName("shopping_mall") val shoppingMall : ShoppingMallItem,
+    @SerializedName("name") val name : String,
+    @SerializedName("price") val price : Int,
+    @SerializedName("discount_rate") val discountRate : Float? = null,
+    @SerializedName("free_delivery") val freeDelivery : Boolean,
+    @SerializedName("content") val description : String,
+    @SerializedName("images") val images : ArrayList<String>,
+    @SerializedName("crawled_images") val crawlImages : ArrayList<String>,
+    @SerializedName("category") val category : String,
+    @SerializedName("size") val size : String,
+    @SerializedName("color") val color : ColorClass,
+    @SerializedName("purchased_time") val purchasedTime : String,
+    @SerializedName("replies") val replies : ReplyClass?,
+    @SerializedName("product_url") val productUrl : String,
+    @SerializedName("delivery_policy") val deliveryPolicy : DeliveryClass,
+    @SerializedName("seller") val seller : SellerClass
+)
+
+data class ReplyClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("profile_img") val profileImg : String,
+    @SerializedName("age") val age : String,
+    @SerializedName("product") val productId : Int,
+    @SerializedName("text") val text : String,
+    @SerializedName("edit_possible") val editPossible : Boolean,
+    @SerializedName("answers") val answer : AnswerClass?
+)
+
+data class AnswerClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("question") val questionId : Int,
+    @SerializedName("text") val text : String,
+    @SerializedName("age") val age : String
+)
+
+data class DeliveryClass(
+    @SerializedName("general") val general : Int,
+    @SerializedName("mountain") val mountain : Int
+)
+
+data class SellerClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("profile_img") val profileImg : String,
+    @SerializedName("nickname") val name : String,
+    @SerializedName("star_rating") val rating : Float
 )

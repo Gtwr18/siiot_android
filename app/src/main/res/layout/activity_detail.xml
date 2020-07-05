@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.CommonPage.DetailActivity">
+    <include
+        android:id="@+id/detailTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/layout_top_tab_detail"/>
+
+    <include
+        layout="@layout/layout_detail_middle"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/detailTop"
+        android:layout_above="@id/detailSubmitBtn"/>
+    <com.example.siiot_android.Util.CustomView.CustomBottomBtn
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:text="구매하기"
+        app:bg="@drawable/gray200_roundcorner_background"
+        app:textColor="@color/white"
+        android:layout_alignParentBottom="true"
+        android:id="@+id/detailSubmitBtn"
+        />
+</RelativeLayout>

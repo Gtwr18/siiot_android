@@ -22,6 +22,10 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+//    compileOptions {
+//        sourceCompatibility JavaVersion.VERSION_1_8
+//        targetCompatibility JavaVersion.VERSION_1_8
+//    }
 }
 
 dependencies {
@@ -50,4 +54,8 @@ dependencies {
     implementation 'gun0912.ted:tedpermission:2.1.0'
     //bootpay
     implementation 'com.github.bootpay:client_android_java:3.2.1'
+    //image picker
+//    implementation 'com.github.esafirm.android-image-picker:imagepicker:2.3.0'
+
+    implementation 'com.theartofdev.edmodo:android-image-cropper:2.8.+'
 }

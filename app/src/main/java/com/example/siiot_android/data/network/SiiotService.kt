@@ -58,4 +58,16 @@ interface SiiotService {
 
     @GET("api/v1/category/{id}/size/")
     fun getSizeList(@Header("Authorization") token : String, @Path("id") categoryId : Int) : retrofit2.Call<ArrayList<SizeClass>>
+
+    @HTTP(method = "POST", path = "api/v1/s3/image_key_list/", hasBody = true)
+    fun getPresignedUrlList(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<ArrayList<S3PresignedUrl>>
+
+    @HTTP(method = "PUT", path = "api/v1/product/{id}/", hasBody = true)
+    fun uploadData(@Header("Authorization") token : String, @Body data : JsonObject) : retrofit2.Call<Unit>
+
+    @HTTP(method = "PUT", path = "api/v1/product/{id}/complete/", hasBody = true)
+    fun uploadDataComplete(@Header("Authorization") token : String, @Path("id") id : Int, @Body data : JsonObject) : retrofit2.Call<Unit>
+
+    @GET("api/v1/product/{id}/")
+    fun getProductDetail(@Path("id") id : Int) : retrofit2.Call<ProductClass>
 }

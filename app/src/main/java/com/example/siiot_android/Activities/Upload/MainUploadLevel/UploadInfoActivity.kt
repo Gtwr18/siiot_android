@@ -1,7 +1,17 @@
 package com.example.siiot_android.Activities.Upload.MainUploadLevel
 
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.os.Bundle
+import android.os.Handler
+import android.os.Message
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
@@ -9,6 +19,7 @@ import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -18,19 +29,32 @@ import com.example.siiot_android.R
 import com.example.siiot_android.Util.*
 import com.example.siiot_android.data.domain.CategoryClass
 import com.example.siiot_android.data.domain.ColorClass
+import com.example.siiot_android.data.domain.S3PresignedUrl
 import com.example.siiot_android.data.domain.SizeClass
 import com.example.siiot_android.data.network.HttpCore
+import com.example.siiot_android.data.network.S3Core
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_upload_info.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_bank_picker.view.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_bank_picker.view.bottomSheetListTitle
 import kotlinx.android.synthetic.main.layout_bottomsheet_category.view.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_category.view.bottomSheetListRecyclerview
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
+import java.io.OutputStream
 import java.text.DecimalFormat
+import java.util.*
+import kotlin.concurrent.thread
 
 class UploadInfoActivity : AppCompatActivity() {
+    var imgList : java.util.ArrayList<Bitmap> = arrayListOf<Bitmap>()
     var nameOK = false
     var priceOK = false
     var yearOK = false
@@ -49,6 +73,8 @@ class UploadInfoActivity : AppCompatActivity() {
     var sizeList = arrayListOf<SizeClass>()
 
     val NO_CONTENT = -1
+
+    var thumbnailImg : String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,7 +97,7 @@ class UploadInfoActivity : AppCompatActivity() {
 
         val id = intent.getIntExtra("productId", NO_CONTENT)
         val receiptImgUrl = intent.getStringExtra("receiptImgUrl")
-        val thumbnailImg = intent.getStringExtra("thumbnailImg")
+        thumbnailImg = intent.getStringExtra("thumbnailImg")
         val productName = intent.getStringExtra("productName")
         val price : Int = intent.getIntExtra("price", NO_CONTENT)
 
@@ -102,6 +128,8 @@ class UploadInfoActivity : AppCompatActivity() {
         }
 
         uploadInfoAddImgBtn.setOnClickListener {
+//
+            //insta 같은 image picker를 만들 수 있을 때 하겠다...
             val intent = Intent(this, UploadInfoSelectImageActivity::class.java)
             startActivityForResult(intent, 2000)
             overridePendingTransition(R.anim.rightin_activity, R.anim.leftout_activity)
@@ -114,15 +142,27 @@ class UploadInfoActivity : AppCompatActivity() {
         SiiotUtils.hideKeyboardOnClickOutside(uploadInfoBox, this)
         uploadInfoProductName.let {
             it.addTextChangedListener(UploadTextWatcher(it))
+            it.setOnClickListener {
+                it.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
+            }
         }
         uploadInfoProductPrice.let {
             it.addTextChangedListener(UploadTextWatcher(it))
+            it.setOnClickListener {
+                it.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
+            }
         }
         uploadInfoYear.let {
             it.addTextChangedListener(UploadTextWatcher(it))
+            it.setOnClickListener {
+                it.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
+            }
         }
         uploadInfoMonth.let {
             it.addTextChangedListener(UploadTextWatcher(it))
+            it.setOnClickListener {
+                it.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
+            }
         }
         uploadInfoCategory.setOnClickListener {
             val firstCategoryDialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)
@@ -173,8 +213,19 @@ class UploadInfoActivity : AppCompatActivity() {
                                                             it.pickerText.text = secondCategoryList[p].name
                                                             it.setColorActionBlue()
                                                         }
-                                                        selectedCategory = secondCategoryList[position].id
+                                                        selectedCategory = secondCategoryList[p].id
                                                         categoryOK = true
+                                                        if(okToSend()){
+                                                            uploadInfoSubmitBtn.apply {
+                                                                setColorActionBlue()
+                                                                isClickable = true
+                                                            }
+                                                        }else{
+                                                            uploadInfoSubmitBtn.apply {
+                                                                setColorGray()
+                                                                isClickable = false
+                                                            }
+                                                        }
                                                         firstCategoryDialog.dismiss()
                                                         secondCategoryDialog.dismiss()
                                                     }
@@ -204,6 +255,17 @@ class UploadInfoActivity : AppCompatActivity() {
                                     }
                                     selectedCategory = firstCategoryList[position].id
                                     categoryOK = true
+                                    if(okToSend()){
+                                        uploadInfoSubmitBtn.apply {
+                                            setColorActionBlue()
+                                            isClickable = true
+                                        }
+                                    }else{
+                                        uploadInfoSubmitBtn.apply {
+                                            setColorGray()
+                                            isClickable = false
+                                        }
+                                    }
                                 }
                             }
                         })
@@ -244,6 +306,17 @@ class UploadInfoActivity : AppCompatActivity() {
                                     uploadInfoColor.pickerText.text = colorList[position].color
                                     uploadInfoColor.setColorActionBlue()
                                     colorOK = true
+                                    if(okToSend()){
+                                        uploadInfoSubmitBtn.apply {
+                                            setColorActionBlue()
+                                            isClickable = true
+                                        }
+                                    }else{
+                                        uploadInfoSubmitBtn.apply {
+                                            setColorGray()
+                                            isClickable = false
+                                        }
+                                    }
                                 }
                             })
                         }
@@ -286,6 +359,17 @@ class UploadInfoActivity : AppCompatActivity() {
                                         uploadInfoSize.pickerText.text = sizeList[position].name
                                         uploadInfoSize.setColorActionBlue()
                                         sizeOK = true
+                                        if(okToSend()){
+                                            uploadInfoSubmitBtn.apply {
+                                                setColorActionBlue()
+                                                isClickable = true
+                                            }
+                                        }else{
+                                            uploadInfoSubmitBtn.apply {
+                                                setColorGray()
+                                                isClickable = false
+                                            }
+                                        }
                                     }
                                 })
                             }
@@ -328,9 +412,258 @@ class UploadInfoActivity : AppCompatActivity() {
             }
         }
 
+
+
+
+        //보내기
+
+        uploadInfoSubmitBtn.setOnClickListener {
+            @SuppressLint("HandlerLeak")
+            val mHandler = object : Handler() {
+                override fun handleMessage(msg: Message) {
+                    var urlList = msg.data.getStringArrayList("urlList")!!
+                    var sendingData = JsonObject()
+                    sendingData.apply {
+                        val imageArray = JsonArray()
+                        for (i in 0 until urlList.size) {
+                            imageArray.add(urlList[i])
+                        }
+                        add("image_key", imageArray)
+                        addProperty("name", uploadInfoProductName.text.toString())
+                        val priceStr = uploadInfoProductPrice.text.toString()
+                        if(priceStr.contains("원")){
+                            priceStr.substring(0, priceStr.length - 1).let {
+                                addProperty("price", it.replace(",", "").toInt())
+                            }
+                        }else{
+                            addProperty("price", priceStr.toInt())
+                        }
+
+
+                        addProperty("content", uploadInfoDescription.text.toString())
+                        addProperty("free_delivery", ChargeAdded)
+                        addProperty("category", selectedCategory)
+                        addProperty("size", selectedSize)
+                        addProperty("color", selectedColor)
+                        addProperty("purchased_year", uploadInfoYear.text.toString().toInt())
+                        addProperty("purchased_month", uploadInfoMonth.text.toString().toInt())
+                    }
+
+
+                    HttpCore.service.uploadDataComplete(
+                        Token.token!!,id,
+                        sendingData
+                    ).enqueue(object : retrofit2.Callback<Unit> {
+                        override fun onFailure(call: Call<Unit>, t: Throwable) {
+                            t.printStackTrace()
+                        }
+
+                        override fun onResponse(call: Call<Unit>, response: Response<Unit>) {
+                            uploadLoading.visibility = View.GONE
+                            if (response.isSuccessful) {
+                                val intent = Intent(this@UploadInfoActivity, MainActivity::class.java)
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                startActivity(intent)
+                            }
+                        }
+                    })
+                }
+            }
+            if(okToSend()&&(imgList.size>=1)){
+                uploadLoading.visibility = View.VISIBLE
+                thread {
+                    var urlList = arrayListOf<String>()
+                    var count = 0
+                    var imgCount = JsonObject()
+                    imgCount.addProperty("count",imgList.size)
+                    HttpCore.service.getPresignedUrlList(Token.token!!, imgCount).enqueue(object : retrofit2.Callback<ArrayList<S3PresignedUrl>>{
+                        override fun onFailure(call: Call<ArrayList<S3PresignedUrl>>, t: Throwable) {
+                            //계속 시도하기
+
+                            t.printStackTrace()
+                        }
+
+                        override fun onResponse(call: Call<ArrayList<S3PresignedUrl>>, response: Response<ArrayList<S3PresignedUrl>>) {
+                            if(response.isSuccessful){
+                                var data  = response.body()!!
+                                for(i in 0 until data.size){
+                                    urlList.add(data[i].key)
+                                    var newjpeg = bitmapToFile(imgList[i])
+                                    var builder = MultipartBody.Builder().setType(MultipartBody.FORM)
+                                    builder.addFormDataPart("Content-Type", data[i].contentType)
+                                        .addFormDataPart("success_action_status","201")
+                                        .addFormDataPart("key",data[i].imageKey)
+                                        .addFormDataPart("file", newjpeg.name, RequestBody.create(
+                                            MultipartBody.FORM, newjpeg))
+                                    S3Core.service.uploadImgToS3(builder.build()).enqueue(object : retrofit2.Callback<Unit>{
+                                        override fun onFailure(call: Call<Unit>, t: Throwable) {
+                                            //계속시도하기
+                                            t.printStackTrace()
+                                        }
+
+                                        override fun onResponse(call: Call<Unit>, response: Response<Unit>) {
+                                            if(response.isSuccessful){
+                                                count += 1
+                                                if(count == imgList.size) {
+                                                    Bundle().let {
+                                                        it.putStringArrayList("urlList", urlList)
+                                                        val msg = Message()
+                                                        msg.data = it
+                                                        mHandler.sendMessage(msg)
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    })
+                                }
+                            }
+                        }
+                    })
+                }
+            }else{
+                Toast.makeText(this, "모든 항목을 입력해주세요",Toast.LENGTH_LONG).show()
+            }
+            if(okToSend() && moreThanOneImage()){
+
+                }
+        }
+    }
+
+    fun setImg(fileArray : ArrayList<String>, thumbnailImg : String?) {
+        uploadInfoImgBox.let {
+            if(imgList.size != 0){
+                for(j in 0 until imgList.size){
+                    if(thumbnailImg == null){
+                        it.removeViewAt(0)
+                    }else{
+                        it.removeViewAt(1)
+                    }
+                }
+                imgList.clear()
+            }
+            for (i in 0 until fileArray!!.size) {
+                var imageView = ImageView(this)
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).let {
+                    it.width = (resources.displayMetrics.density * 134).toInt()
+                    it.height = (resources.displayMetrics.density * 134).toInt()
+                    it.setMargins((resources.displayMetrics.density * 4).toInt(),(resources.displayMetrics.density * 16).toInt(),(resources.displayMetrics.density * 4).toInt(),(resources.displayMetrics.density * 16).toInt())
+                    imageView.layoutParams = it
+                }
+                val newImg = getCorrectImg(fileArray!![i])
+
+                Glide.with(this)
+                    .load(newImg)
+                    .transform(RoundedCorners((resources.displayMetrics.density * 5).toInt()))
+                    .centerCrop()
+                    .into(imageView)
+                if (thumbnailImg  ==null){
+                    it.addView(imageView,i)
+                }else{
+                    it.addView(imageView,i+1)
+                }
+                imageView.setOnClickListener {
+                    //cropper
+                    val intent = Intent(this@UploadInfoActivity, UploadInfoImageCropActivity::class.java)
+                    intent.putExtra("image", fileArray!![i])
+                    if(thumbnailImg == null){
+                        intent.putExtra("index", i)
+                        intent.putExtra("thumbnailExist", false)
+                    }else{
+                        intent.putExtra("index", i+1)
+                        intent.putExtra("thumbnailExist", true)
+                    }
+                    startActivityForResult(intent, 3000)
+                    overridePendingTransition(R.anim.rightin_activity, R.anim.leftout_activity)
+                }
+                imgList.add(newImg)
+            }
+        }
+    }
+
+    // Method to save an bitmap to a file
+    private fun bitmapToFile(bitmap:Bitmap): File {
+        // Get the context wrapper
+        val wrapper = ContextWrapper(applicationContext)
+
+        // Initialize a new file instance to save bitmap object
+        var file = wrapper.getDir("Images", Context.MODE_PRIVATE)
+        file = File(file,"${UUID.randomUUID()}.jpg")
+
+        try{
+            // Compress the bitmap and save in jpg format
+            val stream: OutputStream = FileOutputStream(file)
+            if(bitmap.width>3500 || bitmap.height > 3500){
+                bitmap.compress(Bitmap.CompressFormat.JPEG,60,stream)
+            }else{
+                bitmap.compress(Bitmap.CompressFormat.JPEG,80,stream)
+            }
+            stream.flush()
+            stream.close()
+        }catch (e: IOException){
+            e.printStackTrace()
+        }
+
+        // Return the saved bitmap uri
+        return file
+    }
+    fun getCorrectImg(path : String):Bitmap{
+        val img = BitmapFactory.decodeFile(path, BitmapFactory.Options())
+        val exif = ExifInterface(path)
+        val orientString = exif.getAttribute(ExifInterface.TAG_ORIENTATION)
+        var orientation = ExifInterface.ORIENTATION_NORMAL
+        orientString?.let {
+            orientation = Integer.parseInt(orientString)
+        }
+        var rotationAngle = 0F
+        when(orientation){
+            ExifInterface.ORIENTATION_ROTATE_90 -> rotationAngle = 90F
+            ExifInterface.ORIENTATION_ROTATE_180 -> rotationAngle =180F
+            ExifInterface.ORIENTATION_ROTATE_270 -> rotationAngle = 270F
+        }
+
+        val matrix = Matrix()
+        matrix.setRotate(rotationAngle, (img.width.toFloat())/2, (img.height.toFloat())/2)
+        val bounds = BitmapFactory.Options()
+        bounds.inJustDecodeBounds = true
+        BitmapFactory.decodeFile(path, bounds)
+        return Bitmap.createBitmap(img, 0, 0,bounds.outWidth, bounds.outHeight, matrix, true)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if(requestCode == 2000){
+            if(resultCode == Activity.RESULT_OK){
+                val fileArray = data!!.getSerializableExtra("fileArray") as ArrayList<String>
+                setImg(fileArray, thumbnailImg)
+            }
+        }else if (requestCode == 3000){
+            if(resultCode == Activity.RESULT_OK){
+                var byteArray = data!!.getByteArrayExtra("byteArray")
+                var croppedBitmap = BitmapFactory.decodeByteArray(byteArray,0,byteArray!!.size)
+                val index = data!!.getIntExtra("index", -1)
+                val thumbnailExist = data!!.getBooleanExtra("thumbnailExist", true)
+
+                Glide.with(this)
+                    .load(croppedBitmap)
+                    .transform(RoundedCorners((resources.displayMetrics.density * 5).toInt()))
+                    .centerCrop()
+                    .into((uploadInfoImgBox.getChildAt(index) as ImageView))
+                if(thumbnailExist){
+                    imgList[index-1] = croppedBitmap
+                }else{
+                    imgList[index] = croppedBitmap
+                }
+
+            }
+        }
     }
     fun okToSend():Boolean{
         return nameOK &&priceOK && yearOK && monthOK && categoryOK && colorOK && sizeOK
+    }
+    fun moreThanOneImage() : Boolean{
+        return  (imgList.size >= 1)
     }
     inner class UploadTextWatcher(view : EditText):TextWatcher{
         val v = view

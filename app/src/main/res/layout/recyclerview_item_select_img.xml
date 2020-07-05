@@ -8,10 +8,27 @@
                android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="parent"
                app:layout_constraintDimensionRatio="1" app:layout_constraintEnd_toEndOf="parent"
                app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
+
     <ImageView
-            android:id="@+id/selectImgMark"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="4dp" android:layout_marginEnd="4dp"
-            app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_gallery_off"/>
+        android:id="@+id/selectImgMark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_gallery_off" />
+
+    <TextView
+        android:id="@+id/selectImgNum"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:textColor="@color/white"
+        android:textSize="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/selectImgMark"
+        app:layout_constraintEnd_toEndOf="@+id/selectImgMark"
+        app:layout_constraintStart_toStartOf="@+id/selectImgMark"
+        app:layout_constraintTop_toTopOf="@+id/selectImgMark" />
 </androidx.constraintlayout.widget.ConstraintLayout>
