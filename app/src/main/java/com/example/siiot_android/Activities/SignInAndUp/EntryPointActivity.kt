@@ -4,9 +4,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.siiot_android.MainActivity
+import com.example.siiot_android.Activities.Main.MainActivity
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.SiiotUtils
+import com.example.siiot_android.Util.Token
 import kotlinx.android.synthetic.main.activity_entry_point.*
 
 class EntryPointActivity : AppCompatActivity() {
@@ -28,8 +29,7 @@ class EntryPointActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_entry_point)
 
-        val valid = intent.getBooleanExtra("valid", false)
-        if( valid){
+        if(Token.hasLoggedIn){
             entryPointGoBtn.apply {
                 text = "내 계정으로 시작하기"
                 setOnClickListener {

@@ -36,7 +36,7 @@ interface SiiotService {
     fun searchShoppingMallList(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<ArrayList<ShoppingMallItem>>
 
     @HTTP(method = "POST", path = "api/v1/product/check_url/", hasBody = true)
-    fun checkUrlValid(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<Unit>
+    fun checkUrlValid(@Body data : JsonObject) : retrofit2.Call<Unit>
 
     @HTTP(method = "POST", path = "api/v1/product/", hasBody = true)
     fun presignProduct(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<tempUploadCompleted>
@@ -70,4 +70,10 @@ interface SiiotService {
 
     @GET("api/v1/product/{id}/")
     fun getProductDetail(@Path("id") id : Int) : retrofit2.Call<ProductClass>
+
+    @HTTP(method = "PUT", path = "api/v1/product/{id}/like/", hasBody = true)
+    fun like(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<Unit>
+
+    @GET("api/v1/main/list/")
+    fun getMainList(@Header("Authorization") token : String? = null) : retrofit2.Call<MainRootObject>
 }

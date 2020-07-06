@@ -40,7 +40,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/actionblue_roundcorner_2_background"
                 android:includeFontPadding="false"
                 android:paddingStart="8dp"
@@ -49,51 +49,81 @@
                 android:paddingBottom="4dp"
                 android:text="x%"
                 android:textColor="@color/white"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/detailProductName" />
+
+            <TextView
+                android:id="@+id/detailReceipt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/actionblue_roundcorner_52_stroke"
+                android:drawableStart="@drawable/ic_verified"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:paddingStart="6dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="4dp"
+                android:text="구매인증"
+                android:textColor="@color/actionBlue"
                 android:textSize="14sp"
+                android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextViewWhite
-                android:id="@+id/detailIsReceipt"
+            <TextView
+                android:id="@+id/detailFreeDeliveryMark"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="24dp"
-                android:background="@drawable/actionblue_roundcorner_2_background"
+                android:background="@drawable/actionblue_roundcorner_52_stroke"
+                android:drawableStart="@drawable/ic_delivery"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
                 android:includeFontPadding="false"
-                android:paddingStart="8dp"
-                android:paddingTop="4dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="4dp"
-                android:text="구매내역 인증"
-                android:textColor="@color/white"
+                android:paddingStart="6dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="7dp"
+                android:text="무료배송"
+                android:textColor="@color/actionBlue"
                 android:textSize="14sp"
-                app:layout_constraintStart_toEndOf="@+id/detailDicountRate"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@+id/detailReceipt"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_goneMarginStart="20dp"
+                app:layout_goneMarginTop="24dp" />
 
             <TextView
                 android:id="@+id/detailProductName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:textColor="@color/gray700"
                 android:textSize="18sp"
-                app:layout_constraintStart_toStartOf="@+id/detailDicountRate"
-                app:layout_constraintTop_toBottomOf="@+id/detailDicountRate" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/detailReceipt" />
 
             <TextView
                 android:id="@+id/detailProductPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginStart="4dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:includeFontPadding="false"
                 android:text="원"
                 android:textColor="@color/gray700"
                 android:textSize="24sp"
-                app:layout_constraintStart_toStartOf="@+id/detailProductName"
-                app:layout_constraintTop_toBottomOf="@+id/detailProductName" />
+                app:layout_constraintBottom_toBottomOf="@+id/detailDicountRate"
+                app:layout_constraintStart_toEndOf="@+id/detailDicountRate"
+                app:layout_constraintTop_toTopOf="@+id/detailDicountRate" />
 
             <TextView
                 android:id="@+id/detailListPrice"
@@ -114,8 +144,8 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="24dp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/detailProductPrice"
-                app:layout_constraintTop_toBottomOf="@+id/detailProductPrice"
+                app:layout_constraintStart_toStartOf="@+id/detailCategorySmall"
+                app:layout_constraintTop_toBottomOf="@+id/detailCategorySmall"
                 app:srcCompat="@drawable/ic_detail_eye" />
 
             <com.example.siiot_android.Util.CustomView.MediumFontTextViewGray500
@@ -133,22 +163,34 @@
                 android:id="@+id/imageView12"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                app:layout_constraintBottom_toBottomOf="@+id/detailViewCounts"
-                app:layout_constraintStart_toEndOf="@+id/detailViewCounts"
-                app:layout_constraintTop_toTopOf="@+id/detailViewCounts"
+                android:layout_marginStart="4dp"
+                app:layout_constraintBottom_toBottomOf="@+id/detailCategorySmall"
+                app:layout_constraintStart_toEndOf="@+id/detailCategorySmall"
+                app:layout_constraintTop_toTopOf="@+id/detailCategorySmall"
                 app:srcCompat="@drawable/ic_dot" />
 
             <com.example.siiot_android.Util.CustomView.MediumFontTextViewGray500
                 android:id="@+id/detailAge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="4dp"
                 android:includeFontPadding="false"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="@id/imageView12"
                 app:layout_constraintStart_toEndOf="@id/imageView12"
                 app:layout_constraintTop_toTopOf="@id/imageView12" />
+
+            <TextView
+                android:id="@+id/detailCategorySmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:includeFontPadding="false"
+                android:textColor="@color/gray400"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="@+id/detailDicountRate"
+                app:layout_constraintTop_toBottomOf="@+id/detailDicountRate" />
         </androidx.constraintlayout.widget.ConstraintLayout>
         <LinearLayout
             android:layout_width="match_parent"
@@ -383,16 +425,17 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout
+            android:id="@+id/detailQuestionBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:background="@color/white"
-            android:id="@+id/detailQuestionBox">
+            android:orientation="vertical"
+            android:visibility="gone">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_marginBottom="32dp"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp">
 
                 <TextView
                     android:id="@+id/textView33"
@@ -421,41 +464,46 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/textView33" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
+
                 <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/detailQuestionImg"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:id="@+id/detailQuestionImg"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
                     android:layout_marginStart="20dp"
-                    android:layout_marginTop="24dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:id="@+id/detailQuestionName"
-                    app:layout_constraintTop_toTopOf="@id/detailQuestionImg"
-                    app:layout_constraintStart_toEndOf="@id/detailQuestionImg"
-                    android:fontFamily="@font/spoqahansansbold"
-                    android:textSize="14sp"
-                    android:textColor="@color/gray700"
-                    android:layout_marginStart="16dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:id="@+id/detailQuestionAge"
-                    app:layout_constraintTop_toBottomOf="@id/detailQuestionName"
-                    app:layout_constraintStart_toStartOf="@id/detailQuestionName"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/spoqahansansregular"
-                    android:textSize="14sp"
-                    android:textColor="@color/gray400"/>
+                    android:layout_marginTop="24dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/detailQuestionName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/spoqahansansbold"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/gray700"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toEndOf="@id/detailQuestionImg"
+                    app:layout_constraintTop_toTopOf="@id/detailQuestionImg" />
+
+                <TextView
+                    android:id="@+id/detailQuestionAge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/gray400"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="@id/detailQuestionName"
+                    app:layout_constraintTop_toBottomOf="@id/detailQuestionName" />
+
+                <TextView
+                    android:id="@+id/detailQuestionContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
@@ -463,49 +511,54 @@
                     android:layout_marginEnd="20dp"
                     android:ellipsize="end"
                     android:maxLines="3"
-                    android:id="@+id/detailQuestionContent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/detailQuestionImg" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/detailAnswerBox"
                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginBottom="32dp"
-                android:id="@+id/detailAnswerBox"
-                android:layout_height="wrap_content">
+                android:visibility="gone">
+
                 <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/detailAnswerImg"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:id="@+id/detailAnswerImg"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
                     android:layout_marginStart="20dp"
-                    android:layout_marginTop="24dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:id="@+id/detailAnswerName"
-                    app:layout_constraintTop_toTopOf="@id/detailAnswerImg"
-                    app:layout_constraintStart_toEndOf="@id/detailAnswerImg"
-                    android:fontFamily="@font/spoqahansansbold"
-                    android:textSize="14sp"
-                    android:textColor="@color/gray700"
-                    android:layout_marginStart="16dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:id="@+id/detailAnswerAge"
-                    app:layout_constraintTop_toBottomOf="@id/detailAnswerName"
-                    app:layout_constraintStart_toStartOf="@id/detailAnswerName"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/spoqahansansregular"
-                    android:textSize="14sp"
-                    android:textColor="@color/gray400"/>
+                    android:layout_marginTop="24dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/detailAnswerName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/spoqahansansbold"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/gray700"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toEndOf="@id/detailAnswerImg"
+                    app:layout_constraintTop_toTopOf="@id/detailAnswerImg" />
+
+                <TextView
+                    android:id="@+id/detailAnswerAge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/gray400"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="@id/detailAnswerName"
+                    app:layout_constraintTop_toBottomOf="@id/detailAnswerName" />
+
+                <TextView
+                    android:id="@+id/detailAnswerContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
@@ -513,165 +566,180 @@
                     android:layout_marginEnd="20dp"
                     android:ellipsize="end"
                     android:maxLines="3"
-                    android:id="@+id/detailAnswerContent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/detailAnswerImg" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_marginBottom="4dp"
-                android:layout_height="wrap_content">
-                <de.hdodenhof.circleimageview.CircleImageView
-                    android:layout_width="88dp"
-                    android:layout_height="88dp"
-                    android:id="@+id/detailSellerImg"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginTop="24dp"/>
-                <com.example.siiot_android.Util.CustomView.MediumFontTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:id="@+id/detailSellerName"
-                    android:textSize="16sp"
-                    android:text=""
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/detailSellerImg"
-                    android:layout_marginTop="16dp"/>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:id="@+id/detailSellerRank"
-                    app:layout_constraintTop_toBottomOf="@id/detailSellerName"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginTop="8dp">
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:srcCompat = "@drawable/ic_icon_star_off"
-                        android:id="@+id/detailRankStar1"/>
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:srcCompat = "@drawable/ic_icon_star_off"
-                        android:id="@+id/detailRankStar2"/>
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:srcCompat = "@drawable/ic_icon_star_off"
-                        android:id="@+id/detailRankStar3"/>
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:srcCompat = "@drawable/ic_icon_star_off"
-                        android:id="@+id/detailRankStar4"/>
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:srcCompat = "@drawable/ic_icon_star_off"
-                        android:id="@+id/detailRankStar5"/>
-                    <com.example.siiot_android.Util.CustomView.MediumFontTextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0.0"
-                        android:textSize="12sp"
-                        android:includeFontPadding="false"
-                        android:layout_marginStart="8dp"/>
-                </LinearLayout>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="18sp"
-                    android:textColor="@color/gray700"
-                    android:fontFamily="@font/spoqahansansbold"
-                    android:text=""
-                    android:id="@+id/textView40"
-                    app:layout_constraintTop_toBottomOf="@id/detailSellerRank"
-                    android:layout_marginTop="48dp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:layout_marginStart="20dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/textView41"
-                    android:text="기본 배송료"
-                    android:fontFamily="@font/spoqahansansregular"
-                    android:textSize="14sp"
-                    android:textColor="@color/gray700"
-                    android:includeFontPadding="false"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:layout_marginStart="20dp"
-                    app:layout_constraintTop_toTopOf="@id/detailDeliveryCharge"
-                    app:layout_constraintBottom_toBottomOf="@id/detailDeliveryCharge"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:textSize="18sp"
-                    app:layout_constraintTop_toBottomOf="@id/textView40"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginTop="24dp"
-                    android:layout_marginEnd="20dp"
-                    android:textColor="@color/gray700"
-                    android:fontFamily="@font/spoqahansansbold"
-                    android:id="@+id/detailDeliveryCharge"/>
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
-                    android:background="@color/gray300"
-                    app:layout_constraintBottom_toBottomOf="@id/detailDeliveryCharge"
-                    app:layout_constraintEnd_toStartOf="@id/detailDeliveryCharge"
-                    app:layout_constraintStart_toEndOf="@id/textView41"
-                    app:layout_constraintTop_toTopOf="@id/detailDeliveryCharge" />
-
-                <TextView
-                    android:id="@+id/textView42"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:fontFamily="@font/spoqahansansregular"
-                    android:includeFontPadding="false"
-                    android:text="도서산간"
-                    android:textColor="@color/gray700"
-                    android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="@id/detailDeliveryChargeMountain"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/detailDeliveryChargeMountain" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:textSize="18sp"
-                    app:layout_constraintTop_toBottomOf="@id/detailDeliveryCharge"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginTop="24dp"
-                    android:layout_marginEnd="20dp"
-                    android:textColor="@color/gray700"
-                    android:fontFamily="@font/spoqahansansbold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    android:layout_marginBottom="24dp"
-                    android:id="@+id/detailDeliveryChargeMountain"/>
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
-                    android:background="@color/gray300"
-                    app:layout_constraintBottom_toBottomOf="@id/detailDeliveryChargeMountain"
-                    app:layout_constraintEnd_toStartOf="@id/detailDeliveryChargeMountain"
-                    app:layout_constraintStart_toEndOf="@id/textView42"
-                    app:layout_constraintTop_toTopOf="@id/detailDeliveryChargeMountain" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:background="@color/white">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/detailSellerImg"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginTop="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+                android:id="@+id/detailSellerName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:includeFontPadding="false"
+                android:text=""
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detailSellerImg" />
+
+            <LinearLayout
+                android:id="@+id/detailSellerRank"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detailSellerName">
+
+                <ImageView
+                    android:id="@+id/detailRankStar1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:srcCompat="@drawable/ic_icon_star_off" />
+
+                <ImageView
+                    android:id="@+id/detailRankStar2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:srcCompat="@drawable/ic_icon_star_off" />
+
+                <ImageView
+                    android:id="@+id/detailRankStar3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:srcCompat="@drawable/ic_icon_star_off" />
+
+                <ImageView
+                    android:id="@+id/detailRankStar4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:srcCompat="@drawable/ic_icon_star_off" />
+
+                <ImageView
+                    android:id="@+id/detailRankStar5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:srcCompat="@drawable/ic_icon_star_off" />
+
+                <com.example.siiot_android.Util.CustomView.MediumFontTextView
+                    android:id="@+id/detailSellerScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:includeFontPadding="false"
+                    android:text="0.0"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textView40"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="48dp"
+                android:fontFamily="@font/spoqahansansbold"
+                android:text="배송비"
+                android:textColor="@color/gray700"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detailSellerRank" />
+
+            <TextView
+                android:id="@+id/textView41"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:includeFontPadding="false"
+                android:text="기본 배송료"
+                android:textColor="@color/gray700"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@id/detailDeliveryCharge"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/detailDeliveryCharge" />
+
+            <TextView
+                android:id="@+id/detailDeliveryCharge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/spoqahansansbold"
+                android:includeFontPadding="false"
+                android:textColor="@color/gray700"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textView40" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@color/gray300"
+                app:layout_constraintBottom_toBottomOf="@id/detailDeliveryCharge"
+                app:layout_constraintEnd_toStartOf="@id/detailDeliveryCharge"
+                app:layout_constraintStart_toEndOf="@id/textView41"
+                app:layout_constraintTop_toTopOf="@id/detailDeliveryCharge" />
+
+            <TextView
+                android:id="@+id/textView42"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:includeFontPadding="false"
+                android:text="도서산간"
+                android:textColor="@color/gray700"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@id/detailDeliveryChargeMountain"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/detailDeliveryChargeMountain" />
+
+            <TextView
+                android:id="@+id/detailDeliveryChargeMountain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="24dp"
+                android:fontFamily="@font/spoqahansansbold"
+                android:includeFontPadding="false"
+                android:textColor="@color/gray700"
+                android:textSize="18sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detailDeliveryCharge" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@color/gray300"
+                app:layout_constraintBottom_toBottomOf="@id/detailDeliveryChargeMountain"
+                app:layout_constraintEnd_toStartOf="@id/detailDeliveryChargeMountain"
+                app:layout_constraintStart_toEndOf="@id/textView42"
+                app:layout_constraintTop_toTopOf="@id/detailDeliveryChargeMountain" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
 </ScrollView>

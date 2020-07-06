@@ -7,7 +7,7 @@ import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import com.example.siiot_android.MainActivity
+import com.example.siiot_android.Activities.Main.MainActivity
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.SiiotUtils
 import com.example.siiot_android.Util.Token

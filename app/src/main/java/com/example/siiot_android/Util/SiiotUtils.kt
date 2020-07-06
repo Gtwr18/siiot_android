@@ -8,8 +8,10 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.Toast
+import com.example.siiot_android.Activities.SignInAndUp.LoginActivity
 import com.example.siiot_android.R
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import kotlinx.android.synthetic.main.layout_bottomsheet_needlogin.view.*
 import java.text.DecimalFormat
 
 object SiiotUtils{
@@ -56,10 +58,29 @@ object SiiotUtils{
             }
         })
     }
+
+    fun youNeedToSign(context: Activity){
+        val dialog = BottomSheetDialog(context)
+        val view = (context as Activity).layoutInflater.inflate(R.layout.layout_bottomsheet_needlogin, null)
+
+        view.loginBottomsheetAgree.setOnClickListener {
+            this.openActivity(context, LoginActivity::class.java)
+        }
+        view.loginBottomsheetDisagree.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.setContentView(view)
+        dialog.show()
+    }
+
+    fun changePriceFormat(price: Int) : String{
+        return DecimalFormat("###,###").format(price).toString() + "원"
+    }
+
     fun bottomSheetDialog(context : Context, bottomSheetViewId : Int, title : String){
         val dialog =  BottomSheetDialog(context, R.style.AppBottomSheetDialogTheme)
         val view = (context as Activity).layoutInflater.inflate(bottomSheetViewId, null)
-
 
 
         dialog.setContentView(view)

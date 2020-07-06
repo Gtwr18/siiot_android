@@ -18,7 +18,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.Chat.ChatRoomActivity"></activity>
+        <activity android:name=".Activities.CommonPage.PurchaseActivity"></activity>
+        <activity android:name=".Activities.CommonPage.DetailQnAActivity" />
+        <activity android:name=".Activities.CommonPage.WebViewActivity" />
+        <activity android:name=".Activities.Chat.ChatRoomActivity" />
         <activity android:name=".Activities.CommonPage.DetailActivity" />
         <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoImageCropActivity" />
         <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoSelectImageActivity" />
@@ -55,7 +58,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".Activities.SignInAndUp.EntryPointActivity" />
-        <activity android:name=".MainActivity" />
+        <activity android:name=".Activities.Main.MainActivity" />
     </application>
 
 </manifest>

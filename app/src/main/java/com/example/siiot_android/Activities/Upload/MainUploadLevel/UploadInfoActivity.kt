@@ -24,7 +24,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
-import com.example.siiot_android.MainActivity
+import com.example.siiot_android.Activities.Main.MainActivity
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.*
 import com.example.siiot_android.data.domain.CategoryClass
@@ -37,7 +37,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_upload_info.*
-import kotlinx.android.synthetic.main.layout_bottomsheet_bank_picker.view.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_bank_picker.view.bottomSheetListTitle
 import kotlinx.android.synthetic.main.layout_bottomsheet_category.view.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_category.view.bottomSheetListRecyclerview

@@ -14,7 +14,6 @@ import androidx.fragment.app.Fragment
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.CustomView.CustomBottomBtn
 import com.example.siiot_android.Util.SiiotUtils
-import com.example.siiot_android.Util.Token
 import com.example.siiot_android.data.network.HttpCore
 import com.google.gson.JsonObject
 import retrofit2.Call
@@ -65,7 +64,7 @@ class UploadPresignedCheckLink : Fragment() {
         submitBtn.setOnClickListener {
             var data = JsonObject()
             data.addProperty("product_url", linkText.text.toString())
-            HttpCore.service.checkUrlValid(Token.token!!, data).enqueue(object : retrofit2.Callback<Unit>{
+            HttpCore.service.checkUrlValid(data).enqueue(object : retrofit2.Callback<Unit>{
                 override fun onFailure(call: Call<Unit>, t: Throwable) {
                     t.printStackTrace()
                 }

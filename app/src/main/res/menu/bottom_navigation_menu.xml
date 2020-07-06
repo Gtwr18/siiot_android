@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:title="home"
+          android:id="@+id/menu_home"
+          android:icon="@drawable/selector_menu1"/>
+    <item android:title="like"
+          android:id="@+id/menu_shop"
+          android:icon="@drawable/selector_menu2"
+          app:showAsAction="always"/>
+    <item android:title="sell"
+          android:id="@+id/menu_search"
+          android:icon="@drawable/selector_menu3"
+          app:showAsAction="always"/>
+    <item android:title="message"
+          android:id="@+id/menu_notification"
+          android:icon="@drawable/selector_menu4"
+          app:showAsAction="always"/>
+    <item android:title="my"
+          android:id="@+id/my"
+          android:icon="@drawable/selector_menu5"
+          app:showAsAction="always"/>
+</menu>

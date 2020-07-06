@@ -6,9 +6,13 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.SiiotUtils
+import com.example.siiot_android.Util.Token
+import com.example.siiot_android.data.ForEren.Chatcore
+import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_chat_room.*
 import okhttp3.*
 import okio.ByteString
+import retrofit2.Call
 import java.util.concurrent.TimeUnit
 
 class ChatRoomActivity : AppCompatActivity() {
@@ -28,11 +32,24 @@ class ChatRoomActivity : AppCompatActivity() {
 
 
         textView39.setOnClickListener {
-            webSocket.send("{\"message\": \"hihi\"}")
+
+            var message = JsonObject()
+            message.addProperty("message", "hihihihihihi")
+            Chatcore.service.send(Token.token!!, message).enqueue(object : retrofit2.Callback<Unit>{
+                override fun onFailure(call: Call<Unit>, t: Throwable) {
+                    t.printStackTrace()
+                    SiiotUtils.makeToast(this@ChatRoomActivity, "전송실패!!, onFail")
+                }
+
+                override fun onResponse(call: Call<Unit>, response: retrofit2.Response<Unit>) {
+                    if(response.isSuccessful){
+                        SiiotUtils.makeToast(this@ChatRoomActivity, "전송 성공!!")
+                    }else{
+                        SiiotUtils.makeToast(this@ChatRoomActivity, "실패! 통신은 성공!")
+                    }
+                }
+            })
         }
-
-
-
 
     }
 

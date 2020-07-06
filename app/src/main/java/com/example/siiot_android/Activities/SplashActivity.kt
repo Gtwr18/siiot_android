@@ -2,8 +2,8 @@ package com.example.siiot_android.Activities
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.example.siiot_android.Activities.Main.MainActivity
 import com.example.siiot_android.Activities.SignInAndUp.EntryPointActivity
-import com.example.siiot_android.MainActivity
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.SiiotUtils
 import com.example.siiot_android.Util.Token
@@ -38,13 +38,9 @@ class SplashActivity : AppCompatActivity() {
                         Token.sellerRegistered = response.body()!!.sellerRegistered
                         SiiotUtils.openActivity(this@SplashActivity, MainActivity::class.java)
                     }else if(response.code() == NO_USER){
-                        SiiotUtils.openActivity(this@SplashActivity, EntryPointActivity::class.java) {
-                            putBoolean("valid", true)
-                        }
+                        SiiotUtils.openActivity(this@SplashActivity, EntryPointActivity::class.java)
                     }else{
-                        SiiotUtils.openActivity(this@SplashActivity, EntryPointActivity::class.java) {
-                            putBoolean("valid", true)
-                        }
+                        SiiotUtils.openActivity(this@SplashActivity, EntryPointActivity::class.java)
                     }
                 }
             })

@@ -73,7 +73,7 @@ data class ProductClass(
     @SerializedName("id") val id : Int,
     @SerializedName("possible_upload") val possibleUpload : Boolean,
     @SerializedName("sold") val sold : Boolean,
-    @SerializedName("is_liked") val isLiked : Boolean,
+    @SerializedName("is_liked") var isLiked : Boolean,
     @SerializedName("thumbnail_image_url") val thumbnailImageUrl : String,
     @SerializedName("int_price") val listPrice: Int?,
     @SerializedName("valid_url") val validUrl : Boolean,
@@ -100,6 +100,7 @@ data class ProductClass(
 
 data class ReplyClass(
     @SerializedName("id") val id : Int,
+    @SerializedName("nickname") val nickname : String,
     @SerializedName("profile_img") val profileImg : String,
     @SerializedName("age") val age : String,
     @SerializedName("product") val productId : Int,
@@ -110,6 +111,7 @@ data class ReplyClass(
 
 data class AnswerClass(
     @SerializedName("id") val id : Int,
+    @SerializedName("nickname") val nickname : String,
     @SerializedName("question") val questionId : Int,
     @SerializedName("text") val text : String,
     @SerializedName("age") val age : String
@@ -125,4 +127,22 @@ data class SellerClass(
     @SerializedName("profile_img") val profileImg : String,
     @SerializedName("nickname") val name : String,
     @SerializedName("star_rating") val rating : Float
+)
+
+data class MainProductClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("thumbnail_image_url") val thumbnailImageUrl: String,
+    @SerializedName("price") val price : Int,
+    @SerializedName("int_price") val intPrice : Int?,
+    @SerializedName("has_receipt") val hasReceipt : Boolean,
+    @SerializedName("sold") val sold : Boolean,
+    @SerializedName("is_owner") val isOwner : Boolean
+)
+
+data class MainRootObject(
+    @SerializedName("count") val count : Int,
+    @SerializedName("next") val next : Int?,
+    @SerializedName("previous") val prev : Int?,
+    @SerializedName("results") val results : ArrayList<MainProductClass>
 )
