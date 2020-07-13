@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.CommonPage.DetailOwnerActivity">
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        android:id="@+id/detailOwnerTop"
+        >
+        <androidx.appcompat.widget.Toolbar
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/detailOwnerTopTab">
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/detailOwnerSubmitBtn"
+        android:layout_below="@id/detailOwnerTop"
+        >
+        <include layout="@layout/layout_detail_middle"/>
+    </RelativeLayout>
+
+
+    <com.example.siiot_android.Util.CustomView.CustomBottomBtn
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/detailOwnerSubmitBtn"
+        app:textColor="@color/white"
+        android:layout_alignParentBottom="true"
+        app:bg="@drawable/actionblue_roundcorner_5_background"
+        app:text="상품 상태 수정하기"/>
+</RelativeLayout>

@@ -9,6 +9,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.media.ExifInterface
+import android.os.AsyncTask
 import android.os.Bundle
 import android.os.Handler
 import android.os.Message
@@ -24,6 +25,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import com.example.siiot_android.Activities.CommonPage.DetailOwnerActivity
 import com.example.siiot_android.Activities.Main.MainActivity
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.*
@@ -48,6 +50,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
+import java.net.URL
 import java.text.DecimalFormat
 import java.util.*
 import kotlin.concurrent.thread
@@ -75,6 +78,8 @@ class UploadInfoActivity : AppCompatActivity() {
 
     var thumbnailImg : String? = null
 
+    var onEdit = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_upload_info)
@@ -88,12 +93,13 @@ class UploadInfoActivity : AppCompatActivity() {
 //        }
 
         uploadInfoTop.tabBackBtn.setOnClickListener {
-            onBackPressed()
+            SiiotUtils.onBackPressed(this)
         }
         uploadInfoTop.tabCloseBtn.setOnClickListener {
             SiiotUtils.backToActivity(this, MainActivity::class.java)
         }
 
+        onEdit = intent.getBooleanExtra("edit", false)
         val id = intent.getIntExtra("productId", NO_CONTENT)
         val receiptImgUrl = intent.getStringExtra("receiptImgUrl")
         thumbnailImg = intent.getStringExtra("thumbnailImg")
@@ -120,6 +126,7 @@ class UploadInfoActivity : AppCompatActivity() {
             uploadInfoProductName.apply {
                 setText(it)
                 setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
+                nameOK = true
             }
         }
         if(price != NO_CONTENT){
@@ -163,6 +170,64 @@ class UploadInfoActivity : AppCompatActivity() {
                 it.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
             }
         }
+
+        //set On Edit
+        if(onEdit){
+            uploadInfoProductPrice.setText(SiiotUtils.changePriceFormat(intent.getIntExtra("productPrice", NO_CONTENT)))
+            SiiotUtils.changePriceFormatOnFocusLos(uploadInfoProductPrice)
+            priceOK = true
+            uploadInfoProductName.setText(intent.getStringExtra("productName"))
+            nameOK = true
+            uploadInfoCategory.pickerText.setText(intent.getStringExtra("productSecondCategory"))
+            uploadInfoCategory.setColorActionBlue()
+            selectedCategory = intent.getIntExtra("productCategoryId",NO_CONTENT)
+            categoryOK = true
+            uploadInfoColor.pickerText.setText(intent.getStringExtra("productColor"))
+            uploadInfoColor.setColorActionBlue()
+            selectedColor = intent.getIntExtra("productColorId", NO_CONTENT)
+            colorOK = true
+            uploadInfoSize.pickerText.setText(intent.getStringExtra("productSize"))
+            uploadInfoSize.setColorActionBlue()
+            selectedSize = intent.getIntExtra("productSizeId",NO_CONTENT)
+            sizeOK = true
+
+            uploadInfoYear.setText(intent.getStringExtra("year"))
+            yearOK = true
+
+            uploadInfoMonth.setText(intent.getStringExtra("month"))
+            monthOK = true
+
+            intent.getStringExtra("content")?.let {
+                uploadInfoDescription.setText(it)
+            }
+
+            if(intent.getBooleanExtra("chargeAdded", true)){
+                uploadInfoDeliveryChargeOff.let {
+                    it.setBackgroundResource(R.drawable.gray200_roundcorner_stroke)
+                    it.setTextColor(resources.getColor(R.color.gray300))
+                }
+                uploadInfoDeliveryChargeOn.let{
+                    it.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
+                    it.setTextColor(resources.getColor(R.color.actionBlue))
+                }
+                ChargeAdded = true
+            }else{
+                uploadInfoDeliveryChargeOn.let {
+                    it.setBackgroundResource(R.drawable.gray200_roundcorner_stroke)
+                    it.setTextColor(resources.getColor(R.color.gray300))
+                }
+                uploadInfoDeliveryChargeOff.let{
+                    it.setBackgroundResource(R.drawable.actionblue_roundcorner_5_stroke)
+                    it.setTextColor(resources.getColor(R.color.actionBlue))
+                }
+                ChargeAdded = false
+            }
+
+            intent.getSerializableExtra("imageList")?.let {
+                setImgForEdit(it as ArrayList<String>, thumbnailImg)
+            }
+        }
+
         uploadInfoCategory.setOnClickListener {
             val firstCategoryDialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)
             val view = layoutInflater.inflate(R.layout.layout_bottomsheet_category, null)
@@ -447,25 +512,44 @@ class UploadInfoActivity : AppCompatActivity() {
                         addProperty("purchased_year", uploadInfoYear.text.toString().toInt())
                         addProperty("purchased_month", uploadInfoMonth.text.toString().toInt())
                     }
-
-
-                    HttpCore.service.uploadDataComplete(
-                        Token.token!!,id,
-                        sendingData
-                    ).enqueue(object : retrofit2.Callback<Unit> {
-                        override fun onFailure(call: Call<Unit>, t: Throwable) {
-                            t.printStackTrace()
-                        }
-
-                        override fun onResponse(call: Call<Unit>, response: Response<Unit>) {
-                            uploadLoading.visibility = View.GONE
-                            if (response.isSuccessful) {
-                                val intent = Intent(this@UploadInfoActivity, MainActivity::class.java)
-                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                                startActivity(intent)
+                    if(onEdit){
+                        HttpCore.service.uploadDataEdit(
+                            Token.token!!,id,
+                            sendingData
+                        ).enqueue(object : retrofit2.Callback<Unit> {
+                            override fun onFailure(call: Call<Unit>, t: Throwable) {
+                                t.printStackTrace()
                             }
-                        }
-                    })
+
+                            override fun onResponse(call: Call<Unit>, response: Response<Unit>) {
+                                uploadLoading.visibility = View.GONE
+                                if (response.isSuccessful) {
+                                    val intent = Intent(this@UploadInfoActivity, DetailOwnerActivity::class.java)
+                                    intent.putExtra("id", id)
+                                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                    startActivity(intent)
+                                }
+                            }
+                        })
+                    }else{
+                        HttpCore.service.uploadDataComplete(
+                            Token.token!!,id,
+                            sendingData
+                        ).enqueue(object : retrofit2.Callback<Unit> {
+                            override fun onFailure(call: Call<Unit>, t: Throwable) {
+                                t.printStackTrace()
+                            }
+
+                            override fun onResponse(call: Call<Unit>, response: Response<Unit>) {
+                                uploadLoading.visibility = View.GONE
+                                if (response.isSuccessful) {
+                                    val intent = Intent(this@UploadInfoActivity, MainActivity::class.java)
+                                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                    startActivity(intent)
+                                }
+                            }
+                        })
+                    }
                 }
             }
             if(okToSend()&&(imgList.size>=1)){
@@ -579,6 +663,81 @@ class UploadInfoActivity : AppCompatActivity() {
                 }
                 imgList.add(newImg)
             }
+        }
+    }
+
+    fun setImgForEdit(fileArray : ArrayList<String>, thumbnailImg : String?) {
+        uploadInfoImgBox.let {
+            if(imgList.size != 0){
+                for(j in 0 until imgList.size){
+                    if(thumbnailImg == null){
+                        it.removeViewAt(0)
+                    }else{
+                        it.removeViewAt(1)
+                    }
+                }
+                imgList.clear()
+            }
+            for (i in 0 until fileArray!!.size) {
+                var imageView = ImageView(this)
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).let {
+                    it.width = (resources.displayMetrics.density * 134).toInt()
+                    it.height = (resources.displayMetrics.density * 134).toInt()
+                    it.setMargins((resources.displayMetrics.density * 4).toInt(),(resources.displayMetrics.density * 16).toInt(),(resources.displayMetrics.density * 4).toInt(),(resources.displayMetrics.density * 16).toInt())
+                    imageView.layoutParams = it
+                }
+                val imageTask = URLtoBitmapTask().apply {
+                    url = URL(fileArray[i])
+                }
+                val newImg = imageTask.execute().get()
+                newImg?.let {
+                    Glide.with(this)
+                        .load(newImg)
+                        .transform(RoundedCorners((resources.displayMetrics.density * 5).toInt()))
+                        .centerCrop()
+                        .into(imageView)
+                    if (thumbnailImg  ==null){
+                        uploadInfoImgBox.addView(imageView,i)
+                    }else{
+                        uploadInfoImgBox.addView(imageView,i+1)
+                    }
+                    imageView.setOnClickListener {
+                        //cropper
+                        val intent = Intent(this@UploadInfoActivity, UploadInfoImageCropActivity::class.java)
+                        intent.putExtra("image", fileArray!![i])
+                        intent.putExtra("onEdit", true)
+                        if(thumbnailImg == null){
+                            intent.putExtra("index", i)
+                            intent.putExtra("thumbnailExist", false)
+                        }else{
+                            intent.putExtra("index", i+1)
+                            intent.putExtra("thumbnailExist", true)
+                        }
+                        startActivityForResult(intent, 3000)
+                        overridePendingTransition(R.anim.rightin_activity, R.anim.leftout_activity)
+                    }
+                    imgList.add(newImg)
+                }
+            }
+        }
+    }
+
+    class URLtoBitmapTask() : AsyncTask<Void, Void, Bitmap>() {
+        //액티비티에서 설정해줌
+        lateinit var url:URL
+        override fun doInBackground(vararg params: Void?): Bitmap {
+            val bitmap = BitmapFactory.decodeStream(url.openStream())
+            return bitmap
+        }
+        override fun onPreExecute() {
+            super.onPreExecute()
+
+        }
+        override fun onPostExecute(result: Bitmap) {
+            super.onPostExecute(result)
         }
     }
 

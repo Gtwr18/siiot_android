@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.SiiotUtils
@@ -17,6 +18,7 @@ import kotlinx.android.synthetic.main.layout_recyclerview_product.view.*
 class MainRecyclerViewAdapter (itemList : ArrayList<MainProductClass>) : RecyclerView.Adapter<MainRecyclerViewAdapter.MainRecyclerViewHolder>(){
     var mData = itemList
     var parentWidth = 0
+    var density = 0F
     interface OnMainItemClick{
         fun onMainItemClick(pos : Int)
     }
@@ -44,9 +46,9 @@ class MainRecyclerViewAdapter (itemList : ArrayList<MainProductClass>) : Recycle
         val v = LayoutInflater.from(parent.context).inflate(R.layout.layout_recyclerview_product, parent, false)
         var layoutParameter = v.layoutParams
         layoutParameter.width = (parent.width * 0.433).toInt()
-        layoutParameter.height = layoutParameter.width
         v.requestLayout()
         parentWidth = parent.width
+        density = parent.resources.displayMetrics.density
         return MainRecyclerViewHolder(v, mOnMainItemClick!!)
     }
 
@@ -63,9 +65,15 @@ class MainRecyclerViewAdapter (itemList : ArrayList<MainProductClass>) : Recycle
             holder.soldBackground.visibility = View.VISIBLE
             holder.soldText.visibility = View.VISIBLE
         }
+        var layoutP = holder.img.layoutParams as ConstraintLayout.LayoutParams
+        layoutP.width = (parentWidth * 0.433).toInt()
+        layoutP.height = layoutP.width
+        holder.img.requestLayout()
+        var roundcorner = RoundedCorners((5 * density).toInt())
         Glide.with(holder.itemBox)
             .load(tempData.thumbnailImageUrl)
-            .transform(RoundedCorners(5))
+            .override(layoutP.width, layoutP.height)
+            .transforms(CenterCrop(), roundcorner)
             .into(holder.img)
         holder.name.text = tempData.name
         holder.price.text = SiiotUtils.changePriceFormat(tempData.price)

@@ -11,8 +11,8 @@ object HttpCore {
     //static final 이랑 동일."http://monde-dev.ap-northeast-2.elasticbeanstalk.com/"
 //    private const val baseUrl = "http://15.164.101.147:8000/"
 //    private const val baseUrl = "http://1567e764.ngrok.io/"
+//    private const val baseUrl = "http://15.164.101.147:8000/"
     private const val baseUrl = "http://54.180.89.57:8887/"
-//    private const val baseUrl = "http://13.125.84.188:8000/"
 //    private const val baseUrl = "http://pepup.world/"
     lateinit var service : SiiotService
 

@@ -19,6 +19,7 @@ import retrofit2.Call
 import retrofit2.Response
 
 class LoginActivity : AppCompatActivity() {
+
     var showPW = false
     var isPhoneOk = false
     var isPWOk = false
@@ -113,7 +114,7 @@ class LoginActivity : AppCompatActivity() {
                         response: Response<TokenClass>
                     ) {
                         if (response.isSuccessful){
-                            Token.setSiiotToken(this@LoginActivity, response.body()!!.token, response.body()!!.sellerRegistered)
+                            Token.setSiiotToken(this@LoginActivity, response.body()!!.token, response.body()!!.sellerRegistered, response.body()!!.id)
                             SiiotUtils.openActivity(this@LoginActivity, MainActivity::class.java)
                         }else{
                             loginAlert.visibility = View.VISIBLE

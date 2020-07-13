@@ -75,7 +75,7 @@ class UploadPresignedCheckLink : Fragment() {
                     }else if(response.code() == 204){
                         alertMsg.visibility = View.VISIBLE
                     }else{
-
+                        alertMsg.visibility = View.VISIBLE
                     }
                 }
             })

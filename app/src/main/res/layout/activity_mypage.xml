@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    tools:context=".Activities.Mypage.MypageActivity">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:layout_above="@+id/mypageBottomNavigation">
+
+        <LinearLayout
+            android:id="@+id/mypageContentBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/gray200"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white">
+
+                <TextView
+                    android:id="@+id/textView9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/spoqahansansbold"
+                    android:includeFontPadding="false"
+                    android:text="마이페이지"
+                    android:textColor="@color/gray700"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/mypageProfile"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginBottom="24dp"
+                    app:srcCompat="@drawable/ic_img_nonprofile"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textView9" />
+
+                <ImageView
+                    android:id="@+id/mypageEditProfile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/mypageProfile"
+                    app:layout_constraintEnd_toEndOf="@+id/mypageProfile"
+                    app:srcCompat="@drawable/ic_editprofile" />
+
+                <com.example.siiot_android.Util.CustomView.MediumFontTextView
+                    android:id="@+id/mypageName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/gray700"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toEndOf="@+id/mypageProfile"
+                    app:layout_constraintTop_toTopOf="@+id/mypageProfile" />
+
+                <com.example.siiot_android.Util.CustomView.MediumFontTextViewActionBlue
+                    android:id="@+id/mypageStoreBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/actionblue_roundcorner_5_stroke"
+                    android:gravity="center_vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="6dp"
+                    android:text="스토어 보기"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="@+id/mypageProfile"
+                    app:layout_constraintStart_toStartOf="@+id/mypageName"
+                    app:layout_constraintTop_toBottomOf="@+id/mypageName" />
+
+                <com.example.siiot_android.Util.CustomView.MediumFontTextViewActionBlue
+                    android:id="@+id/mypageLoginBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/actionblue_roundcorner_5_stroke"
+                    android:gravity="center_vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="6dp"
+                    android:text="로그인 하기"
+                    android:textSize="14sp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@+id/mypageProfile"
+                    app:layout_constraintStart_toStartOf="@+id/mypageName"
+                    app:layout_constraintTop_toBottomOf="@+id/mypageName" />
+
+                <ImageView
+                    android:id="@+id/mypageEditNickname"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/mypageName"
+                    app:layout_constraintStart_toEndOf="@+id/mypageName"
+                    app:layout_constraintTop_toTopOf="@+id/mypageName"
+                    app:srcCompat="@drawable/ic_editnickname" />
+
+                <ImageView
+                    android:id="@+id/mypageSetting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_icon_setting" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/mypageSoldItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@color/white"
+                android:drawableStart="@drawable/ic_icon_mypage_1"
+                android:drawablePadding="16dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:paddingStart="27dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp"
+                android:text="판매 내역"
+                android:textColor="@color/gray700"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/mypagePurchasedItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@color/white"
+                android:drawableStart="@drawable/ic_icon_mypage_2"
+                android:drawablePadding="16dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:paddingStart="27dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp"
+                android:text="구매 내역"
+                android:textColor="@color/gray700"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/mypageWallet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@color/white"
+                android:drawableStart="@drawable/ic_icon_mypage_3"
+                android:drawablePadding="16dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:paddingStart="27dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp"
+                android:text="정산 내역"
+                android:textColor="@color/gray700"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/mypageAnnouncement"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@color/white"
+                android:drawableStart="@drawable/ic_icon_mypage_4"
+                android:drawablePadding="16dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:paddingStart="27dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp"
+                android:text="공지사항"
+                android:textColor="@color/gray700"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/mypageEvent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@color/white"
+                android:drawableStart="@drawable/ic_icon_mypage_5"
+                android:drawablePadding="16dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:paddingStart="27dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp"
+                android:text="이벤트"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/mypageCall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@color/white"
+                android:drawableStart="@drawable/ic_icon_mypage_6"
+                android:drawablePadding="16dp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:paddingStart="27dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp"
+                android:text="고객센터"
+                android:textColor="@color/gray700"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <RelativeLayout android:id="@+id/mypageBottomNavigation" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <include layout="@layout/bottom_navigation_view"/>
+    </RelativeLayout>
+
+</RelativeLayout>

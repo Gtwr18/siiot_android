@@ -14,12 +14,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.FourRowRecyclerViewItemDecoration
 import com.example.siiot_android.Util.SelectPictureRecyclerViewAdapter
+import com.example.siiot_android.Util.SiiotUtils
 import com.gun0912.tedpermission.PermissionListener
 import com.gun0912.tedpermission.TedPermission
 import kotlinx.android.synthetic.main.activity_upload_info_select_image.*
 
 class UploadInfoSelectImageActivity : AppCompatActivity() {
-    private val RANGE = 20
+    private val RANGE = 50
     var mAbsolutePath = arrayListOf<String>()
     var mFilesMarginF = arrayListOf<Float>()
     var mOffset = 0
@@ -42,7 +43,7 @@ class UploadInfoSelectImageActivity : AppCompatActivity() {
         tedPermission()
 
         uploadSelectImgTopTab.setNavigationOnClickListener {
-            onBackPressed()
+            SiiotUtils.onBackPressed(this)
         }
 
     }
@@ -141,7 +142,7 @@ class UploadInfoSelectImageActivity : AppCompatActivity() {
                 }
 
                 override fun onPermissionDenied(deniedPermissions: ArrayList<String>?) {
-                    onBackPressed()
+                    SiiotUtils.onBackPressed(this@UploadInfoSelectImageActivity)
                 }
             })
             .setDeniedMessage("접근 허용을 하셔야 사진을 올릴 수 있습니다.")

@@ -2,6 +2,7 @@ package com.example.siiot_android.data.network
 
 import com.example.siiot_android.data.domain.*
 import com.google.gson.JsonObject
+import okhttp3.RequestBody
 import retrofit2.http.*
 
 interface SiiotService {
@@ -32,8 +33,8 @@ interface SiiotService {
     @GET("api/v1/shopping_mall/")
     fun getShoppingMallList(@Header("Authorization") token: String) : retrofit2.Call<ArrayList<ShoppingMallItem>>
 
-    @HTTP(method = "POST", path = "api/v1/shopping_mall/searching/", hasBody = true)
-    fun searchShoppingMallList(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<ArrayList<ShoppingMallItem>>
+    @GET("api/v1/shopping_mall/searching/")
+    fun searchShoppingMallList(@Header("Authorization")token: String, @Query("search_query") keyword : String) : retrofit2.Call<ArrayList<ShoppingMallItem>>
 
     @HTTP(method = "POST", path = "api/v1/product/check_url/", hasBody = true)
     fun checkUrlValid(@Body data : JsonObject) : retrofit2.Call<Unit>
@@ -48,13 +49,13 @@ interface SiiotService {
     fun registerSeller(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<Unit>
 
     @GET("api/v1/category/first_category/")
-    fun getFirstCategory(@Header("Authorization") token : String) : retrofit2.Call<ArrayList<CategoryClass>>
+    fun getFirstCategory(@Header("Authorization") token : String?) : retrofit2.Call<ArrayList<CategoryClass>>
 
     @GET("api/v1/category/{id}/second_category/")
     fun getSecondCategory(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<ArrayList<CategoryClass>>
 
     @GET("api/v1/category/color/")
-    fun getColorList(@Header("Authorization") token : String) : retrofit2.Call<ArrayList<ColorClass>>
+    fun getColorList(@Header("Authorization") token : String?) : retrofit2.Call<ArrayList<ColorClass>>
 
     @GET("api/v1/category/{id}/size/")
     fun getSizeList(@Header("Authorization") token : String, @Path("id") categoryId : Int) : retrofit2.Call<ArrayList<SizeClass>>
@@ -68,12 +69,57 @@ interface SiiotService {
     @HTTP(method = "PUT", path = "api/v1/product/{id}/complete/", hasBody = true)
     fun uploadDataComplete(@Header("Authorization") token : String, @Path("id") id : Int, @Body data : JsonObject) : retrofit2.Call<Unit>
 
+    @HTTP(method = "PUT", path = "api/v1/product/{id}/edit/", hasBody = true)
+    fun uploadDataEdit(@Header("Authorization") token : String, @Path("id") id : Int, @Body data : JsonObject) : retrofit2.Call<Unit>
+
     @GET("api/v1/product/{id}/")
-    fun getProductDetail(@Path("id") id : Int) : retrofit2.Call<ProductClass>
+    fun getProductDetail(@Header("Authorization") token : String?, @Path("id") id : Int) : retrofit2.Call<ProductClass>
 
     @HTTP(method = "PUT", path = "api/v1/product/{id}/like/", hasBody = true)
     fun like(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<Unit>
 
-    @GET("api/v1/main/list/")
-    fun getMainList(@Header("Authorization") token : String? = null) : retrofit2.Call<MainRootObject>
+    @GET("api/v1/main/")
+    fun getMainList(@Header("Authorization") token : String? = null,@Query("page") page : Int = 1) : retrofit2.Call<MainRootObject>
+
+    @GET("api/v1/main/banner/")
+    fun getBanner(@Header("Authorization") token : String? = null) : retrofit2.Call<ArrayList<BannerClass>>
+
+    @GET("api/v1/product/likes/")
+    fun likesRetrieve(@Header("Authorization")token: String) : retrofit2.Call<ArrayList<MainProductClass>>
+
+    @HTTP(method = "POST", path = "api/v1/product/delete_like/", hasBody = true)
+    fun deleteLikes(@Header("Authorization")token: String, @Body data : JsonObject) : retrofit2.Call<Unit>
+
+    @GET("accounts/v1/logout/")
+    fun logout(@Header("Authorization")token: String?) : retrofit2.Call<Unit>
+
+    @GET("api/v1/product/filter/")
+    fun getMainFilteredItem(@Header("Authorization") token : String? = null,@Query("search_category") categoryId: Int?, @Query("search_color") colorId: Int?) : retrofit2.Call<MainRootObject>
+
+    @GET("api/v1/search/")
+    fun searchKeyword(@Query("search_query") keyword : String) : retrofit2.Call<SearchRootObject>
+
+    @GET("api/v1/search/product/")
+    fun searchProduct(@Query("search_query")keyword : String,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
+
+    @GET("api/v1/search/{id}/shopping_mall/")
+    fun searchMall(@Path("id") id : Int,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
+
+    @GET("api/v1/search/{id}/category/")
+    fun searchCategory(@Path("id") id : Int,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
+
+    @GET("api/v1/store/{id}/profile/")
+    fun getProfile(@Path("id") id : Int) : retrofit2.Call<SellerClass>
+
+    @GET("api/v1/store/{id}/sales/")
+    fun getStoreItems(@Header("Authorization") token : String? = null, @Path("id") id : Int) : retrofit2.Call<ArrayList<StoreItemClass>>
+
+    @HTTP(method = "PUT", path = "api/v1/product/{id}/sold/")
+    fun changeStateToSold(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<Unit>
+
+    @HTTP(method = "DELETE", path = "api/v1/product/{id}/")
+    fun deleteProduct(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<Unit>
+
+    @HTTP(method = "POST", path = "accounts/profile/", hasBody = true)
+    fun setProfileImage(@Header("Authorization") token:String ,@Body requestBody: RequestBody) : retrofit2.Call<Unit>
 }

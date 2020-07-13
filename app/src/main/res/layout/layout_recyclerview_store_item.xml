@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/storeItemBox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="2dp"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/storeItemImg"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/storeItemDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:textColor="@color/gray300"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/storeItemImg"
+        app:layout_constraintTop_toTopOf="@id/storeItemImg" />
+
+    <TextView
+        android:id="@+id/storeItemName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="20dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/gray700"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/storeItemDate"
+        app:layout_constraintTop_toBottomOf="@id/storeItemDate" />
+
+    <TextView
+        android:id="@+id/storeItemPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/spoqahansansbold"
+        android:includeFontPadding="false"
+        android:textColor="@color/gray700"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="@id/storeItemName"
+        app:layout_constraintTop_toBottomOf="@id/storeItemName" />
+
+    <ImageView
+        android:id="@+id/imageView15"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/storeItemImg"
+        app:layout_constraintStart_toStartOf="@+id/storeItemPrice"
+        app:srcCompat="@drawable/ic_store_eye" />
+
+    <TextView
+        android:id="@+id/storeItemViewCounts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:textColor="@color/gray300"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView15"
+        app:layout_constraintStart_toEndOf="@id/imageView15"
+        app:layout_constraintTop_toTopOf="@id/imageView15" />
+
+    <ImageView
+        android:id="@+id/imageView16"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/storeItemViewCounts"
+        app:layout_constraintStart_toEndOf="@+id/storeItemViewCounts"
+        app:layout_constraintTop_toTopOf="@+id/storeItemViewCounts"
+        app:srcCompat="@drawable/ic_store_heart" />
+
+    <TextView
+        android:id="@+id/storeItemHeartCounts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:textColor="@color/gray300"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView16"
+        app:layout_constraintStart_toEndOf="@id/imageView16"
+        app:layout_constraintTop_toTopOf="@id/imageView15" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

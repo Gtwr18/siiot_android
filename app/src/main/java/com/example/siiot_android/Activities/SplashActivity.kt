@@ -36,6 +36,8 @@ class SplashActivity : AppCompatActivity() {
                 override fun onResponse(call: Call<CheckInfoClass>, response: Response<CheckInfoClass>) {
                     if(response.code() == EXIST){
                         Token.sellerRegistered = response.body()!!.sellerRegistered
+                        Token.LoggedIn = true
+                        Token.id = response.body()!!.id
                         SiiotUtils.openActivity(this@SplashActivity, MainActivity::class.java)
                     }else if(response.code() == NO_USER){
                         SiiotUtils.openActivity(this@SplashActivity, EntryPointActivity::class.java)

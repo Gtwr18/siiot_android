@@ -29,7 +29,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_login_welcome" />
+                app:srcCompat="@drawable/welcome_icon" />
 
             <EditText
                 android:id="@+id/loginPhone"
@@ -41,9 +41,11 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray700"
                 android:hint="휴대폰 번호 입력"
+                android:inputType="number"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:maxLength="12"
+                android:theme="@style/EditTextStyle"
                 android:gravity="center_vertical"
                 android:background="@drawable/gray200_roundcorner_stroke"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -57,6 +59,7 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="24dp"
+                android:theme="@style/EditTextStyle"
                 android:background="@drawable/gray200_roundcorner_stroke"
                 android:fontFamily="@font/spoqahansansregular"
                 android:gravity="center_vertical"

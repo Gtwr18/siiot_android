@@ -2,8 +2,8 @@ package com.example.siiot_android.Activities.Upload.PresignedLevel
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.example.siiot_android.Activities.Upload.MainUploadLevel.UploadInfoActivity
 import com.example.siiot_android.Activities.Main.MainActivity
+import com.example.siiot_android.Activities.Upload.MainUploadLevel.UploadInfoActivity
 import com.example.siiot_android.R
 import com.example.siiot_android.Util.SiiotUtils
 import com.example.siiot_android.Util.Token
@@ -115,7 +115,7 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
         setContentView(R.layout.activity_upload_presign)
 
         uploadPresignTopTab.tabCloseBtn.setOnClickListener {
-            onBackPressed()
+            SiiotUtils.onBackPressed(this)
         }
         transaction.replace(R.id.uploadPresignFrame, UploadPresignedAlertFragment()).commit()
     }

@@ -1,8 +1,11 @@
 package com.example.siiot_android.Activities.CommonPage
 
+import android.app.Activity
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -17,18 +20,49 @@ import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_detail.*
 import kotlinx.android.synthetic.main.layout_detail_middle.*
 import kotlinx.android.synthetic.main.layout_top_tab_detail.*
+import kotlinx.android.synthetic.main.layout_top_tab_detail.view.*
 import retrofit2.Call
 import retrofit2.Response
 
 class DetailActivity : AppCompatActivity() {
     val NO_ID = -100
+    var isChanged = false
+    private val UNOPENED = 1
+    private val TEST = 2
+    private val ONCETWICE = 3
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if(event?.action == KeyEvent.ACTION_DOWN){
+            when(keyCode){
+                KeyEvent.KEYCODE_BACK->{
+                    if(isChanged == true){
+                        var resultIntent = Intent()
+                        resultIntent.putExtra("isChanged",isChanged)
+                        setResult(Activity.RESULT_OK,resultIntent)
+                    }
+                    finish()
+                    SiiotUtils.goBackWithAnim(this@DetailActivity)
+                }
+            }
+        }
+        return super.onKeyDown(keyCode, event)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail)
         val id = intent.getIntExtra("id", NO_ID)
+        detailTop.topTab.apply {
+            setNavigationIcon(R.drawable.ic_back)
+            setNavigationOnClickListener {
+                val resultIntent = Intent()
+                resultIntent.putExtra("isChanged", isChanged)
+                setResult(Activity.RESULT_OK, resultIntent)
+                finish()
+                SiiotUtils.goBackWithAnim(this@DetailActivity)
+            }
+        }
         if(id != NO_ID){
-            HttpCore.service.getProductDetail(id).enqueue(object : retrofit2.Callback<ProductClass>{
+            HttpCore.service.getProductDetail(Token.token, id).enqueue(object : retrofit2.Callback<ProductClass>{
                 override fun onFailure(call: Call<ProductClass>, t: Throwable) {
                     t.printStackTrace()
                 }
@@ -39,27 +73,42 @@ class DetailActivity : AppCompatActivity() {
                 ) {
                     if(response.isSuccessful){
                         val data = response.body()!!
-
                         if(data.isLiked){
                             detailHeartBtn.setImageResource(R.drawable.ic_heart_on)
+                        }
+                        detailSubmitBtn.let {
+                            if(data.sold){
+                                it.setColorGray()
+                                it.isClickable = false
+                            }else{
+                                it.setColorActionBlue()
+                                it.isClickable = true
+                            }
                         }
                         Glide.with(this@DetailActivity)
                             .load(data.thumbnailImageUrl)
                             .centerCrop()
                             .into(detailThumbnailImg)
-                        detailDicountRate.text = data.discountRate.toString() + "%"
-                        if(data.isReceipt){
-                            detailReceipt.visibility = View.VISIBLE
+                        data.discountRate?.let{
+                            detailDicountRate.text = it.toInt().toString() + "%"
+                            detailDicountRate.visibility = View.VISIBLE
                         }
-                        if(data.freeDelivery){
-                            detailFreeDeliveryMark.visibility = View.VISIBLE
+                        if(!data.isReceipt && !data.freeDelivery){
+                            detailMarkBox.visibility = View.GONE
+                        }else{
+                            if(data.isReceipt){
+                                detailReceipt.visibility = View.VISIBLE
+                            }
+                            if(data.freeDelivery){
+                                detailFreeDeliveryMark.visibility = View.VISIBLE
+                            }
                         }
                         detailProductName.text = data.name
                         detailProductPrice.text = SiiotUtils.changePriceFormat(data.price)
                         data.listPrice?.let {
                             detailListPrice.text = SiiotUtils.changePriceFormat(it)
                         }
-                        detailCategorySmall.text = data.category
+                        detailCategorySmall.text = data.secondCategory.name
                         detailAge.text = data.age
                         detailViewCounts.text = data.views.toString()
 
@@ -68,30 +117,52 @@ class DetailActivity : AppCompatActivity() {
                         }else{
                             detailDescription.text = data.description
                         }
-                        data.images.let {
-                            for(i in 0 until it.size){
-                                val newImg = ImageView(this@DetailActivity)
-                                newImg.apply {
-                                    LinearLayout.LayoutParams(
-                                        LinearLayout.LayoutParams.MATCH_PARENT,
-                                        LinearLayout.LayoutParams.WRAP_CONTENT
-                                    ).let {
-                                        layoutParams = it
+                        if(data.images.size != 0){
+                            data.images.let {
+                                for(i in 0 until it.size){
+                                    val newImg = ImageView(this@DetailActivity)
+                                    newImg.apply {
+                                        LinearLayout.LayoutParams(
+                                            LinearLayout.LayoutParams.MATCH_PARENT,
+                                            LinearLayout.LayoutParams.WRAP_CONTENT
+                                        ).let {
+                                            layoutParams = it
+                                        }
                                     }
+                                    Glide.with(this@DetailActivity)
+                                        .load(it[i].image)
+                                        .into(newImg)
+                                    detailImageBox.addView(newImg)
                                 }
-                                Glide.with(this@DetailActivity)
-                                    .load(it[i])
-                                    .into(newImg)
-                                detailImageBox.addView(newImg)
                             }
                         }
+                        if(data.crawlImages.size != 0){
+                            data.crawlImages.let {
+                                for(i in 0 until it.size){
+                                    val newImg = ImageView(this@DetailActivity)
+                                    newImg.apply {
+                                        LinearLayout.LayoutParams(
+                                            LinearLayout.LayoutParams.MATCH_PARENT,
+                                            LinearLayout.LayoutParams.WRAP_CONTENT
+                                        ).let {
+                                            layoutParams = it
+                                        }
+                                    }
+                                    Glide.with(this@DetailActivity)
+                                        .load(it[i].image)
+                                        .into(newImg)
+                                    detailImageBox.addView(newImg)
+                                }
+                            }
+                        }
+
                         Glide.with(this@DetailActivity)
                             .load(data.shoppingMall.mallImg)
                             .into(detailMallImage)
                         detailMallName.text = data.shoppingMall.name
                         detailProductLinkBtn.setOnClickListener {
                             var sendingData = JsonObject()
-                            sendingData.addProperty("product_url", data.shoppingMall.domain)
+                            sendingData.addProperty("product_url", data.productUrl)
                             HttpCore.service.checkUrlValid(sendingData).enqueue(object : retrofit2.Callback<Unit>{
                                 override fun onFailure(call: Call<Unit>, t: Throwable) {
                                     t.printStackTrace()
@@ -104,7 +175,7 @@ class DetailActivity : AppCompatActivity() {
                                     if(response.isSuccessful){
                                         if(response.code() == 200){
                                             SiiotUtils.openActivity(this@DetailActivity, WebViewActivity :: class.java){
-                                                putString("url", data.shoppingMall.domain)
+                                                putString("pageurl", data.productUrl)
                                             }
                                         }else{
                                             SiiotUtils.makeToast(this@DetailActivity, "현재는 없는 상품인가봐요 ㅠ")
@@ -113,14 +184,34 @@ class DetailActivity : AppCompatActivity() {
                                 }
                             })
                         }
-                        detailCategory.text =data.category
+
+                        detailSellerImg.setOnClickListener {
+                            SiiotUtils.openActivity(this@DetailActivity, StoreActivity::class.java){
+                                putInt("id", data.seller.id)
+                            }
+                        }
+
+                        detailSellerName.setOnClickListener {
+                            SiiotUtils.openActivity(this@DetailActivity, StoreActivity::class.java){
+                                putInt("id", data.seller.id)
+                            }
+                        }
+
+                        detailCategory.text = data.firstCategory.name + ">" + data.secondCategory.name
                         val color = ColorDrawable(Color.parseColor(data.color.colorCode))
                         detailColorImage.setImageDrawable(color)
 
                         detailColorText.text = data.color.color
-                        detailSize.text = data.size
+                        detailSize.text = data.size.name
 
-                        detailPurchasedTime.text = data.purchasedTime
+                        detailPurchasedTime.text = data.purchasedYear.toString() + "년 " + data.purchasedMonth.toString() + "월"
+
+                        when(data.condition){
+                            UNOPENED -> detailStatus.text = "미개봉 새상품"
+                            TEST -> detailStatus.text = "시착 상품"
+                            ONCETWICE -> detailStatus.text = "한두번 착용"
+                            else -> detailStatus.text = "여러번 착용"
+                        }
 
                         data.replies?.let {
                             detailQuestionBox.visibility = View.VISIBLE
@@ -170,6 +261,7 @@ class DetailActivity : AppCompatActivity() {
                                     ) {
                                         if(response.code() == 206){
                                             data.isLiked = !data.isLiked
+                                            isChanged = true
                                             if(data.isLiked){
                                                 detailHeartBtn.setImageResource(R.drawable.ic_heart_on)
                                             }else{

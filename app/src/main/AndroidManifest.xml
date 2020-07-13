@@ -15,10 +15,22 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
-        <activity android:name=".Activities.CommonPage.PurchaseActivity"></activity>
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
+        tools:ignore="GoogleAppIndexingWarning">
+        <activity android:name=".Activities.Mypage.SettingActivity"></activity>
+        <activity android:name=".Activities.CommonPage.StoreActivity" />
+        <activity android:name=".Activities.Mypage.NoticeActivity" />
+        <activity android:name=".Activities.Mypage.WalletActivity" />
+        <activity android:name=".Activities.Mypage.DealPageActivity" />
+        <activity android:name=".Activities.Mypage.MypageActivity" />
+        <activity android:name=".Activities.Main.SearchResultActivity" />
+        <activity android:name=".Activities.Main.SearchActivity" />
+        <activity android:name=".Activities.CommonPage.DetailOwnerActivity" />
+        <activity android:name=".Activities.CommonPage.PurchaseActivity" />
         <activity android:name=".Activities.CommonPage.DetailQnAActivity" />
         <activity android:name=".Activities.CommonPage.WebViewActivity" />
         <activity android:name=".Activities.Chat.ChatRoomActivity" />
@@ -26,7 +38,7 @@
         <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoImageCropActivity" />
         <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoSelectImageActivity" />
         <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoActivity" />
-        <activity android:name=".Activities.FavoriteActivity" />
+        <activity android:name=".Activities.Favorite.FavoriteActivity" />
         <activity android:name=".Activities.Upload.PresignedLevel.UploadPresignedActivity" />
         <activity
             android:name=".Activities.SignInAndUp.ResetPWActivity"

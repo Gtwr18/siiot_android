@@ -19,7 +19,6 @@ import com.example.siiot_android.Util.SiiotUtils
 import com.example.siiot_android.Util.Token
 import com.example.siiot_android.data.domain.ShoppingMallItem
 import com.example.siiot_android.data.network.HttpCore
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.fragment_upload_presigned_select_mall.*
 import retrofit2.Call
 import retrofit2.Response
@@ -185,9 +184,7 @@ class UploadPresignedSelectMall : Fragment() {
                         setColorGray()
                         isClickable = false
                     }
-                    var data = JsonObject()
-                    data.addProperty("keyword", presignedSelectMallSearch.text.toString())
-                    HttpCore.service.searchShoppingMallList(Token.token!!, data).enqueue(object : retrofit2.Callback<ArrayList<ShoppingMallItem>>{
+                    HttpCore.service.searchShoppingMallList(Token.token!!, presignedSelectMallSearch.text.toString()).enqueue(object : retrofit2.Callback<ArrayList<ShoppingMallItem>>{
                         override fun onFailure(
                             call: Call<ArrayList<ShoppingMallItem>>,
                             t: Throwable

@@ -4,10 +4,12 @@ import com.google.gson.annotations.SerializedName
 
 data class TokenClass(
     @SerializedName("token") val token : String,
-    @SerializedName("seller_registered") val sellerRegistered : Boolean = false
+    @SerializedName("seller_registered") val sellerRegistered : Boolean = false,
+    @SerializedName("id") val id : Int
 )
 data class CheckInfoClass(
-    @SerializedName("seller_registered") val sellerRegistered: Boolean = false
+    @SerializedName("seller_registered") val sellerRegistered: Boolean = false,
+    @SerializedName("id") val id : Int
 )
 
 data class TempKeyClass(
@@ -31,6 +33,12 @@ data class tempUploadCompleted(
     @SerializedName("id") val id : Int,
     @SerializedName("receipt_image_url") val receiptImgUrl : String? = null,
     @SerializedName("crawl_data") val crawlData : CrawlData
+)
+
+data class BannerClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("image_url") var imageUrl: String,
+    @SerializedName("order") var order : Int
 )
 
 data class CrawlData(
@@ -67,6 +75,9 @@ data class S3PresignedUrl(
     @SerializedName("content_type") var contentType : String,
     @SerializedName("key") var key : String
 )
+data class ImageUrl(
+    @SerializedName("image_url") val image : String
+)
 
 
 data class ProductClass(
@@ -86,16 +97,19 @@ data class ProductClass(
     @SerializedName("discount_rate") val discountRate : Float? = null,
     @SerializedName("free_delivery") val freeDelivery : Boolean,
     @SerializedName("content") val description : String,
-    @SerializedName("images") val images : ArrayList<String>,
-    @SerializedName("crawled_images") val crawlImages : ArrayList<String>,
-    @SerializedName("category") val category : String,
-    @SerializedName("size") val size : String,
+    @SerializedName("images") val images : ArrayList<ImageUrl>,
+    @SerializedName("crawled_images") val crawlImages : ArrayList<ImageUrl>,
+    @SerializedName("first_category") val firstCategory : CategoryClass,
+    @SerializedName("second_category") val secondCategory : CategoryClass,
+    @SerializedName("size") val size : SizeClass,
     @SerializedName("color") val color : ColorClass,
-    @SerializedName("purchased_time") val purchasedTime : String,
+    @SerializedName("purchased_year") val purchasedYear : Int,
+    @SerializedName("purchased_month") val purchasedMonth : Int,
     @SerializedName("replies") val replies : ReplyClass?,
     @SerializedName("product_url") val productUrl : String,
     @SerializedName("delivery_policy") val deliveryPolicy : DeliveryClass,
-    @SerializedName("seller") val seller : SellerClass
+    @SerializedName("seller") val seller : SellerClass,
+    @SerializedName("condition") val condition : Int
 )
 
 data class ReplyClass(
@@ -137,7 +151,8 @@ data class MainProductClass(
     @SerializedName("int_price") val intPrice : Int?,
     @SerializedName("has_receipt") val hasReceipt : Boolean,
     @SerializedName("sold") val sold : Boolean,
-    @SerializedName("is_owner") val isOwner : Boolean
+    @SerializedName("is_owner") val isOwner : Boolean,
+    var onEdit : Boolean = false
 )
 
 data class MainRootObject(
@@ -146,3 +161,38 @@ data class MainRootObject(
     @SerializedName("previous") val prev : Int?,
     @SerializedName("results") val results : ArrayList<MainProductClass>
 )
+
+data class SearchCategoryClass(
+    @SerializedName("name") val name : String,
+    @SerializedName("id") val id : Int,
+    @SerializedName("count") val count : Int
+)
+
+data class SearchMallClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("domain") val domain : String?,
+    @SerializedName("image") val image : String,
+    @SerializedName("count") val count : Int
+)
+
+data class SearchRootObject(
+    @SerializedName("shopping_mall_result") val shoppingMallResult : ArrayList<SearchMallClass>,
+    @SerializedName("category_result") val categoryResult : ArrayList<SearchCategoryClass>,
+    @SerializedName("product_result") val productResult : Int
+)
+
+data class StoreItemClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("price") val price : Int,
+    @SerializedName("thumbnail_image_url") val thumbnailImageUrl: String,
+    @SerializedName("view_count") val viewCount : Int,
+    @SerializedName("like_count") val heartCount : Int,
+    @SerializedName("sold") val isSold : Boolean,
+    @SerializedName("uploaded_at") val uploadedAt : String,
+    @SerializedName("is_owner") val isOwner: Boolean
+)
+
+
+

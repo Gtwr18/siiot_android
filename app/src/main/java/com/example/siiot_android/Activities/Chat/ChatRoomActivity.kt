@@ -66,12 +66,12 @@ private class EchoWebSocketListener(context: Context): WebSocketListener() {
 
     override fun onMessage(webSocket: WebSocket, text: String) {
         output("Receiving : " + text!!)
-        SiiotUtils.makeToast(context, text)
+//        SiiotUtils.makeToast(context, text)
     }
 
     override fun onMessage(webSocket: WebSocket, bytes: ByteString) {
         output("Receiving bytes : " + bytes!!.hex())
-        SiiotUtils.makeToast(context, bytes.toString())
+//        SiiotUtils.makeToast(context, bytes.toString())
     }
 
     override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {

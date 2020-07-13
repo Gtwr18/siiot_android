@@ -45,6 +45,7 @@ class EntryPointActivity : AppCompatActivity() {
         }
 
         entryPointVisitor.setOnClickListener {
+            Token.getRidOfSiiotToken(this)
             SiiotUtils.openActivity(this, MainActivity::class.java)
         }
     }

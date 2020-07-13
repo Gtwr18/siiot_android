@@ -8,10 +8,10 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/bottomNavigationView"
+            app:itemIconSize="32dp"
             app:menu="@menu/bottom_navigation_menu"
             android:background="@color/white">
 
     </com.ittianyu.bottomnavigationviewex.BottomNavigationViewEx>
-
   </RelativeLayout>
 </merge>
