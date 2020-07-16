@@ -39,6 +39,11 @@
         parent="Widget.Design.BottomSheet.Modal">
         <item name="android:background">@drawable/rounded_bottom_sheet_dialog</item>
     </style>
+    <!--tab layout-->
+    <style name="CustomShopTabLayout" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/spoqahansansregular</item>
+    </style>
 
 
 </resources>

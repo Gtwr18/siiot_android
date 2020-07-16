@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.SignInAndUp.SMSCertificationActivity">
-    <com.example.siiot_android.Util.CustomView.CustomTopTabBoth
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBoth
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/certificationTopTab"/>
@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:id="@+id/textView3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -129,7 +129,7 @@
         android:id="@+id/certificationBottom"
         android:layout_alignParentBottom="true"
         >
-        <com.example.siiot_android.Util.CustomView.CustomBottomBtn
+        <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/certificationSubmit"

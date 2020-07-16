@@ -5,17 +5,193 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Mypage.SettingActivity">
-    <com.example.siiot_android.Util.CustomView.CustomTopTabBack
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/settingTop"
         app:BackTabText="설정"/>
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/gray100"
         android:layout_below="@id/settingTop">
-        
-    </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/gray100"
+            android:orientation="vertical"
+            >
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="알림"
+                android:textColor="@color/gray400"
+                android:textSize="12sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:visibility="gone"
+                />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="푸시 알림 받기"
+                android:background="@color/white"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="1dp"
+                android:visibility="gone"
+                />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="약관 및 방침"
+                android:textColor="@color/gray400"
+                android:textSize="12sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"/>
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="이용 약관"
+                android:id="@+id/termsOfUse"
+                android:background="@color/white"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="1dp"
+                />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="개인정보 처리방침"
+                android:id="@+id/privatePolicy"
+                android:background="@color/white"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="1dp"
+                />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="버전 관리"
+                android:textColor="@color/gray400"
+                android:textSize="12sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:visibility="gone"/>
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="버전 정보"
+                android:id="@+id/version"
+                android:background="@color/white"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="1dp"
+                android:visibility="gone"
+                />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="오픈소스 라이선스"
+                android:id="@+id/openSourceLicense"
+                android:background="@color/white"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="1dp"
+                android:visibility="gone"
+                />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="계정 관리"
+                android:textColor="@color/gray400"
+                android:textSize="12sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"/>
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="로그아웃"
+                android:id="@+id/logout"
+                android:background="@color/white"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="1dp"
+                />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="회원탈퇴"
+                android:id="@+id/signOut"
+                android:background="@color/white"
+                android:textColor="@color/gray700"
+                android:textSize="16sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="1dp"
+                android:visibility="gone"
+                />
+        </LinearLayout>
+
+    </ScrollView>
 
 </RelativeLayout>

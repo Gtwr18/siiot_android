@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.example.siiot_android">
+    package="com.mondeique.siiot">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -21,47 +21,103 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning">
-        <activity android:name=".Activities.Mypage.SettingActivity"></activity>
-        <activity android:name=".Activities.CommonPage.StoreActivity" />
-        <activity android:name=".Activities.Mypage.NoticeActivity" />
-        <activity android:name=".Activities.Mypage.WalletActivity" />
-        <activity android:name=".Activities.Mypage.DealPageActivity" />
-        <activity android:name=".Activities.Mypage.MypageActivity" />
-        <activity android:name=".Activities.Main.SearchResultActivity" />
-        <activity android:name=".Activities.Main.SearchActivity" />
-        <activity android:name=".Activities.CommonPage.DetailOwnerActivity" />
-        <activity android:name=".Activities.CommonPage.PurchaseActivity" />
-        <activity android:name=".Activities.CommonPage.DetailQnAActivity" />
-        <activity android:name=".Activities.CommonPage.WebViewActivity" />
-        <activity android:name=".Activities.Chat.ChatRoomActivity" />
-        <activity android:name=".Activities.CommonPage.DetailActivity" />
-        <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoImageCropActivity" />
-        <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoSelectImageActivity" />
-        <activity android:name=".Activities.Upload.MainUploadLevel.UploadInfoActivity" />
-        <activity android:name=".Activities.Favorite.FavoriteActivity" />
-        <activity android:name=".Activities.Upload.PresignedLevel.UploadPresignedActivity" />
         <activity
-            android:name=".Activities.SignInAndUp.ResetPWActivity"
+            android:name="com.mondeique.siiot.Activities.Mypage.NoticeDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Chat.ChatActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Mypage.SettingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.CommonPage.StoreActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Mypage.NoticeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Mypage.WalletActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Mypage.DealPageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Mypage.MypageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Main.SearchResultActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Main.SearchActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.CommonPage.DetailOwnerActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.CommonPage.PurchaseActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.CommonPage.DetailQnAActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.CommonPage.WebViewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Chat.ChatRoomActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.CommonPage.DetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Upload.MainUploadLevel.UploadInfoImageCropActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Upload.MainUploadLevel.UploadInfoSelectImageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Upload.MainUploadLevel.UploadInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Favorite.FavoriteActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Upload.PresignedLevel.UploadPresignedActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.ResetPWActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Activities.SignInAndUp.FindPWCertificationActivity"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".Activities.SignInAndUp.SetNickNameActivity" />
-        <activity
-            android:name=".Activities.SignInAndUp.SignUpPWActivity"
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.FindPWCertificationActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Activities.SignInAndUp.SMSCertificationActivity"
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.SetNickNameActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Activities.SignInAndUp.FindPWActivity"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".Activities.SignInAndUp.LoginActivity" />
-        <activity
-            android:name=".Activities.SignInAndUp.PhoneConfirmActivity"
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.SignUpPWActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Activities.SplashActivity"
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.SMSCertificationActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.FindPWActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.LoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.PhoneConfirmActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.SplashActivity"
+            android:screenOrientation="portrait"
             android:theme="@style/SplashTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -69,8 +125,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".Activities.SignInAndUp.EntryPointActivity" />
-        <activity android:name=".Activities.Main.MainActivity" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.SignInAndUp.EntryPointActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.mondeique.siiot.Activities.Main.MainActivity"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

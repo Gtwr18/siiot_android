@@ -35,7 +35,7 @@
             android:layout_marginBottom="4dp"
             android:background="@color/white">
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextViewWhite
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextViewWhite
                 android:id="@+id/detailDicountRate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -162,16 +162,29 @@
                 app:layout_constraintTop_toBottomOf="@+id/detailCategorySmall"
                 app:srcCompat="@drawable/ic_detail_eye" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextViewGray500
+            <TextView
                 android:id="@+id/detailViewCounts"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:includeFontPadding="false"
+                android:layout_marginStart="2dp"
                 android:textSize="14sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:textColor="@color/gray400"
                 app:layout_constraintBottom_toBottomOf="@id/imageView11"
                 app:layout_constraintStart_toEndOf="@id/imageView11"
                 app:layout_constraintTop_toTopOf="@id/imageView11" />
+
+            <TextView
+                android:id="@+id/detailHeartCounts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:textSize="14sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:textColor="@color/gray400"
+                app:layout_constraintBottom_toBottomOf="@+id/imageView13"
+                app:layout_constraintStart_toEndOf="@+id/imageView13"
+                app:layout_constraintTop_toTopOf="@+id/imageView13" />
 
             <ImageView
                 android:id="@+id/imageView12"
@@ -183,12 +196,14 @@
                 app:layout_constraintTop_toTopOf="@+id/detailCategorySmall"
                 app:srcCompat="@drawable/ic_dot" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextViewGray500
+            <TextView
                 android:id="@+id/detailAge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:includeFontPadding="false"
+                android:textColor="@color/gray400"
+                android:fontFamily="@font/spoqahansansregular"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="@id/imageView12"
                 app:layout_constraintStart_toEndOf="@id/imageView12"
@@ -206,6 +221,16 @@
                 app:layout_constraintStart_toStartOf="@+id/detailDicountRate"
                 app:layout_constraintTop_toBottomOf="@+id/detailProductPrice"
                 app:layout_goneMarginStart="20dp" />
+
+            <ImageView
+                android:id="@+id/imageView13"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                app:layout_constraintBottom_toBottomOf="@+id/detailViewCounts"
+                app:layout_constraintStart_toEndOf="@+id/detailViewCounts"
+                app:layout_constraintTop_toTopOf="@+id/detailViewCounts"
+                app:srcCompat="@drawable/ic_detail_heart" />
         </androidx.constraintlayout.widget.ConstraintLayout>
         <LinearLayout
             android:layout_width="match_parent"
@@ -263,7 +288,8 @@
                 android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="@+id/detailMallImage"
                 app:layout_constraintStart_toStartOf="@+id/detailMallImage"
-                app:layout_constraintTop_toBottomOf="@+id/detailMallName" />
+                app:layout_constraintTop_toBottomOf="@+id/detailMallName"
+                app:layout_goneMarginTop="24dp" />
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/detailMallImage"
@@ -327,7 +353,7 @@
                 android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/gray300_roundcorner_40_stroke"
@@ -374,7 +400,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp" />
 
-                <com.example.siiot_android.Util.CustomView.MediumFontTextView
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                     android:id="@+id/detailColorText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -400,7 +426,7 @@
                 app:layout_constraintStart_toStartOf="@+id/textView36"
                 app:layout_constraintTop_toBottomOf="@+id/textView36" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:id="@+id/detailSize"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -428,7 +454,7 @@
                 android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="@+id/textView34"
                 app:layout_constraintTop_toBottomOf="@+id/textView34" />
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/gray300_roundcorner_40_stroke"
@@ -443,7 +469,7 @@
                 app:layout_constraintStart_toEndOf="@id/textView36"
                 android:id="@+id/detailPurchasedTime"
                 android:layout_marginStart="16dp"/>
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/gray300_roundcorner_40_stroke"
@@ -488,7 +514,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <com.example.siiot_android.Util.CustomView.MediumFontTextViewActionBlue
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextViewActionBlue
                     android:id="@+id/detailQuestionMore"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -623,7 +649,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:id="@+id/detailSellerName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -675,10 +701,11 @@
                     android:layout_height="wrap_content"
                     app:srcCompat="@drawable/ic_icon_star_off" />
 
-                <com.example.siiot_android.Util.CustomView.MediumFontTextView
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                     android:id="@+id/detailSellerScore"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
                     android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:text="0.0"

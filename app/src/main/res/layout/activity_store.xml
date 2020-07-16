@@ -4,70 +4,121 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gray200"
+    android:background="@color/gray100"
     tools:context=".Activities.CommonPage.StoreActivity">
 
-    <com.example.siiot_android.Util.CustomView.CustomTopTabBack
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
         android:id="@+id/storeTop"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:BackTabText="스토어" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/storeMid"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/storeTop"
-        android:background="@color/white">
-
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/storeProfile"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="16dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_img_nonprofile" />
-
-        <com.example.siiot_android.Util.CustomView.MediumFontTextView
-            android:id="@+id/storeName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:includeFontPadding="false"
-            android:textColor="@color/gray700"
-            android:textSize="16sp"
-            app:layout_constraintStart_toEndOf="@+id/storeProfile"
-            app:layout_constraintTop_toTopOf="@+id/storeProfile" />
-
-        <ImageView
-            android:id="@+id/imageView14"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            app:layout_constraintBottom_toBottomOf="@+id/storeProfile"
-            app:layout_constraintStart_toEndOf="@+id/storeProfile"
-            app:srcCompat="@drawable/ic_icon_star_on" />
-
-        <com.example.siiot_android.Util.CustomView.MediumFontTextView
-            android:id="@+id/storeScore"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:scrollbarSize="12sp"
-            app:layout_constraintBottom_toBottomOf="@+id/imageView14"
-            app:layout_constraintStart_toEndOf="@+id/imageView14"
-            app:layout_constraintTop_toTopOf="@+id/imageView14" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/storeRecyclerView"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/storeNestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/storeMid"
-        android:layout_marginTop="4dp" />
+        android:layout_below="@id/storeTop">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/storeMid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/storeProfile"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_img_nonprofile" />
+
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextView
+                    android:id="@+id/storeName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:textColor="@color/gray700"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toEndOf="@+id/storeProfile"
+                    app:layout_constraintTop_toTopOf="@+id/storeProfile" />
+
+                <ImageView
+                    android:id="@+id/storeStar1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/storeProfile"
+                    app:layout_constraintStart_toEndOf="@+id/storeProfile"
+                    app:srcCompat="@drawable/ic_rating_star_off" />
+
+                <ImageView
+                    android:id="@+id/storeStar2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/storeStar1"
+                    app:layout_constraintStart_toEndOf="@+id/storeStar1"
+                    app:layout_constraintTop_toTopOf="@+id/storeStar1"
+                    app:srcCompat="@drawable/ic_rating_star_off" />
+
+                <ImageView
+                    android:id="@+id/storeStar3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/storeStar2"
+                    app:layout_constraintStart_toEndOf="@+id/storeStar2"
+                    app:layout_constraintTop_toTopOf="@+id/storeStar2"
+                    app:srcCompat="@drawable/ic_rating_star_off" />
+
+                <ImageView
+                    android:id="@+id/storeStar4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/storeStar3"
+                    app:layout_constraintStart_toEndOf="@+id/storeStar3"
+                    app:layout_constraintTop_toTopOf="@+id/storeStar3"
+                    app:srcCompat="@drawable/ic_rating_star_off" />
+
+                <ImageView
+                    android:id="@+id/storeStar5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/storeStar4"
+                    app:layout_constraintStart_toEndOf="@+id/storeStar4"
+                    app:layout_constraintTop_toTopOf="@+id/storeStar4"
+                    app:srcCompat="@drawable/ic_rating_star_off" />
+
+
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextView
+                    android:id="@+id/storeScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:scrollbarSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="@+id/storeStar5"
+                    app:layout_constraintStart_toEndOf="@+id/storeStar5"
+                    app:layout_constraintTop_toTopOf="@+id/storeStar5" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/storeRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/storeMid"
+                android:layout_marginTop="4dp"
+                android:nestedScrollingEnabled="false" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 </RelativeLayout>

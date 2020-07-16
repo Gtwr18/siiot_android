@@ -16,7 +16,7 @@
             app:navigationIcon="@drawable/ic_close"
             android:id="@+id/uploadSelectImgTopTab">
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"

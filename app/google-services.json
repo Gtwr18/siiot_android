@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "331602255453",
+    "firebase_url": "https://sii-ot.firebaseio.com",
+    "project_id": "sii-ot",
+    "storage_bucket": "sii-ot.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:331602255453:android:a795445ba29307630d77b4",
+        "android_client_info": {
+          "package_name": "com.mondeique.siiot"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "331602255453-uke6slp41k9snm2f1161n6a0iv70ei4o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mondeique.siiot",
+            "certificate_hash": "297dfb4952031885f4ccd64311a02c3d65c80c33"
+          }
+        },
+        {
+          "client_id": "331602255453-615ar9bgnkcis7221bg3e9a8knh9tb9b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbkR2zQcmSO2Ks8mKpWU_E_Sxpizwxug0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "331602255453-615ar9bgnkcis7221bg3e9a8knh9tb9b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

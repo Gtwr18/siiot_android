@@ -19,15 +19,15 @@
             android:layout_height="match_parent"
             app:elevation="0dp">
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
                 android:includeFontPadding="false"
-                android:text="내가 찜한 상품"
+                android:text="찜한 상품"
                 android:textSize="14sp" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:id="@+id/favoriteEditBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -41,7 +41,7 @@
                 android:text="편집"
                 android:textSize="14sp" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextViewActionBlue
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextViewActionBlue
                 android:id="@+id/favoriteEditCompleteBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -85,13 +85,13 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_heart_nocontent" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:id="@+id/textView10"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="아직 찜한 상품이 없어요"
-                android:textColor="@color/gray700"
+                android:textColor="@color/gray300"
                 android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="@+id/favoriteMidBox"
                 app:layout_constraintStart_toStartOf="@+id/favoriteMidBox"
@@ -104,7 +104,7 @@
             android:id="@+id/favoriteBottomNavigation"
             />
 
-        <com.example.siiot_android.Util.CustomView.CustomBottomBtn
+        <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
             android:id="@+id/favoriteBottomBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

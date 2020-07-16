@@ -4,7 +4,7 @@
     android:orientation="vertical" android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.example.siiot_android.Util.CustomView.MediumFontTextView
+    <com.mondeique.siiot.Util.CustomView.MediumFontTextView
         android:id="@+id/bottomSheetListTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -13,7 +13,7 @@
         android:paddingBottom="24dp"
         android:textSize="18sp" />
 
-    <com.example.siiot_android.Util.CustomView.MediumFontTextView
+    <com.mondeique.siiot.Util.CustomView.MediumFontTextView
         android:id="@+id/bottomSheetFirstCategory"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

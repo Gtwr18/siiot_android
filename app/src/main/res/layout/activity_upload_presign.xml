@@ -5,7 +5,26 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Upload.PresignedLevel.UploadPresignedActivity">
-    <com.example.siiot_android.Util.CustomView.CustomTopTabClose
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/checkLinkLoading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.4"
+        android:background="@color/gray700"
+        android:elevation="1dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabClose
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/uploadPresignTopTab"/>

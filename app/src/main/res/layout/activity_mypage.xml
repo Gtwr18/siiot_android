@@ -59,7 +59,7 @@
                     app:layout_constraintEnd_toEndOf="@+id/mypageProfile"
                     app:srcCompat="@drawable/ic_editprofile" />
 
-                <com.example.siiot_android.Util.CustomView.MediumFontTextView
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                     android:id="@+id/mypageName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -70,7 +70,7 @@
                     app:layout_constraintStart_toEndOf="@+id/mypageProfile"
                     app:layout_constraintTop_toTopOf="@+id/mypageProfile" />
 
-                <com.example.siiot_android.Util.CustomView.MediumFontTextViewActionBlue
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextViewActionBlue
                     android:id="@+id/mypageStoreBtn"
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"
@@ -87,7 +87,7 @@
                     app:layout_constraintStart_toStartOf="@+id/mypageName"
                     app:layout_constraintTop_toBottomOf="@+id/mypageName" />
 
-                <com.example.siiot_android.Util.CustomView.MediumFontTextViewActionBlue
+                <com.mondeique.siiot.Util.CustomView.MediumFontTextViewActionBlue
                     android:id="@+id/mypageLoginBtn"
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"

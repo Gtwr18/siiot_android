@@ -1,0 +1,65 @@
+package com.mondeique.siiot.Util.CustomView
+
+import android.content.Context
+import android.content.res.TypedArray
+import android.util.AttributeSet
+import android.view.LayoutInflater
+import android.widget.ImageView
+import android.widget.RelativeLayout
+import android.widget.TextView
+import androidx.appcompat.widget.Toolbar
+import com.mondeique.siiot.R
+import kotlinx.android.synthetic.main.layout_top_tab_back.view.*
+
+class CustomTopTabBack : RelativeLayout{
+    lateinit var tab : Toolbar
+    lateinit var tabText : TextView
+    lateinit var tabBackBtn : ImageView
+    constructor(context: Context) : super(context) {
+        init(context)
+    }
+
+    constructor(context: Context, attrs: AttributeSet?) : super(context, attrs) {
+        init(context)
+        getAttrs(attrs)
+    }
+
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
+        init(context)
+        getAttrs(attrs, defStyleAttr)
+    }
+
+    private fun init(context: Context) {
+        val layoutInflateService = Context.LAYOUT_INFLATER_SERVICE
+        val layoutInflater = context.getSystemService(layoutInflateService) as LayoutInflater
+        val view = layoutInflater.inflate(R.layout.layout_top_tab_back, this, false)
+        addView(view)
+
+        tab = view.findViewById(R.id.topTab)
+        tabText = view.findViewById(R.id.topTabText)
+        tabBackBtn = view.findViewById(R.id.backBtn)
+    }
+
+    // 만들어 놓은 attrs을 참조합니다.
+    private fun getAttrs(attrs: AttributeSet?) {
+        val typedArray = context.obtainStyledAttributes(attrs, R.styleable.CustomTopTabBack)
+        setTypeArray(typedArray)
+    }
+
+    // 만들어 놓은 attrs을 참조합니다.
+    private fun getAttrs(attrs: AttributeSet?, defStyleAttr: Int) {
+        val typedArray = context.obtainStyledAttributes(attrs, R.styleable.CustomTopTabBack, defStyleAttr, 0)
+        setTypeArray(typedArray)
+    }
+
+    private fun setTypeArray(typedArray: TypedArray) {
+
+        val text = typedArray.getString(R.styleable.CustomTopTabBack_BackTabText)
+
+
+        topTabText.text = text
+        //onBackPressed
+        typedArray.recycle()
+
+    }
+}

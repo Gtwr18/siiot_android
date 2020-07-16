@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     tools:context=".Activities.SignInAndUp.SignUpPWActivity">
 
-    <com.example.siiot_android.Util.CustomView.CustomTopTabClose
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabClose
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/signUpPWTopTab"/>
@@ -42,7 +42,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/textView7"
                 app:theme="@style/EditTextStyle" />
 
-            <com.example.siiot_android.Util.CustomView.MediumFontTextView
+            <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:id="@+id/textView7"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -65,7 +65,7 @@
                 app:srcCompat="@drawable/ic_eye_off" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </RelativeLayout>
-    <com.example.siiot_android.Util.CustomView.CustomBottomBtn
+    <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"

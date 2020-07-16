@@ -12,7 +12,7 @@
         android:layout_above="@id/checkLinkSubmitBtn"
         android:id="@+id/checkLinkBox">
 
-        <com.example.siiot_android.Util.CustomView.MediumFontTextView
+        <com.mondeique.siiot.Util.CustomView.MediumFontTextView
             android:id="@+id/textView27"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -84,7 +84,7 @@
             app:layout_constraintTop_toBottomOf="@+id/checkLink" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <com.example.siiot_android.Util.CustomView.CustomBottomBtn
+    <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/checkLinkSubmitBtn"
