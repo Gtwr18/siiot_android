@@ -9,6 +9,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.mondeique.siiot.Activities.SignInAndUp.LoginActivity
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.CustomView.CustomBottomBtn
@@ -114,6 +115,18 @@ object SiiotUtils{
         dialog.show()
     }
 
+    fun showSorryBottomSheetDialog2(context : Context){
+        val dialog =  BottomSheetDialog(context, R.style.AppBottomSheetDialogTheme)
+        val view = (context as Activity).layoutInflater.inflate(R.layout.layout_bottomsheet_cannot_use, null)
+        val sorryBtn = view.findViewById<CustomBottomBtn>(R.id.sorryBtn)
+        sorryBtn.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.setContentView(view)
+        dialog.show()
+    }
+
     fun getHtmlData(bodyHtml : String) : String{
         val head = "<head><style>img{max-width:100%;width:auto; height:auto;}</style></head>"
         val newString = "<html>$head<body>$bodyHtml</body><//html>"
@@ -121,7 +134,7 @@ object SiiotUtils{
         return newString
     }
 
-    fun setSiiotActionWithString(action: String, bundle: Bundle? = null){
-//        Firebase.analytics.logEvent(action, bundle)
+    fun setSiiotActionWithString(context: Context, action: String, bundle: Bundle? = null){
+        FirebaseAnalytics.getInstance(context).logEvent(action, bundle)
     }
 }

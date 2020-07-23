@@ -12,14 +12,14 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.gson.JsonObject
 import com.mondeique.siiot.Activities.Upload.MainUploadLevel.UploadInfoActivity
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.Util.Token
 import com.mondeique.siiot.data.domain.ProductClass
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_detail_owner.*
 import kotlinx.android.synthetic.main.layout_detail_middle.*
 import kotlinx.android.synthetic.main.layout_top_tab_detail.*
@@ -334,7 +334,9 @@ class DetailOwnerActivity : AppCompatActivity() {
                                     return@setOnMenuItemClickListener  false
                                 }
                                 R.id.sold -> {
-                                    HttpCore.service.changeStateToSold(Token.token!!, id).enqueue(object : retrofit2.Callback<Unit>{
+                                    val fakeBody = JsonObject()
+                                    fakeBody.addProperty("body", "body")
+                                    HttpCore.service.changeStateToSold(Token.token!!, id, fakeBody).enqueue(object : retrofit2.Callback<Unit>{
                                         override fun onFailure(call: Call<Unit>, t: Throwable) {
                                             t.printStackTrace()
                                         }
@@ -345,12 +347,14 @@ class DetailOwnerActivity : AppCompatActivity() {
                                         ) {
                                             if(response.isSuccessful){
                                                 isChanged = true
+                                                data.sold = !data.sold
                                                 if(data.sold){
                                                     SiiotUtils.makeToast(this@DetailOwnerActivity, "상품 판매상태가 정상적으로 변경되었습니다.")
                                                     detailOwnerSubmitBtn.apply {
                                                         isClickable = true
                                                         setColorActionBlue()
                                                         changeText("상품 상태 수정하기")
+                                                        item.title = "판매완료로 바꾸기"
                                                     }
                                                 }else {
                                                     SiiotUtils.makeToast(this@DetailOwnerActivity, "상품 판매상태가 정상적으로 변경되었습니다.")
@@ -358,6 +362,7 @@ class DetailOwnerActivity : AppCompatActivity() {
                                                         isClickable = false
                                                         setColorGray()
                                                         changeText("판매 완료")
+                                                        item.title = "판매중으로 바꾸기"
                                                     }
                                                 }
                                             }else{

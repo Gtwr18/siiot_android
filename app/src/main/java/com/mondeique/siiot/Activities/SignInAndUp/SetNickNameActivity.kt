@@ -6,12 +6,12 @@ import android.text.InputFilter
 import android.text.TextWatcher
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import com.google.gson.JsonObject
 import com.mondeique.siiot.Activities.Main.MainActivity
 import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.Util.Token
 import com.mondeique.siiot.data.domain.NicknameClass
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_set_nick_name.*
 import retrofit2.Call
 import retrofit2.Response
@@ -29,6 +29,10 @@ class SetNickNameActivity : AppCompatActivity() {
         val onEdit = intent.getBooleanExtra("onEdit", false)
         nickname?.let {
             setNickNameEditText.setText(nickname)
+        }
+
+        setNickNameTop.tabCloseBtn.setOnClickListener {
+            SiiotUtils.onBackPressed(this)
         }
 
         setNickNameRandom.setOnClickListener {

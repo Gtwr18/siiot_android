@@ -23,6 +23,8 @@ class SplashActivity : AppCompatActivity() {
 
         Token.retrieveInfo(this)
 
+        SiiotUtils.setSiiotActionWithString(this, "get_in", null)
+
         if(Token.token == null){
             SiiotUtils.openActivity(this, EntryPointActivity::class.java) {
                 putBoolean("valid", false)

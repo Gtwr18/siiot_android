@@ -11,11 +11,11 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
+import com.google.gson.JsonObject
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.CustomView.CustomBottomBtn
 import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.gson.JsonObject
 import retrofit2.Call
 import retrofit2.Response
 
@@ -66,22 +66,26 @@ class UploadPresignedCheckLink : Fragment() {
         submitBtn.setOnClickListener {
             showLoadingPageListener!!.showLoadingPage()
             var data = JsonObject()
-            data.addProperty("product_url", linkText.text.toString())
+            var productUrl = linkText.text.toString()
+            productUrl = productUrl.replace(" ","")
+            data.addProperty("product_url", productUrl)
             HttpCore.service.checkUrlValid(data).enqueue(object : retrofit2.Callback<Unit>{
                 override fun onFailure(call: Call<Unit>, t: Throwable) {
                     t.printStackTrace()
                 }
 
                 override fun onResponse(call: Call<Unit>, response: Response<Unit>) {
-                    hideLoadingPageListener!!.hideLoadingPage()
                     if(response.code() == 200){
                         listener!!.onLinkValidEvent(linkText.text.toString())
                     }else if(response.code() == 204){
                         alertMsg.visibility = View.VISIBLE
+                        hideLoadingPageListener!!.hideLoadingPage()
                     }else{
                         alertMsg.visibility = View.VISIBLE
+                        hideLoadingPageListener!!.hideLoadingPage()
                     }
                 }
+
             })
         }
 

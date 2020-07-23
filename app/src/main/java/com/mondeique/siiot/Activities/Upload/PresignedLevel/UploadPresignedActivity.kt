@@ -3,6 +3,7 @@ package com.mondeique.siiot.Activities.Upload.PresignedLevel
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import com.google.gson.JsonObject
 import com.mondeique.siiot.Activities.Main.MainActivity
 import com.mondeique.siiot.Activities.Upload.MainUploadLevel.UploadInfoActivity
 import com.mondeique.siiot.R
@@ -10,7 +11,6 @@ import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.Util.Token
 import com.mondeique.siiot.data.domain.tempUploadCompleted
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_upload_presign.*
 import retrofit2.Call
 import retrofit2.Response
@@ -30,6 +30,7 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
     var transaction = supportFragmentManager.beginTransaction()
 
     override fun onRegisteredSuccess() {
+        SiiotUtils.setSiiotActionWithString(this@UploadPresignedActivity, "upload_5_seller_registered", null)
         SiiotUtils.openActivity(this@UploadPresignedActivity, UploadInfoActivity::class.java){
             putInt("productId", productId!!)
             putString("receiptImgUrl", receiptImgUrl)
@@ -50,6 +51,9 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
     }
 
     override fun onLinkValidEvent(url: String) {
+
+        SiiotUtils.setSiiotActionWithString(this, "upload_4_try_check_link", null)
+
         var data = JsonObject()
         data.apply {
             addProperty("condition", condition!!)
@@ -72,7 +76,9 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
                             putInt("price", it)
                         }
                     }
+                    SiiotUtils.setSiiotActionWithString(this@UploadPresignedActivity, "upload_4_check_link_failed", null)
                     SiiotUtils.makeToast(this@UploadPresignedActivity, "데이터를 불러오지 못했어요! 다음에는 꼭 채워드릴게요")
+                    (this@UploadPresignedActivity as UploadPresignedCheckLink.HideLoadingPage).hideLoadingPage()
                 }
             }
 
@@ -81,6 +87,7 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
                 response: Response<tempUploadCompleted>
             ) {
                 if(response.isSuccessful){
+                    SiiotUtils.setSiiotActionWithString(this@UploadPresignedActivity, "upload_4_check_link_success", null)
                     val data = response.body()!!
                     productId = data.id
                     receiptImgUrl = data.receiptImgUrl
@@ -106,18 +113,21 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
                     SiiotUtils.backToActivity(this@UploadPresignedActivity, MainActivity::class.java)
                     SiiotUtils.makeToast(this@UploadPresignedActivity, "Bad request..")
                 }
+                (this@UploadPresignedActivity as UploadPresignedCheckLink.HideLoadingPage).hideLoadingPage()
             }
         })
 
     }
 
     override fun onSelectMallBtnClick(mMallId: Int) {
+        SiiotUtils.setSiiotActionWithString(this, "upload_3_mall_sellect", null)
         mallId = mMallId
 
     }
 
     override fun onConditionSelected(mCondition: Int) {
         condition = mCondition
+        SiiotUtils.setSiiotActionWithString(this, "upload_2_condition_sellect", null)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

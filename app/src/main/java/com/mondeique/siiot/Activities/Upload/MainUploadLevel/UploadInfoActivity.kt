@@ -25,6 +25,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
 import com.mondeique.siiot.Activities.CommonPage.DetailOwnerActivity
 import com.mondeique.siiot.Activities.Main.MainActivity
 import com.mondeique.siiot.R
@@ -35,9 +38,6 @@ import com.mondeique.siiot.data.domain.S3PresignedUrl
 import com.mondeique.siiot.data.domain.SizeClass
 import com.mondeique.siiot.data.network.HttpCore
 import com.mondeique.siiot.data.network.S3Core
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.gson.JsonArray
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_upload_info.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_bank_picker.view.bottomSheetListTitle
 import kotlinx.android.synthetic.main.layout_bottomsheet_category.view.*
@@ -98,7 +98,6 @@ class UploadInfoActivity : AppCompatActivity() {
         uploadInfoTop.tabCloseBtn.setOnClickListener {
             SiiotUtils.backToActivity(this, MainActivity::class.java)
         }
-
         onEdit = intent.getBooleanExtra("edit", false)
         val id = intent.getIntExtra("productId", NO_CONTENT)
         val receiptImgUrl = intent.getStringExtra("receiptImgUrl")
@@ -138,6 +137,7 @@ class UploadInfoActivity : AppCompatActivity() {
 
         uploadInfoAddImgBtn.setOnClickListener {
 //
+            SiiotUtils.setSiiotActionWithString(this, "upload_5_add_image", null)
             //insta 같은 image picker를 만들 수 있을 때 하겠다...
             val intent = Intent(this, UploadInfoSelectImageActivity::class.java)
             startActivityForResult(intent, 2000)
@@ -566,6 +566,7 @@ class UploadInfoActivity : AppCompatActivity() {
             }
             if(okToSend()&&(imgList.size>=1)){
                 uploadLoading.visibility = View.VISIBLE
+                SiiotUtils.setSiiotActionWithString(this, "upload_5_upload_product", null)
                 thread {
                     var urlList = arrayListOf<String>()
                     var count = 0

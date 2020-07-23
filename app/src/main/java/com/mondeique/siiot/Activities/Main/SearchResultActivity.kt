@@ -9,6 +9,7 @@ import com.mondeique.siiot.Activities.CommonPage.DetailOwnerActivity
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.MarginItemDecoration
 import com.mondeique.siiot.Util.SiiotUtils
+import com.mondeique.siiot.Util.Token
 import com.mondeique.siiot.data.domain.MainProductClass
 import com.mondeique.siiot.data.domain.MainRootObject
 import com.mondeique.siiot.data.network.HttpCore
@@ -43,7 +44,7 @@ class SearchResultActivity : AppCompatActivity() {
                 name?.let {
                     searchResultTop.tabText.text = name
                 }
-                HttpCore.service.searchMall(id).enqueue(object : retrofit2.Callback<MainRootObject>{
+                HttpCore.service.searchMall(Token.token, id).enqueue(object : retrofit2.Callback<MainRootObject>{
                     override fun onFailure(call: Call<MainRootObject>, t: Throwable) {
                         t.printStackTrace()
                     }
@@ -65,7 +66,7 @@ class SearchResultActivity : AppCompatActivity() {
                                         if(!onSending){
                                             if(lastVisibleItem > recyclerView.adapter!!.itemCount - 12){
                                                 onSending = true
-                                                HttpCore.service.searchMall(id, it).enqueue(object : retrofit2.Callback<MainRootObject>{
+                                                HttpCore.service.searchMall(Token.token, id, it).enqueue(object : retrofit2.Callback<MainRootObject>{
                                                     override fun onFailure(
                                                         call: Call<MainRootObject>,
                                                         t: Throwable
@@ -104,7 +105,7 @@ class SearchResultActivity : AppCompatActivity() {
                 name?.let {
                     searchResultTop.tabText.text = name
                 }
-                HttpCore.service.searchCategory(id).enqueue(object : retrofit2.Callback<MainRootObject>{
+                HttpCore.service.searchCategory(Token.token, id).enqueue(object : retrofit2.Callback<MainRootObject>{
                     override fun onFailure(call: Call<MainRootObject>, t: Throwable) {
                         t.printStackTrace()
                     }
@@ -126,7 +127,7 @@ class SearchResultActivity : AppCompatActivity() {
                                         if(!onSending){
                                             if(lastVisibleItem > recyclerView.adapter!!.itemCount - 12){
                                                 onSending = true
-                                                HttpCore.service.searchCategory(id, it).enqueue(object : retrofit2.Callback<MainRootObject>{
+                                                HttpCore.service.searchCategory(Token.token, id, it).enqueue(object : retrofit2.Callback<MainRootObject>{
                                                     override fun onFailure(
                                                         call: Call<MainRootObject>,
                                                         t: Throwable
@@ -164,7 +165,7 @@ class SearchResultActivity : AppCompatActivity() {
                 val keyword = intent.getStringExtra("keyword")
                 searchResultTop.tabText.text = "검색 결과"
                 keyword?.let {keyword ->
-                    HttpCore.service.searchProduct(keyword).enqueue(object : retrofit2.Callback<MainRootObject>{
+                    HttpCore.service.searchProduct(Token.token, keyword).enqueue(object : retrofit2.Callback<MainRootObject>{
                         override fun onFailure(call: Call<MainRootObject>, t: Throwable) {
                             t.printStackTrace()
                         }
@@ -186,7 +187,7 @@ class SearchResultActivity : AppCompatActivity() {
                                             if(!onSending){
                                                 if(lastVisibleItem > recyclerView.adapter!!.itemCount - 12){
                                                     onSending = true
-                                                    HttpCore.service.searchProduct(keyword, it).enqueue(object : retrofit2.Callback<MainRootObject>{
+                                                    HttpCore.service.searchProduct(Token.token, keyword, it).enqueue(object : retrofit2.Callback<MainRootObject>{
                                                         override fun onFailure(
                                                             call: Call<MainRootObject>,
                                                             t: Throwable

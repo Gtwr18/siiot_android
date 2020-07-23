@@ -84,7 +84,7 @@ data class ImageUrl(
 data class ProductClass(
     @SerializedName("id") val id : Int,
     @SerializedName("possible_upload") val possibleUpload : Boolean,
-    @SerializedName("sold") val sold : Boolean,
+    @SerializedName("sold") var sold : Boolean,
     @SerializedName("is_liked") var isLiked : Boolean,
     @SerializedName("thumbnail_image_url") val thumbnailImageUrl : String,
     @SerializedName("int_price") val listPrice: Int?,

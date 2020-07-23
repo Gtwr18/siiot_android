@@ -1,7 +1,7 @@
 package com.mondeique.siiot.data.network
 
-import com.mondeique.siiot.data.domain.*
 import com.google.gson.JsonObject
+import com.mondeique.siiot.data.domain.*
 import okhttp3.RequestBody
 import retrofit2.http.*
 
@@ -100,13 +100,13 @@ interface SiiotService {
     fun searchKeyword(@Query("search_query") keyword : String) : retrofit2.Call<SearchRootObject>
 
     @GET("api/v1/search/product/")
-    fun searchProduct(@Query("search_query")keyword : String,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
+    fun searchProduct(@Header("Authorization") token : String? = null, @Query("search_query")keyword : String,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
 
     @GET("api/v1/search/{id}/shopping_mall/")
-    fun searchMall(@Path("id") id : Int,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
+    fun searchMall(@Header("Authorization") token : String? = null, @Path("id") id : Int,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
 
     @GET("api/v1/search/{id}/category/")
-    fun searchCategory(@Path("id") id : Int,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
+    fun searchCategory(@Header("Authorization") token : String? = null, @Path("id") id : Int,@Query("page")page: Int = 1) : retrofit2.Call<MainRootObject>
 
     @GET("api/v1/store/{id}/profile/")
     fun getProfile(@Path("id") id : Int) : retrofit2.Call<SellerClass>
@@ -114,8 +114,8 @@ interface SiiotService {
     @GET("api/v1/store/{id}/sales/")
     fun getStoreItems(@Header("Authorization") token : String? = null, @Path("id") id : Int) : retrofit2.Call<ArrayList<StoreItemClass>>
 
-    @HTTP(method = "PUT", path = "api/v1/product/{id}/sold/")
-    fun changeStateToSold(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<Unit>
+    @HTTP(method = "PUT", path = "api/v1/product/{id}/sold/", hasBody = true)
+    fun changeStateToSold(@Header("Authorization") token : String, @Path("id") id : Int, @Body fakeBody : JsonObject) : retrofit2.Call<Unit>
 
     @HTTP(method = "DELETE", path = "api/v1/product/{id}/")
     fun deleteProduct(@Header("Authorization") token : String, @Path("id") id : Int) : retrofit2.Call<Unit>

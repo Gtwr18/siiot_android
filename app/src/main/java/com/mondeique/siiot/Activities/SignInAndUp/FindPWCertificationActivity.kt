@@ -8,11 +8,11 @@ import android.text.TextWatcher
 import android.view.View
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
+import com.google.gson.JsonObject
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.data.domain.ConfirmSMSClass
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_smscertification.*
 import retrofit2.Call
 import retrofit2.Response
@@ -25,6 +25,7 @@ class FindPWCertificationActivity : AppCompatActivity() {
     private val CONFIRM_SUCCESS = 200
     private val CONFIRM_FAILED = 404
     private val ALREADY_CONFIRMED =400
+    var timer : CountDownTimer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,7 +44,7 @@ class FindPWCertificationActivity : AppCompatActivity() {
 
 
         //timer
-        var timer = object : CountDownTimer(60000,1000) {
+        timer = object : CountDownTimer(60000,1000) {
             override fun onFinish() {
                 certificationResendBtn.apply {
                     text = "코드 재전송"
@@ -58,7 +59,7 @@ class FindPWCertificationActivity : AppCompatActivity() {
                 certificationResendBtn.text = "코드 재전송 ${countLeft%60}s"
             }
         }
-        timer.start()
+        timer?.start()
 
         certificationResendBtn.setOnClickListener {
             //전송
@@ -76,7 +77,7 @@ class FindPWCertificationActivity : AppCompatActivity() {
                                 setTextColor(resources.getColor(R.color.gray300))
                                 isClickable = false
                             }
-                            timer.start()
+                            timer?.start()
                         }
                         NO_TEMPKEY -> {
                             SiiotUtils.makeToast(this@FindPWCertificationActivity, "처음부터 다시 시도해주세요")
@@ -212,5 +213,10 @@ class FindPWCertificationActivity : AppCompatActivity() {
 
         override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
         }
+    }
+
+    override fun onPause() {
+        timer?.cancel()
+        super.onPause()
     }
 }

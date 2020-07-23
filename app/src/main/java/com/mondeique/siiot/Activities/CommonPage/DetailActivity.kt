@@ -11,12 +11,12 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
+import com.google.gson.JsonObject
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.Util.Token
 import com.mondeique.siiot.data.domain.ProductClass
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_detail.*
 import kotlinx.android.synthetic.main.layout_detail_middle.*
 import kotlinx.android.synthetic.main.layout_top_tab_detail.*
@@ -294,6 +294,7 @@ class DetailActivity : AppCompatActivity() {
 
                         detailSubmitBtn.setOnClickListener {
 
+                            SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
                             SiiotUtils.showSorryBottomSheetDialog(this@DetailActivity)
 //                            if(Token.LoggedIn){
 //                                SiiotUtils.openActivity(this@DetailActivity, PurchaseActivity::class.java){

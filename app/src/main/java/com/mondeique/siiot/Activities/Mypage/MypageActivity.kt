@@ -81,12 +81,22 @@ class MypageActivity : AppCompatActivity() {
         mypageWallet.setOnClickListener {
 //            SiiotUtils.showSorryBottomSheetDialog()
 //            SiiotUtils.openActivity(this, WalletActivity::class.java)
+            SiiotUtils.showSorryBottomSheetDialog2(this)
         }
         mypageAnnouncement.setOnClickListener {
             SiiotUtils.openActivity(this, NoticeActivity::class.java)
         }
         mypageCall.setOnClickListener {
-
+            val dialog = android.app.AlertDialog.Builder(this)
+            dialog.setTitle("카카오톡 오픈채팅으로 연결됩니다.")
+            dialog.setPositiveButton("예"){_,_ ->
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("http://pf.kakao.com/_xbjYMxb/chat"))
+                startActivity(intent)
+            }
+            dialog.setNegativeButton("아니오"){
+                    _,_ ->
+            }
+            dialog.show()
         }
         mypageEditProfile.setOnClickListener {
             tedPermission()
