@@ -7,11 +7,11 @@ import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.app.AppCompatActivity
+import com.google.gson.JsonObject
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.data.domain.TempKeyClass
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_phone_confirm.*
 import retrofit2.Call
 import retrofit2.Response
@@ -72,6 +72,7 @@ class FindPWActivity : AppCompatActivity() {
         }
 
         phoneConfirmGetMsg.setOnClickListener {
+            phoneConfirmGetMsg.isClickable = false
             var phone = JsonObject()
             phone.addProperty("phone", phoneConfirmPhone.text.toString())
             HttpCore.service.resetPWsendSMS(phone).enqueue(object : retrofit2.Callback<TempKeyClass>{
@@ -103,6 +104,7 @@ class FindPWActivity : AppCompatActivity() {
                             SiiotUtils.makeToast(this@FindPWActivity, "잠시후 다시 시도해주세요.")
                         }
                     }
+                    phoneConfirmGetMsg.isClickable = true
                 }
             })
         }
