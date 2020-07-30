@@ -293,9 +293,13 @@ class DetailActivity : AppCompatActivity() {
                         }
 
                         detailSubmitBtn.setOnClickListener {
-
-                            SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
-                            SiiotUtils.showSorryBottomSheetDialog(this@DetailActivity)
+                            if(Token.LoggedIn){
+                                SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
+                                SiiotUtils.showSorryBottomSheetDialog(this@DetailActivity)
+                            }else{
+                                SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
+                                SiiotUtils.youNeedToSign(this@DetailActivity)
+                            }
 //                            if(Token.LoggedIn){
 //                                SiiotUtils.openActivity(this@DetailActivity, PurchaseActivity::class.java){
 //                                    putInt("productId", data.id)
