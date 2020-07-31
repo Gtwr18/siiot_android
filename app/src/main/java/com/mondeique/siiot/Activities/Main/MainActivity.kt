@@ -10,13 +10,13 @@ import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mondeique.siiot.Activities.CommonPage.DetailActivity
 import com.mondeique.siiot.Activities.CommonPage.DetailOwnerActivity
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.*
 import com.mondeique.siiot.data.domain.*
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.bottom_navigation_view.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_category.view.*
@@ -161,15 +161,24 @@ class MainActivity : AppCompatActivity() {
                     response: Response<MainRootObject>
                 ) {
                     if(response.isSuccessful){
-                        val tempData = response.body()!!.results
+                        itemList = response.body()!!.results
                         nextPageNum = response.body()!!.next
-                        itemList.clear()
-                        if(tempData.size != 0){
-                            for(i in 0 until tempData.size){
-                                itemList.add(tempData[i])
+                        mAdapter = MainRecyclerViewAdapter(itemList)
+                        mAdapter.setOnMainItemClick(object : MainRecyclerViewAdapter.OnMainItemClick{
+                            override fun onMainItemClick(pos: Int) {
+                                if(itemList[pos].isOwner){
+                                    SiiotUtils.openActivity(this@MainActivity, DetailOwnerActivity::class.java){
+                                        putInt("id", itemList[pos].id)
+                                    }
+                                }else{
+                                    SiiotUtils.openActivity(this@MainActivity, DetailActivity::class.java){
+                                        putInt("id", itemList[pos].id)
+                                    }
+                                }
                             }
-                            mainRecyclerView.adapter!!.notifyDataSetChanged()
-                        }
+                        })
+
+                        mainRecyclerView.adapter = mAdapter
                         mainSwipeRefreshLayout.isRefreshing = false
                     }
                 }

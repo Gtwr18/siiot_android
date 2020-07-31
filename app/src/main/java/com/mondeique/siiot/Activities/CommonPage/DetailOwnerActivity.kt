@@ -93,17 +93,7 @@ class DetailOwnerActivity : AppCompatActivity() {
                         if(data.isLiked){
                             detailHeartBtn.setImageResource(R.drawable.ic_heart_on)
                         }
-                        detailOwnerSubmitBtn.let {
-                            if(data.sold){
-                                it.setColorGray()
-                                it.changeText("판매완료")
-                                it.isClickable = false
-                            }else{
-                                it.setColorActionBlue()
-                                it.changeText("상품 상태 수정하기")
-                                it.isClickable = true
-                            }
-                        }
+
                         Glide.with(this@DetailOwnerActivity)
                             .load(data.thumbnailImageUrl)
                             .centerCrop()
@@ -302,6 +292,18 @@ class DetailOwnerActivity : AppCompatActivity() {
                                 putString("content", data.description)
                                 putBoolean("chargeAdded", data.freeDelivery)
                                 putSerializable("imageList", imageList)
+                            }
+                        }
+
+                        detailOwnerSubmitBtn.let {
+                            if(data.sold){
+                                it.setColorGray()
+                                it.changeText("판매완료")
+                                it.isClickable = false
+                            }else{
+                                it.setColorActionBlue()
+                                it.changeText("상품 상태 수정하기")
+                                it.isClickable = true
                             }
                         }
                         detailOwnerTopTab.inflateMenu(R.menu.detail_owner_menu)

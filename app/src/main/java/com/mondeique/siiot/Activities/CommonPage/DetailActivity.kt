@@ -88,15 +88,7 @@ class DetailActivity : AppCompatActivity() {
                         if(data.isLiked){
                             detailHeartBtn.setImageResource(R.drawable.ic_heart_on)
                         }
-                        detailSubmitBtn.let {
-                            if(data.sold){
-                                it.setColorGray()
-                                it.isClickable = false
-                            }else{
-                                it.setColorActionBlue()
-                                it.isClickable = true
-                            }
-                        }
+
                         Glide.with(this@DetailActivity)
                             .load(data.thumbnailImageUrl)
                             .centerCrop()
@@ -294,10 +286,10 @@ class DetailActivity : AppCompatActivity() {
 
                         detailSubmitBtn.setOnClickListener {
                             if(Token.LoggedIn){
-                                SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
+                                SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn_zerotest", null)
                                 SiiotUtils.showSorryBottomSheetDialog(this@DetailActivity)
                             }else{
-                                SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
+                                SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn_zerotest", null)
                                 SiiotUtils.youNeedToSign(this@DetailActivity)
                             }
 //                            if(Token.LoggedIn){
@@ -307,6 +299,15 @@ class DetailActivity : AppCompatActivity() {
 //                            }else{
 //                                SiiotUtils.youNeedToSign(this@DetailActivity)
 //                            }
+                        }
+                        detailSubmitBtn.let {
+                            if(data.sold){
+                                it.setColorGray()
+                                it.isClickable = false
+                            }else{
+                                it.setColorActionBlue()
+                                it.isClickable = true
+                            }
                         }
                     }
                 }

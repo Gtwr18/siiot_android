@@ -93,7 +93,7 @@ interface SiiotService {
     @GET("accounts/v1/logout/")
     fun logout(@Header("Authorization")token: String?) : retrofit2.Call<Unit>
 
-    @GET("api/v1/product/filter/")
+    @GET("api/v1/main/filter/")
     fun getMainFilteredItem(@Header("Authorization") token : String? = null,@Query("search_category") categoryId: Int?, @Query("search_color") colorId: Int?) : retrofit2.Call<MainRootObject>
 
     @GET("api/v1/search/")
