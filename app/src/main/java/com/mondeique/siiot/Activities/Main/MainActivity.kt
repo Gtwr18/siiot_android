@@ -1,6 +1,7 @@
 package com.mondeique.siiot.Activities.Main
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
@@ -196,6 +197,12 @@ class MainActivity : AppCompatActivity() {
                         .load(response.body()!![0].imageUrl)
                         .override(resources.displayMetrics.widthPixels)
                         .into(mainBanner)
+                    mainBanner.setOnClickListener {
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        val uri = Uri.parse("https://forms.gle/t3XGw5wDudbUmzbb6")
+                        intent.data = uri
+                        startActivity(intent)
+                    }
                 }
             }
         })
