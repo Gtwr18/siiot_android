@@ -1,12 +1,12 @@
-package com.mondeique.siiot.Activities.Mypage
+package com.mondeique.siiot.Activities.Mypage.Deal.Purchased
 
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.PagerAdapter
 
-class DealPageAdapter (fm : FragmentManager, sellerId : Int) : FragmentStatePagerAdapter(fm){
-    val itemList = arrayListOf<String>("결제 완료", "판매 확정")
+class PurchasedPageAdapter (fm : FragmentManager, sellerId : Int) : FragmentStatePagerAdapter(fm){
+    val itemList = arrayListOf<String>("구매중", "구매 확정")
     val tempId = sellerId
     override fun getItemPosition(`object`: Any): Int {
         return PagerAdapter.POSITION_NONE
@@ -15,10 +15,14 @@ class DealPageAdapter (fm : FragmentManager, sellerId : Int) : FragmentStatePage
     override fun getItem(position: Int): Fragment {
         when(position){
             0 -> {
-                return DealPurchasingFragment.newInstance(tempId)
+                return PurchasedPageOnProcessFragment.newInstance(
+                    tempId
+                )
             }
             else ->{
-                return DealSellingFragment.newInstance(tempId)
+                return PurchasedPageCompletedFragment.newInstance(
+                    tempId
+                )
             }
         }
     }

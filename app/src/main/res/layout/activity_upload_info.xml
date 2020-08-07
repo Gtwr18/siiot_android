@@ -281,6 +281,7 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/gray200_roundcorner_stroke"
+                android:gravity="top"
                 android:maxLength="200"
                 android:minHeight="200dp"
                 android:paddingStart="16dp"

@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -110,6 +111,32 @@ object SiiotUtils{
         sorryBtn.setOnClickListener {
             dialog.dismiss()
         }
+
+        dialog.setContentView(view)
+        dialog.show()
+    }
+    interface SelectBottomSheetDialogOnClickYes{
+        fun onClickYes(dialog : BottomSheetDialog)
+    }
+
+    fun showSelectBottomSheetDialog(context : Context, titleText : String, contentText : String, noText : String, yesText : String, onClickYes : SelectBottomSheetDialogOnClickYes){
+        val dialog =  BottomSheetDialog(context, R.style.AppBottomSheetDialogTheme)
+        val view = (context as Activity).layoutInflater.inflate(R.layout.layout_bottomsheet_two_selection, null)
+        val title = view.findViewById<TextView>(R.id.twoSelectionTitle)
+        val content = view.findViewById<TextView>(R.id.twoSelectionContent)
+        val noBtn = view.findViewById<TextView>(R.id.twoSelectionNo)
+        val yesBtn = view.findViewById<TextView>(R.id.twoSelectionYes)
+
+        title.text = titleText
+        content.text = contentText
+        noBtn.setOnClickListener {
+            dialog.dismiss()
+        }
+        noBtn.text = noText
+        yesBtn.setOnClickListener{
+            onClickYes.onClickYes(dialog)
+        }
+        yesBtn.text = yesText
 
         dialog.setContentView(view)
         dialog.show()

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dealItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="2dp">
+
+    <ImageView
+        android:id="@+id/dealItemImg"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/dealItemCompleteTextView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0.4"
+        android:background="@drawable/black_roundcorner_background"
+        android:fontFamily="@font/spoqahansansregular"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/dealItemImg"
+        app:layout_constraintEnd_toEndOf="@+id/dealItemImg"
+        app:layout_constraintStart_toStartOf="@+id/dealItemImg"
+        app:layout_constraintTop_toTopOf="@+id/dealItemImg">
+
+        <ImageView
+            android:id="@+id/imageView20"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_complete" />
+
+        <TextView
+            android:id="@+id/dealItemCompleteText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="판매 완료"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/imageView20" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/dealItemStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/actionblue_roundcorner_2_stroke"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="2dp"
+        android:textColor="@color/actionBlue"
+        android:textSize="12sp"
+        android:visibility="visible"
+        app:layout_constraintStart_toEndOf="@+id/dealItemImg"
+        app:layout_constraintTop_toTopOf="@+id/dealItemImg" />
+
+    <TextView
+        android:id="@+id/dealItemCreatedAt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:textColor="@color/gray300"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/dealItemStatus"
+        app:layout_constraintStart_toEndOf="@+id/dealItemStatus"
+        app:layout_constraintTop_toTopOf="@+id/dealItemStatus"
+        app:layout_goneMarginStart="8dp" />
+
+    <TextView
+        android:id="@+id/dealItemName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:lines="1"
+        android:textColor="@color/gray700"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/dealItemImg"
+        app:layout_constraintTop_toBottomOf="@+id/dealItemCreatedAt" />
+
+    <TextView
+        android:id="@+id/dealItemPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:textColor="@color/gray300"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="@+id/dealItemName"
+        app:layout_constraintTop_toBottomOf="@+id/dealItemName" />
+
+    <TextView
+        android:id="@+id/dealItemOtherPartyName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/dealItemImg"
+        app:layout_constraintStart_toStartOf="@+id/dealItemPrice"
+        app:layout_constraintTop_toBottomOf="@+id/dealItemPrice" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

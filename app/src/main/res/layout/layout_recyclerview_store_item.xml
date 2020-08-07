@@ -20,22 +20,41 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/storeItemSoldTextView"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:alpha="0.4"
         android:background="@drawable/black_roundcorner_background"
         android:fontFamily="@font/spoqahansansregular"
-        android:gravity="center"
-        android:text="판매 완료"
-        android:textColor="@color/white"
-        android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/storeItemImg"
         app:layout_constraintEnd_toEndOf="@+id/storeItemImg"
         app:layout_constraintStart_toStartOf="@+id/storeItemImg"
-        app:layout_constraintTop_toTopOf="@+id/storeItemImg" />
+        app:layout_constraintTop_toTopOf="@+id/storeItemImg">
+
+        <ImageView
+            android:id="@+id/imageView20"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_complete" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:text="판매 완료"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/imageView20" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
         android:id="@+id/storeItemDate"

@@ -134,4 +134,47 @@ interface SiiotService {
 
     @GET("accounts/v1/nickname/random/")
     fun randomNickName(@Header("Authorization") token:String) : retrofit2.Call<NicknameClass>
+
+    @GET("api/v1/transaction-history/purchased/")
+    fun getPurchasedOnProcessItem(@Header("Authorization") token: String) : retrofit2.Call<ArrayList<DealItemClass>>
+
+    @GET("api/v1/transaction-history/sales/")
+    fun getSaledOnProcessItem(@Header("Authorization") token: String) : retrofit2.Call<ArrayList<DealItemClass>>
+
+    @GET("api/v1/transaction-history/purchase_confirmed/")
+    fun getPurchasedCompletedItem(@Header("Authorization") token: String) : retrofit2.Call<ArrayList<DealItemClass>>
+
+    @GET("api/v1/transaction-history/sold/")
+    fun getSaledCompletedItem(@Header("Authorization") token: String) : retrofit2.Call<ArrayList<DealItemClass>>
+
+    @GET("api/v1/transaction-history/{id}/buyer_detail/")
+    fun getBuyerDetail(@Header("Authorization") token : String, @Path("id") tradeId: Int) : retrofit2.Call<DealItemDetailClass>
+
+    @GET("api/v1/transaction-history/{id}/seller_detail/")
+    fun getSellerDetail(@Header("Authorization") token : String, @Path("id") tradeId: Int) : retrofit2.Call<DealItemDetailClass>
+
+    @HTTP(method = "PUT", path = "api/v1/transaction/{id}/confirm/", hasBody = true)
+    fun confirmDeal(@Header("Authorization") token: String, @Path("id") tradeId : Int, @Body any : Boolean) : retrofit2.Call<Unit>
+
+    @HTTP(method = "PUT", path = "api/v1/transaction/{id}/cancel/", hasBody = true)
+    fun cancelDeal(@Header("Authorization") token: String, @Path("id") tradeId : Int, @Body reason : JsonObject) : retrofit2.Call<CancelMsgClass>
+
+    @HTTP(method = "PUT", path = "api/v1/transaction/{id}/reject/", hasBody = true)
+    fun rejectDeal(@Header("Authorization") token: String, @Path("id") tradeId : Int, @Body reason : JsonObject) : retrofit2.Call<Unit>
+
+    @HTTP(method = "PUT", path = "api/v1/transaction/{id}/approval/", hasBody = true)
+    fun approveDeal(@Header("Authorization") token: String, @Path("id") tradeId : Int, @Body any : Boolean) : retrofit2.Call<Unit>
+
+    @HTTP(method = "POST", path = "api/v1/trade/get_payform/", hasBody = true)
+    fun getPayForm(@Header("Authorization") token : String, @Body id : JsonObject) : retrofit2.Call<PayFormRootObject>
+
+    @HTTP(method = "POST", path = "api/v1/payment/", hasBody = true)
+    fun startPayment(@Header("Authorization") token : String, @Body id : JsonObject) : retrofit2.Call<BootPayFormRootObject>
+
+    @HTTP(method = "POST", path = "api/v1/payment/confirm/", hasBody = true)
+    fun confirmPayment(@Header("Authorization") token:String, @Body body : JsonObject) : retrofit2.Call<Unit>
+
+    @HTTP(method = "POST", path = "api/v1/payment/done/", hasBody = true)
+    fun donePayment(@Header("Authorization") token:String, @Body body : JsonObject) : retrofit2.Call<Unit>
+
 }

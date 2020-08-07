@@ -34,7 +34,7 @@ class StoreRecyclerViewAdapter(itemList : ArrayList<StoreItemClass>) : RecyclerV
         val viewCounts = view.storeItemViewCounts as TextView
         val price = view.storeItemPrice as TextView
         val heartCounts = view.storeItemHeartCounts as TextView
-        val soldText =view.storeItemSoldTextView as TextView
+        val soldText =view.storeItemSoldTextView as ConstraintLayout
         init {
             box.setOnClickListener {
                 OnStoreItemClick.onStoreItemClick(adapterPosition)

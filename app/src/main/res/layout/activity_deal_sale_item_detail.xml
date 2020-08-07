@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Mypage.Deal.Sale.DealSaleItemDetailActivity">
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/dealItemDetailTop"
+        app:BackTabText="판매 상세 내역"
+        />
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/dealItemMiddle"
+        android:layout_below="@id/dealItemDetailTop"
+        android:layout_above="@id/dealItemDetailBottom"
+        >
+        <include layout="@layout/layout_deal_item_detail_middle"/>
+    </RelativeLayout>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:id="@+id/dealItemDetailBottom">
+        <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/dealItemBottomBtn"
+            android:visibility="gone"
+            app:textColor="@color/white"
+            app:bg="@drawable/actionblue_roundcorner_5_background"
+            app:text="운송장 번호 입력"/>
+
+        <LinearLayout
+            android:id="@+id/dealItemBottomBtn2"
+            android:layout_width="match_parent"
+            android:layout_height="104dp"
+            android:clickable="false"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/dealItemProductNotReady"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="20dp"
+                android:layout_weight="1"
+                android:background="@drawable/gray200_roundcorner_background"
+                android:fontFamily="@font/spoqahansansbold"
+                android:gravity="center"
+                android:text="판매 거절"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/dealItemProductOnReady"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="20dp"
+                android:layout_weight="1"
+                android:background="@drawable/actionblue_roundcorner_5_background"
+                android:fontFamily="@font/spoqahansansbold"
+                android:gravity="center"
+                android:text="판매 승인"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

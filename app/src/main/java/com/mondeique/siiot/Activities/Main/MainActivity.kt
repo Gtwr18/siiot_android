@@ -10,13 +10,13 @@ import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mondeique.siiot.Activities.CommonPage.DetailActivity
 import com.mondeique.siiot.Activities.CommonPage.DetailOwnerActivity
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.*
 import com.mondeique.siiot.data.domain.*
 import com.mondeique.siiot.data.network.HttpCore
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.bottom_navigation_view.*
 import kotlinx.android.synthetic.main.layout_bottomsheet_category.view.*
@@ -150,30 +150,57 @@ class MainActivity : AppCompatActivity() {
         })
 
         mainSwipeRefreshLayout.setOnRefreshListener {
-            HttpCore.service.getMainFilteredItem(Token.token, categoryId, colorId).enqueue(object : retrofit2.Callback<MainRootObject>{
-                override fun onFailure(call: Call<MainRootObject>, t: Throwable) {
-                    t.printStackTrace()
-                    SiiotUtils.makeToast(this@MainActivity, "다시 시도해주세요")
-                }
-
-                override fun onResponse(
-                    call: Call<MainRootObject>,
-                    response: Response<MainRootObject>
-                ) {
-                    if(response.isSuccessful){
-                        val tempData = response.body()!!.results
-                        nextPageNum = response.body()!!.next
-                        itemList.clear()
-                        if(tempData.size != 0){
-                            for(i in 0 until tempData.size){
-                                itemList.add(tempData[i])
-                            }
-                            mainRecyclerView.adapter!!.notifyDataSetChanged()
-                        }
-                        mainSwipeRefreshLayout.isRefreshing = false
+            if(categoryId != null && colorId != null){
+                HttpCore.service.getMainList(Token.token).enqueue(object : retrofit2.Callback<MainRootObject>{
+                    override fun onFailure(call: Call<MainRootObject>, t: Throwable) {
+                        t.printStackTrace()
+                        SiiotUtils.makeToast(this@MainActivity, "다시 시도해주세요")
                     }
-                }
-            })
+
+                    override fun onResponse(
+                        call: Call<MainRootObject>,
+                        response: Response<MainRootObject>
+                    ) {
+                        if(response.isSuccessful){
+                            val tempData = response.body()!!.results
+                            nextPageNum = response.body()!!.next
+                            itemList.clear()
+                            if(tempData.size != 0){
+                                for(i in 0 until tempData.size){
+                                    itemList.add(tempData[i])
+                                }
+                                mainRecyclerView.adapter!!.notifyDataSetChanged()
+                            }
+                            mainSwipeRefreshLayout.isRefreshing = false
+                        }
+                    }
+                })
+            }else{
+                HttpCore.service.getMainFilteredItem(Token.token, categoryId, colorId).enqueue(object : retrofit2.Callback<MainRootObject>{
+                    override fun onFailure(call: Call<MainRootObject>, t: Throwable) {
+                        t.printStackTrace()
+                        SiiotUtils.makeToast(this@MainActivity, "다시 시도해주세요")
+                    }
+
+                    override fun onResponse(
+                        call: Call<MainRootObject>,
+                        response: Response<MainRootObject>
+                    ) {
+                        if(response.isSuccessful){
+                            val tempData = response.body()!!.results
+                            nextPageNum = response.body()!!.next
+                            itemList.clear()
+                            if(tempData.size != 0){
+                                for(i in 0 until tempData.size){
+                                    itemList.add(tempData[i])
+                                }
+                                mainRecyclerView.adapter!!.notifyDataSetChanged()
+                            }
+                            mainSwipeRefreshLayout.isRefreshing = false
+                        }
+                    }
+                })
+            }
         }
 
         HttpCore.service.getBanner(Token.token).enqueue(object : retrofit2.Callback<ArrayList<BannerClass>>{

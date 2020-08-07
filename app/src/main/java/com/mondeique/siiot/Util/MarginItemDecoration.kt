@@ -20,6 +20,16 @@ class MarginItemDecoration(density : Float) : RecyclerView.ItemDecoration(){
         }
     }
 }
+class DealItemItemDecoration(density : Float) : RecyclerView.ItemDecoration(){
+    var density = density
+
+    override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+        var position = parent.getChildAdapterPosition(view)
+        if(position == 0){
+            outRect.top = (2 * density).toInt()
+        }
+    }
+}
 
 class FavoriteMarginItemDecoration(density : Float) : RecyclerView.ItemDecoration(){
     var density = density

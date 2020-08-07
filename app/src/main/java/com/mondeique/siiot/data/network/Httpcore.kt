@@ -14,7 +14,8 @@ object HttpCore {
 //    private const val baseUrl = "http://15.164.101.147:8000/"
 //    private const val baseUrl = "http://15.165.214.127/"
 //    private const val baseUrl = "http://sii-ot.com/"
-    private const val baseUrl = "http://54.180.89.57:8000/"
+//    private const val baseUrl = "http://3.35.39.98:8000/"
+    private const val baseUrl = "http://54.180.89.57:8887/"
     lateinit var service : SiiotService
 
     init {

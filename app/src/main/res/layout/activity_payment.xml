@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.CommonPage.PaymentActivity">
+
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/paymentTop"
+        app:BackTabText="결제하기"
+        />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/dealItemMiddle"
+        android:layout_below="@id/paymentTop"
+        android:layout_above="@id/paymentBottomBtn"
+        >
+        <include layout="@layout/layout_payment_middle"/>
+    </RelativeLayout>
+
+    <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
+        android:id="@+id/paymentBottomBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        app:bg="@drawable/actionblue_roundcorner_5_background"
+        app:text=""
+        app:textColor="@color/white" />
+</RelativeLayout>

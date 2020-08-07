@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Mypage.Deal.DealRejectActivity">
+
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/dealRejectTop"
+        app:BackTabText="판매 거절 사유 입력"/>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/dealRejectTop"
+        android:layout_above="@id/dealRejectSubmitBtn"
+        >
+
+        <com.mondeique.siiot.Util.CustomView.MediumFontTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="판매 거절 사유"
+            android:textSize="14sp"
+            android:id="@+id/textView46"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="32dp"
+            android:layout_marginStart="20dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/dealRejectTextBox"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@+id/textView46"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:background="@drawable/gray200_roundcorner_stroke"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp">
+
+            <EditText
+                android:id="@+id/dealRejectText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:gravity="top"
+                android:hint="예 : 다른 곳에서 상품이 팔렸어요"
+                android:lines="10"
+                android:maxLength="200"
+                android:paddingStart="12dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                android:theme="@style/EditTextStyle" />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/dealRejectTextCount"
+                android:text="0/200"
+                android:textAlignment="viewEnd"
+                android:paddingStart="16dp"
+                android:textColor="@color/gray300"
+                android:textSize="14sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp"
+                />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
+        android:id="@+id/dealRejectSubmitBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:clickable="false"
+        app:bg="@drawable/gray200_roundcorner_background"
+        app:text="완료"
+        app:textColor="@color/white" />
+
+</RelativeLayout>

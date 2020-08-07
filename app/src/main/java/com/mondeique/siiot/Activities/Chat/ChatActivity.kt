@@ -19,5 +19,6 @@ class ChatActivity : AppCompatActivity() {
         menuItem.setChecked(true)
 
 
+        
     }
 }

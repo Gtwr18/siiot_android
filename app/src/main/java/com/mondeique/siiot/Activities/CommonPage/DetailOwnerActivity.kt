@@ -85,22 +85,15 @@ class DetailOwnerActivity : AppCompatActivity() {
                     if(response.code() == 404){
                         SiiotUtils.makeToast(this@DetailOwnerActivity, "삭제된 상품입니다!")
                         SiiotUtils.onBackPressed(this@DetailOwnerActivity)
+                    }else if(response.code() == 500){
+                        SiiotUtils.makeToast(this@DetailOwnerActivity, "조회가 불가능한 상품입니다!")
+                        SiiotUtils.onBackPressed(this@DetailOwnerActivity)
                     }else if(response.isSuccessful){
                         val data = response.body()!!
                         if(data.isLiked){
                             detailHeartBtn.setImageResource(R.drawable.ic_heart_on)
                         }
-                        detailOwnerSubmitBtn.let {
-                            if(data.sold){
-                                it.setColorGray()
-                                it.changeText("판매완료")
-                                it.isClickable = false
-                            }else{
-                                it.setColorActionBlue()
-                                it.changeText("상품 상태 수정하기")
-                                it.isClickable = true
-                            }
-                        }
+
                         Glide.with(this@DetailOwnerActivity)
                             .load(data.thumbnailImageUrl)
                             .centerCrop()
@@ -300,7 +293,25 @@ class DetailOwnerActivity : AppCompatActivity() {
                                 putSerializable("imageList", imageList)
                             }
                         }
+
+                        detailOwnerSubmitBtn.let {
+                            if(data.sold){
+                                it.setColorGray()
+                                it.changeText("판매완료")
+                                it.isClickable = false
+                            }else{
+                                it.setColorActionBlue()
+                                it.changeText("상품 상태 수정하기")
+                                it.isClickable = true
+                            }
+                        }
+
                         detailOwnerTopTab.inflateMenu(R.menu.detail_owner_menu)
+                        if(data.sold){
+                            detailOwnerTopTab.menu.findItem(R.id.sold).title = "판매중으로 바꾸기"
+                        }else{
+                            detailOwnerTopTab.menu.findItem(R.id.sold).title = "판매완료로 바꾸기"
+                        }
                         detailOwnerTopTab.setOnMenuItemClickListener { item ->
                             when(item.itemId){
                                 R.id.edit ->{
@@ -351,18 +362,18 @@ class DetailOwnerActivity : AppCompatActivity() {
                                                 if(data.sold){
                                                     SiiotUtils.makeToast(this@DetailOwnerActivity, "상품 판매상태가 정상적으로 변경되었습니다.")
                                                     detailOwnerSubmitBtn.apply {
-                                                        isClickable = true
-                                                        setColorActionBlue()
-                                                        changeText("상품 상태 수정하기")
-                                                        item.title = "판매완료로 바꾸기"
-                                                    }
-                                                }else {
-                                                    SiiotUtils.makeToast(this@DetailOwnerActivity, "상품 판매상태가 정상적으로 변경되었습니다.")
-                                                    detailOwnerSubmitBtn.apply {
                                                         isClickable = false
                                                         setColorGray()
                                                         changeText("판매 완료")
                                                         item.title = "판매중으로 바꾸기"
+                                                    }
+                                                }else {
+                                                    SiiotUtils.makeToast(this@DetailOwnerActivity, "상품 판매상태가 정상적으로 변경되었습니다.")
+                                                    detailOwnerSubmitBtn.apply {
+                                                        isClickable = true
+                                                        setColorActionBlue()
+                                                        changeText("상품 상태 수정하기")
+                                                        item.title = "판매완료로 바꾸기"
                                                     }
                                                 }
                                             }else{

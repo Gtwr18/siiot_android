@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Mypage.Deal.DealCancelActivity">
+
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
+        android:id="@+id/dealCancelTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:BackTabText="거래 취소 사유 입력" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/dealCancelTop"
+        android:layout_above="@id/dealCancelSubmitBtn"
+        >
+
+        <com.mondeique.siiot.Util.CustomView.MediumFontTextView
+            android:id="@+id/textView46"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="32dp"
+            android:text="거래 취소 사유"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/dealCancelTextBox"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@+id/textView46"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:background="@drawable/gray200_roundcorner_stroke"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp">
+
+            <EditText
+                android:id="@+id/dealCancelText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:gravity="top"
+                android:hint="예 : 다른 옷이 사고싶어졌어요"
+                android:lines="10"
+                android:maxLength="200"
+                android:paddingStart="12dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                android:theme="@style/EditTextStyle" />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/dealCancelTextCount"
+                android:text="0/200"
+                android:textAlignment="viewEnd"
+                android:paddingStart="16dp"
+                android:textColor="@color/gray300"
+                android:textSize="14sp"
+                android:fontFamily="@font/spoqahansansregular"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp"
+                />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
+        android:id="@+id/dealCancelSubmitBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:clickable="false"
+        app:bg="@drawable/gray200_roundcorner_background"
+        app:text="완료"
+        app:textColor="@color/white" />
+</RelativeLayout>

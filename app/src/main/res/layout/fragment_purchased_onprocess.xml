@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".Activities.Mypage.DealSellingFragment">
+    tools:context=".Activities.Mypage.Deal.Purchased.PurchasedPageOnProcessFragment">
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/dealPurchasingRecyclerView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:id="@+id/dealSellingFragment"
-        android:visibility="gone"
-        />
+        android:layout_height="match_parent" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/dealPurchasingNoContent"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:visibility="gone">
 
         <ImageView
-            android:id="@+id/imageView19"
+            android:id="@+id/imageView18"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="134dp"
@@ -28,17 +28,17 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/textView16"
+            android:id="@+id/textView15"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:fontFamily="@font/spoqahansansregular"
-            android:text="완료된 판매건이 없어요"
+            android:text="구매중인 상품이 없어요"
             android:textColor="@color/gray300"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/imageView19" />
+            app:layout_constraintTop_toBottomOf="@+id/imageView18" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </FrameLayout>

@@ -88,15 +88,7 @@ class DetailActivity : AppCompatActivity() {
                         if(data.isLiked){
                             detailHeartBtn.setImageResource(R.drawable.ic_heart_on)
                         }
-                        detailSubmitBtn.let {
-                            if(data.sold){
-                                it.setColorGray()
-                                it.isClickable = false
-                            }else{
-                                it.setColorActionBlue()
-                                it.isClickable = true
-                            }
-                        }
+
                         Glide.with(this@DetailActivity)
                             .load(data.thumbnailImageUrl)
                             .centerCrop()
@@ -294,15 +286,24 @@ class DetailActivity : AppCompatActivity() {
 
                         detailSubmitBtn.setOnClickListener {
 
-                            SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
-                            SiiotUtils.showSorryBottomSheetDialog(this@DetailActivity)
-//                            if(Token.LoggedIn){
-//                                SiiotUtils.openActivity(this@DetailActivity, PurchaseActivity::class.java){
-//                                    putInt("productId", data.id)
-//                                }
-//                            }else{
-//                                SiiotUtils.youNeedToSign(this@DetailActivity)
-//                            }
+//                            SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
+//                            SiiotUtils.showSorryBottomSheetDialog(this@DetailActivity)
+                            if(Token.LoggedIn){
+                                SiiotUtils.openActivity(this@DetailActivity, PaymentActivity::class.java){
+                                    putInt("productId", data.id)
+                                }
+                            }else{
+                                SiiotUtils.youNeedToSign(this@DetailActivity)
+                            }
+                        }
+                        detailSubmitBtn.let {
+                            if(data.sold){
+                                it.setColorGray()
+                                it.isClickable = false
+                            }else{
+                                it.setColorActionBlue()
+                                it.isClickable = true
+                            }
                         }
                     }
                 }

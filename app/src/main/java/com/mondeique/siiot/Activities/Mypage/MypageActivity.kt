@@ -24,6 +24,8 @@ import com.bumptech.glide.Glide
 import com.gun0912.tedpermission.PermissionListener
 import com.gun0912.tedpermission.TedPermission
 import com.mondeique.siiot.Activities.CommonPage.StoreActivity
+import com.mondeique.siiot.Activities.Mypage.Deal.Purchased.PurchasedPageActivity
+import com.mondeique.siiot.Activities.Mypage.Deal.Sale.SalePageActivity
 import com.mondeique.siiot.Activities.SignInAndUp.LoginActivity
 import com.mondeique.siiot.Activities.SignInAndUp.SetNickNameActivity
 import com.mondeique.siiot.R
@@ -69,14 +71,10 @@ class MypageActivity : AppCompatActivity() {
         menuItem.setChecked(true)
 
         mypagePurchasedItems.setOnClickListener {
-            SiiotUtils.openActivity(this, DealPageActivity::class.java){
-                putBoolean("isPurchasing", true)
-            }
+            SiiotUtils.openActivity(this, PurchasedPageActivity::class.java)
         }
         mypageSoldItems.setOnClickListener {
-            SiiotUtils.openActivity(this, DealPageActivity::class.java){
-                putBoolean("isPurchasing", false)
-            }
+            SiiotUtils.openActivity(this, SalePageActivity::class.java)
         }
         mypageWallet.setOnClickListener {
 //            SiiotUtils.showSorryBottomSheetDialog()

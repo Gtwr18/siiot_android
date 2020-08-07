@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.Mypage.DealPageActivity">
+    tools:context=".Activities.Mypage.Deal.Purchased.PurchasedPageActivity">
     <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -81,6 +81,8 @@ data class ImageUrl(
 )
 
 
+
+
 data class ProductClass(
     @SerializedName("id") val id : Int,
     @SerializedName("possible_upload") val possibleUpload : Boolean,
@@ -212,6 +214,98 @@ data class NoticeDetailClass(
 data class NicknameClass(
     @SerializedName("nickname") val nickname: String
 )
+
+data class DealItemClass(
+    @SerializedName("id") val tradeId : Int,
+    @SerializedName("thumbnail_image_url") val thumbnailImageUrl: String,
+    @SerializedName("price") val price : Int,
+    @SerializedName("status") val status : String,
+    @SerializedName("name") val name : String,
+    @SerializedName("created_at") val createdAt : String,
+    @SerializedName("other_party_nickname") val otherPartyNickname : String
+)
+
+data class DealItemProductClass(
+    @SerializedName("thumbnail_image_url") val thumbnailImageUrl: String,
+    @SerializedName("price") val price : Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("created_at") val createdAt: String
+)
+
+data class PaymentInfoClass(
+    @SerializedName("total_product_price") val totalProductPrice : Int,
+    @SerializedName("delivery_charge") val deliveryCharge : Int,
+    @SerializedName("total_price") val totalPrice : Int
+)
+
+data class PaymentTimeClass(
+    @SerializedName("created_at") val createdAt: String,
+    @SerializedName("canceled_at") val canceledAt : String?
+)
+
+data class AddressClass(
+    @SerializedName("name") val name : String,
+    @SerializedName("phone") val phone : String,
+    @SerializedName("address") val address : String
+)
+
+data class WaybillClass(
+    @SerializedName("code") val code : String,
+    @SerializedName("number") val number : String
+)
+
+data class DealItemDetailClass(
+    @SerializedName("id") val tradeId: Int,
+    @SerializedName("products") val products : ArrayList<DealItemProductClass>,
+    @SerializedName("other_party") val otherParty : SellerClass,
+    @SerializedName("payment_info") val paymentInfo : PaymentInfoClass,
+    @SerializedName("payment_time") val paymentTime : PaymentTimeClass,
+    @SerializedName("address") val address: AddressClass,
+    @SerializedName("transport") val waybill : WaybillClass?,
+    @SerializedName("status") var status : Int,
+    @SerializedName("cancel_btn_active") var cancelBtnActive : Boolean
+)
+
+data class CancelMsgClass(
+    @SerializedName("error_message") val errorMsg : String
+)
+data class PayFormTradeClass(
+    @SerializedName("trade_id") val tradeId : Int,
+    @SerializedName("product") val product : PayFormProductClass
+)
+data class ThumbnailClass(
+    @SerializedName("thumbnail") val thumbnail : String
+)
+
+data class PayFormProductClass(
+    @SerializedName("id") val id :Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("price") val price : Int,
+    @SerializedName("thumbnails") val thumbnail : ThumbnailClass
+)
+
+data class PayFormUserInfoClass(
+    @SerializedName("nickname") val nickname : String,
+    @SerializedName("phone") val phone : String
+)
+
+data class PayFormAddressClass(
+    @SerializedName("name") val name : String?,
+    @SerializedName("phone") val phone : String?,
+    @SerializedName("zipNo") val zipNo : String?,
+    @SerializedName("Addr") val address : String?,
+    @SerializedName("detailAddr") val addressDetail : String?
+)
+
+data class PayFormRootObject(
+    @SerializedName("seller") val seller : SellerClass,
+    @SerializedName("product") val product : PayFormTradeClass,
+    @SerializedName("payinfo") val payInfo : PaymentInfoClass,
+    @SerializedName("user_info") val userInfo : PayFormUserInfoClass,
+    @SerializedName("address") val address : PayFormAddressClass
+)
+
+
 
 
 
