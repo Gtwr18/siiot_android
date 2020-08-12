@@ -81,7 +81,7 @@ class PurchasedPageCompletedFragment : Fragment() {
                             mAdapter.setPurchasedClickEvent(object :
                                 DealRecyclerViewAdapter.PurchasedClickEvent {
                                 override fun puchasedClickEvent(position: Int) {
-                                    SiiotUtils.openActivity(context as Activity, DealPurchasedItemDetailActivity::class.java){
+                                    SiiotUtils.openActivityForResult(context as Activity, DealPurchasedItemDetailActivity::class.java, 1997){
                                         putInt("tradeId", itemList[position].tradeId)
                                     }
                                 }

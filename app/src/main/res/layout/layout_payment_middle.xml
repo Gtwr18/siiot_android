@@ -27,7 +27,7 @@
             android:paddingBottom="16dp"
             android:text="주문 상품"
             android:textColor="@color/gray700"
-            android:textSize="14sp" />
+            android:textSize="14dp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/paymentProductBox"
@@ -55,7 +55,7 @@
                 android:layout_marginStart="8dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray300"
-                android:textSize="12sp"
+                android:textSize="12dp"
                 app:layout_constraintStart_toEndOf="@id/paymentItemImg"
                 app:layout_constraintTop_toTopOf="@id/paymentItemImg" />
 
@@ -70,7 +70,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:maxLines="1"
                 android:textColor="@color/gray700"
-                android:textSize="12sp"
+                android:textSize="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/paymentItemImg"
                 app:layout_constraintTop_toBottomOf="@+id/paymentItemOtherPartyName" />
@@ -83,7 +83,7 @@
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toEndOf="@+id/paymentItemImg"
                 app:layout_constraintTop_toBottomOf="@+id/paymentItemName" />
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -102,7 +102,7 @@
             android:paddingBottom="16dp"
             android:text="주문자 정보"
             android:textColor="@color/gray700"
-            android:textSize="14sp" />
+            android:textSize="14dp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/paymentUserInfoBox"
@@ -131,7 +131,7 @@
                 android:layout_marginBottom="16dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray300"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/paymentUserInfoName" />
@@ -152,7 +152,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="배송지 정보"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -165,7 +165,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="수령인"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView1" />
 
@@ -185,7 +185,7 @@
                 android:paddingTop="16dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="16dp"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:theme="@style/EditTextStyle"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -200,7 +200,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="휴대폰"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/paymentReciverName" />
 
@@ -220,7 +220,7 @@
                 android:paddingTop="16dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="16dp"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:theme="@style/EditTextStyle"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -235,7 +235,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="배송지"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/paymentReciverPhone" />
 
@@ -251,7 +251,7 @@
                 android:paddingEnd="28dp"
                 android:text="검색"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@+id/paymentAddressNum"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/paymentAddressNum" />
@@ -272,7 +272,7 @@
                 android:paddingBottom="16dp"
                 android:text="12345"
                 android:textColor="@color/gray400"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintEnd_toStartOf="@+id/paymentFindAddressBtn"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textView4" />
@@ -293,7 +293,7 @@
                 android:paddingBottom="16dp"
                 android:text="주소"
                 android:textColor="@color/gray400"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/paymentAddressNum" />
@@ -315,7 +315,7 @@
                 android:paddingTop="16dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="16dp"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:theme="@style/EditTextStyle"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -339,7 +339,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="총 상품금액"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -352,7 +352,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="배송비"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView50" />
 
@@ -366,7 +366,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="총 결제금액"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView51" />
@@ -378,7 +378,7 @@
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/textView50"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/textView50" />
@@ -390,7 +390,7 @@
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/textView51"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/textView51" />
@@ -402,7 +402,7 @@
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="@id/textView52"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/textView52" />
@@ -435,7 +435,7 @@
                 android:paddingBottom="8dp"
                 android:text="개인정보 제 3자 제공 동의"
                 android:textColor="@color/gray600"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/paymentAgreed1Check"
                 app:layout_constraintStart_toEndOf="@id/paymentAgreed1Check"
                 app:layout_constraintTop_toTopOf="@id/paymentAgreed1Check" />
@@ -463,7 +463,7 @@
                 android:paddingBottom="8dp"
                 android:text="상품정보, 거래조건 확인 및 구매 진행 동의"
                 android:textColor="@color/gray600"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/paymentAgreed2Check"
                 app:layout_constraintStart_toEndOf="@id/paymentAgreed2Check"
                 app:layout_constraintTop_toTopOf="@id/paymentAgreed2Check" />

@@ -93,7 +93,7 @@ interface SiiotService {
     @GET("accounts/v1/logout/")
     fun logout(@Header("Authorization")token: String?) : retrofit2.Call<Unit>
 
-    @GET("api/v1/product/filter/")
+    @GET("api/v1/main/filter/")
     fun getMainFilteredItem(@Header("Authorization") token : String? = null,@Query("search_category") categoryId: Int?, @Query("search_color") colorId: Int?) : retrofit2.Call<MainRootObject>
 
     @GET("api/v1/search/")
@@ -176,5 +176,12 @@ interface SiiotService {
 
     @HTTP(method = "POST", path = "api/v1/payment/done/", hasBody = true)
     fun donePayment(@Header("Authorization") token:String, @Body body : JsonObject) : retrofit2.Call<Unit>
+
+    @GET("api/v1/wallet/")
+    fun getWalletItems(@Header("Authorization") token : String) : retrofit2.Call<ArrayList<WalletItemClass>>
+
+    @GET("api/v1/accounts/simple_accounts/")
+    fun getWalletSimpleAccount(@Header("Authorization") token : String) : retrofit2.Call<WalletSimpleAccount>
+
 
 }

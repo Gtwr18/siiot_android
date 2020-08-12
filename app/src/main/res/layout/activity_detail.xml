@@ -16,14 +16,63 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/detailTop"
-        android:layout_above="@id/detailSubmitBtn"/>
-    <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
+        android:layout_above="@id/detailBottom"/>
+
+    <RelativeLayout
+        android:id="@+id/detailBottom"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:text="구매하기"
-        app:bg="@drawable/gray200_roundcorner_background"
-        app:textColor="@color/white"
-        android:layout_alignParentBottom="true"
-        android:id="@+id/detailSubmitBtn"
-        />
+        android:layout_height="104dp"
+        android:layout_alignParentBottom="true">
+
+        <com.mondeique.siiot.Util.CustomView.CustomBottomBtn
+            android:id="@+id/detailBottomSold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:visibility="gone"
+            app:bg="@drawable/gray200_roundcorner_background"
+            app:text="판매 완료"
+            app:textColor="@color/white" />
+
+        <LinearLayout
+            android:id="@+id/detailBottomOnSale"
+            android:layout_width="match_parent"
+            android:layout_height="104dp"
+            android:layout_alignParentBottom="true"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:id="@+id/detailSubmitBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/actionblue_roundcorner_5_background"
+                android:fontFamily="@font/spoqahansansbold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="구매하기"
+                android:textColor="@color/white"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/detailMsgBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/actionblue_roundcorner_5_stroke"
+                android:fontFamily="@font/spoqahansansbold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="문의하기"
+                android:textColor="@color/actionBlue"
+                android:textSize="16dp" />
+        </LinearLayout>
+    </RelativeLayout>
+
 </RelativeLayout>

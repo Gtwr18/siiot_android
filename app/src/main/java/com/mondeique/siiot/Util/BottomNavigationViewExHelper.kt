@@ -4,13 +4,13 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.view.MenuItem
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.ittianyu.bottomnavigationviewex.BottomNavigationViewEx
 import com.mondeique.siiot.Activities.Chat.ChatActivity
 import com.mondeique.siiot.Activities.Favorite.FavoriteActivity
 import com.mondeique.siiot.Activities.Main.MainActivity
 import com.mondeique.siiot.Activities.Mypage.MypageActivity
 import com.mondeique.siiot.Activities.Upload.PresignedLevel.UploadPresignedActivity
-import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.ittianyu.bottomnavigationviewex.BottomNavigationViewEx
 
 class BottomNavigationViewExHelper(){
 
@@ -64,10 +64,14 @@ class BottomNavigationViewExHelper(){
                     }
                     "message"->{
                         if(!menu.getItem(3).isChecked){
-                            menu.getItem(3).setChecked(true)
-                            val intent = Intent(context , ChatActivity::class.java)
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                            context.startActivity(intent)
+                            if(!Token.LoggedIn){
+                                SiiotUtils.youNeedToSign(context as Activity)
+                            }else{
+                                menu.getItem(3).setChecked(true)
+                                val intent = Intent(context , ChatActivity::class.java)
+                                intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                                context.startActivity(intent)
+                            }
                         }
                     }
                     "my"->{

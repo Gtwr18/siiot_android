@@ -11,7 +11,7 @@
         android:gravity="center"
         android:paddingTop="24dp"
         android:paddingBottom="24dp"
-        android:textSize="18sp" />
+        android:textSize="18dp" />
 
     <com.mondeique.siiot.Util.CustomView.MediumFontTextView
         android:id="@+id/bottomSheetFirstCategory"
@@ -22,7 +22,7 @@
         android:paddingTop="16dp"
         android:paddingEnd="20dp"
         android:paddingBottom="16dp"
-        android:textSize="16sp" />
+        android:textSize="16dp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/bottomSheetListRecyclerview"

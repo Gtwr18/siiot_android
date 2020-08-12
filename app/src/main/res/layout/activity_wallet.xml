@@ -1,9 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.Mypage.WalletActivity">
+    android:background="@color/gray200"
+    tools:context=".Activities.Mypage.Wallet.WalletActivity">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/walletTop"
+        android:background="@color/white"
+        app:BackTabText="정산 내역"/>
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="2dp"
+        android:layout_below="@+id/walletTop">
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            app:elevation="0dp"
+            android:layout_height="wrap_content">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/walletBankAccountToolbar"
+                android:layout_width="match_parent"
+                app:contentInsetLeft="0dp"
+                app:contentInsetStart="0dp"
+                app:contentInsetStartWithNavigation="0dp"
+                app:layout_scrollFlags="scroll|enterAlways"
+                android:layout_height="wrap_content"
+                app:elevation="0dp"
+                android:background="@color/white">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/textView54"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:fontFamily="@font/spoqahansansregular"
+                        android:includeFontPadding="false"
+                        android:text="정산 계좌"
+                        android:textColor="@color/gray700"
+                        android:textSize="14dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/walletBankAccountEditBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="20dp"
+                        android:background="@drawable/gray200_roundcorner_stroke"
+                        android:fontFamily="@font/spoqahansansregular"
+                        android:includeFontPadding="false"
+                        android:paddingStart="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="4dp"
+                        android:text="수정"
+                        android:textColor="@color/gray300"
+                        android:textSize="14dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/walletBankAccount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:fontFamily="@font/spoqahansansregular"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/gray700"
+                        android:textSize="14dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/walletBankAccountEditBtn"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.AppBarLayout>
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/walletNSV"
+            app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
+            >
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                >
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/walletRecyclerView"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:background="@color/gray100"
+                    android:layout_marginTop="2dp"
+                    android:orientation="vertical"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/gray700"
+                        android:fontFamily="@font/spoqahansansregular"
+                        android:textSize="14dp"
+                        android:text="정산은 언제되나요?"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginStart="20dp"
+                        />
+                    <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginStart="20dp"
+                    android:textSize="12dp"
+                    android:textColor="@color/gray400"
+                    android:fontFamily="@font/spoqahansansregular"
+                    android:text="- 판매 대금은 등록한 계좌번호로 정산일에 지급됩니다."
+                    android:lines="1"
+                    android:ellipsize="end"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginStart="20dp"
+                        android:textSize="12dp"
+                        android:textColor="@color/gray400"
+                        android:fontFamily="@font/spoqahansansregular"
+                        android:text="- 정산일은 구매확정 이후 월, 수, 금요일에 정산됩니다."
+                        android:lines="1"
+                        android:ellipsize="end"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginStart="20dp"
+                        android:textSize="12dp"
+                        android:textColor="@color/gray400"
+                        android:fontFamily="@font/spoqahansansregular"
+                        android:text="- 구매자가 구매확정을 하지 않으면 운송장 번호 입력 기준 5일 이후에 자동으로 구매확정 처리됩니다."
+                        android:lines="2"
+                        android:layout_marginEnd="20dp"
+                        android:ellipsize="end"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="100dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/spoqahansansregular"
+                        android:lines="1"
+                        android:text="- 정산처리 되지 않았다면, 계좌번호를 확인 부탁드립니다."
+                        android:textColor="@color/gray400"
+                        android:textSize="12dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</RelativeLayout>

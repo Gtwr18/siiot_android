@@ -64,6 +64,7 @@ class DealSaleItemDetailActivity : AppCompatActivity() {
                                     SiiotUtils.openActivityForResult(this@DealSaleItemDetailActivity, DealCancelActivity::class.java, 1997){
                                         putInt("tradeId", tempData.tradeId)
                                     }
+                                    dialog.dismiss()
                                 }
                             })
                         }
@@ -138,6 +139,7 @@ class DealSaleItemDetailActivity : AppCompatActivity() {
                                             SiiotUtils.openActivityForResult(this@DealSaleItemDetailActivity, DealRejectActivity::class.java, 1997){
                                                 putInt("tradeId", tempData.tradeId)
                                             }
+                                            dialog.dismiss()
                                         }
                                     })
                                 }

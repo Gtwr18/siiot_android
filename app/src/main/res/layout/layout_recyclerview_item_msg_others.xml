@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="20dp"
+    android:paddingEnd="56dp"
+    android:paddingBottom="2dp">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/messageImg"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/messageName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="@font/spoqahansansregular"
+        android:textColor="@color/gray400"
+        android:textSize="10dp"
+        app:layout_constraintStart_toEndOf="@+id/messageImg"
+        app:layout_constraintTop_toTopOf="@+id/messageImg"
+        app:layout_goneMarginTop="0dp" />
+
+    <TextView
+        android:id="@+id/messageText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginTop="4dp"
+        android:background="@color/gray100"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="8dp"
+        android:text="11ddddddddddddd"
+        android:textColor="@color/gray700"
+        android:textSize="10dp"
+        app:layout_constraintStart_toStartOf="@+id/messageName"
+        app:layout_constraintTop_toBottomOf="@+id/messageName"
+        app:layout_goneMarginStart="48dp"
+        app:layout_goneMarginTop="0dp" />
+
+    <TextView
+        android:id="@+id/messageDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginEnd="20dp"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
+        android:text="10:00 PM"
+        app:layout_constraintTop_toBottomOf="@+id/messageText"
+        app:layout_constraintStart_toStartOf="@+id/messageText"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:textColor="@color/gray300"
+        android:textSize="10dp" />
+</androidx.constraintlayout.widget.ConstraintLayout>

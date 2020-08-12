@@ -36,7 +36,7 @@
                 android:layout_marginStart="8dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray300"
-                android:textSize="12sp"
+                android:textSize="12dp"
                 app:layout_constraintStart_toEndOf="@id/dealItemImg"
                 app:layout_constraintTop_toTopOf="@id/dealItemImg" />
 
@@ -50,7 +50,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:maxLines="1"
                 android:textColor="@color/gray700"
-                android:textSize="12sp"
+                android:textSize="12dp"
                 app:layout_constraintEnd_toStartOf="@+id/dealItemCancelBtn"
                 app:layout_constraintStart_toEndOf="@id/dealItemImg"
                 app:layout_constraintTop_toBottomOf="@+id/dealItemDate" />
@@ -63,7 +63,7 @@
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toEndOf="@+id/dealItemImg"
                 app:layout_constraintTop_toBottomOf="@+id/dealItemName" />
 
@@ -80,7 +80,7 @@
                 android:paddingBottom="8dp"
                 android:text="@string/dealCancle"
                 android:textColor="@color/gray500"
-                android:textSize="12sp"
+                android:textSize="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -109,7 +109,7 @@
                 android:layout_marginStart="8dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/dealItemOtherPartyImg"
                 app:layout_constraintStart_toEndOf="@id/dealItemOtherPartyImg"
                 app:layout_constraintTop_toTopOf="@id/dealItemOtherPartyImg" />
@@ -129,7 +129,7 @@
             android:paddingBottom="16dp"
             android:text="결제 정보"
             android:textColor="@color/gray700"
-            android:textSize="14sp" />
+            android:textSize="14dp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/dealItemCreditInfoBox"
@@ -147,7 +147,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text="총 상품금액"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -160,7 +160,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text="배송비"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView50" />
 
@@ -174,7 +174,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="총 결제금액"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView51" />
@@ -186,7 +186,7 @@
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/textView50"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/textView50" />
@@ -198,7 +198,7 @@
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/textView51"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/textView51" />
@@ -210,7 +210,7 @@
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/spoqahansansbold"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="@id/textView52"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/textView52" />
@@ -230,7 +230,7 @@
             android:paddingBottom="16dp"
             android:text="결제 시간"
             android:textColor="@color/gray700"
-            android:textSize="14sp" />
+            android:textSize="14dp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/dealItemPaidTimeBox"
@@ -249,7 +249,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text="결제 시각"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toTopOf="@+id/textView37"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -265,7 +265,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:textAlignment="textEnd"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@+id/textView53"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/textView53"
@@ -280,7 +280,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text="취소 시간"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -296,7 +296,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:textAlignment="textEnd"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="@+id/textView37"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -321,7 +321,7 @@
             android:paddingBottom="16dp"
             android:text="배송지 정보"
             android:textColor="@color/gray700"
-            android:textSize="14sp" />
+            android:textSize="14dp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/dealItemAddressInfoBox"
@@ -339,7 +339,7 @@
                 android:includeFontPadding="false"
                 android:text=""
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -354,7 +354,7 @@
                 android:includeFontPadding="false"
                 android:text=""
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/dealItemDeliveryName" />
@@ -375,7 +375,7 @@
             android:paddingBottom="16dp"
             android:text="운송장 정보"
             android:textColor="@color/gray700"
-            android:textSize="14sp"
+            android:textSize="14dp"
             android:visibility="gone" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -427,7 +427,7 @@
                 android:paddingBottom="4dp"
                 android:text="수정"
                 android:textColor="@color/gray400"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

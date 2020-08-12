@@ -3,6 +3,6 @@
     <style name="customTextViewFontStyle" parent="@android:style/Widget.TextView">
         <item name="android:fontFamily">@font/spoqahansansregular</item>
         <item name="android:textColor">@color/gray700</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">14dp</item>
     </style>
 </resources>

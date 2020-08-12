@@ -48,7 +48,7 @@
             android:gravity="center"
             android:text="판매 완료"
             android:textColor="@color/white"
-            android:textSize="12sp"
+            android:textSize="12dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/imageView20" />
@@ -67,7 +67,7 @@
         android:paddingEnd="8dp"
         android:paddingBottom="2dp"
         android:textColor="@color/actionBlue"
-        android:textSize="12sp"
+        android:textSize="12dp"
         android:visibility="visible"
         app:layout_constraintStart_toEndOf="@+id/dealItemImg"
         app:layout_constraintTop_toTopOf="@+id/dealItemImg" />
@@ -80,7 +80,7 @@
         android:fontFamily="@font/spoqahansansregular"
         android:includeFontPadding="false"
         android:textColor="@color/gray300"
-        android:textSize="12sp"
+        android:textSize="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/dealItemStatus"
         app:layout_constraintStart_toEndOf="@+id/dealItemStatus"
         app:layout_constraintTop_toTopOf="@+id/dealItemStatus"
@@ -98,7 +98,7 @@
         android:includeFontPadding="false"
         android:lines="1"
         android:textColor="@color/gray700"
-        android:textSize="14sp"
+        android:textSize="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/dealItemImg"
         app:layout_constraintTop_toBottomOf="@+id/dealItemCreatedAt" />
@@ -110,7 +110,7 @@
         android:fontFamily="@font/spoqahansansregular"
         android:includeFontPadding="false"
         android:textColor="@color/gray300"
-        android:textSize="12sp"
+        android:textSize="12dp"
         app:layout_constraintStart_toStartOf="@+id/dealItemName"
         app:layout_constraintTop_toBottomOf="@+id/dealItemName" />
 
@@ -118,6 +118,10 @@
         android:id="@+id/dealItemOtherPartyName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/gray300"
+        android:textSize="12dp"
+        android:fontFamily="@font/spoqahansansregular"
+        android:includeFontPadding="false"
         app:layout_constraintBottom_toBottomOf="@+id/dealItemImg"
         app:layout_constraintStart_toStartOf="@+id/dealItemPrice"
         app:layout_constraintTop_toBottomOf="@+id/dealItemPrice" />

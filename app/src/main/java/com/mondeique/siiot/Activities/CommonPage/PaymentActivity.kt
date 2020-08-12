@@ -7,6 +7,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.View
+import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
@@ -48,6 +49,8 @@ class PaymentActivity : AppCompatActivity() {
         val data = JsonObject()
         data.addProperty("product_id", productId)
         SiiotUtils.hideKeyboardOnClickOutside(paymentLinearLayout, this)
+
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN)
 
         HttpCore.service.getPayForm(Token.token!!, data).enqueue(object : retrofit2.Callback<PayFormRootObject>{
             override fun onFailure(call: Call<PayFormRootObject>, t: Throwable) {
@@ -253,7 +256,6 @@ class PaymentActivity : AppCompatActivity() {
                                         }else{
 
                                         }
-
                                     }
                                 })
                             }
@@ -262,6 +264,8 @@ class PaymentActivity : AppCompatActivity() {
                 }
             }
         })
+
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

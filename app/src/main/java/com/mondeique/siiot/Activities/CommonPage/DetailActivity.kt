@@ -12,9 +12,12 @@ import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.google.gson.JsonObject
+import com.mondeique.siiot.Activities.Chat.ChatRoomActivity
 import com.mondeique.siiot.R
 import com.mondeique.siiot.Util.SiiotUtils
 import com.mondeique.siiot.Util.Token
+import com.mondeique.siiot.data.ForEren.Chatcore
+import com.mondeique.siiot.data.domain.ChatRoomId
 import com.mondeique.siiot.data.domain.ProductClass
 import com.mondeique.siiot.data.network.HttpCore
 import kotlinx.android.synthetic.main.activity_detail.*
@@ -285,9 +288,7 @@ class DetailActivity : AppCompatActivity() {
                         }
 
                         detailSubmitBtn.setOnClickListener {
-
-//                            SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
-//                            SiiotUtils.showSorryBottomSheetDialog(this@DetailActivity)
+                            SiiotUtils.setSiiotActionWithString(this@DetailActivity, "clicked_purchase_btn", null)
                             if(Token.LoggedIn){
                                 SiiotUtils.openActivity(this@DetailActivity, PaymentActivity::class.java){
                                     putInt("productId", data.id)
@@ -296,14 +297,43 @@ class DetailActivity : AppCompatActivity() {
                                 SiiotUtils.youNeedToSign(this@DetailActivity)
                             }
                         }
-                        detailSubmitBtn.let {
-                            if(data.sold){
-                                it.setColorGray()
-                                it.isClickable = false
+                        detailMsgBtn.setOnClickListener {
+                            if(Token.LoggedIn){
+
+                                val findChatRoomIdData = JsonObject()
+                                findChatRoomIdData.apply {
+                                    addProperty("seller_id", data.seller.id)
+                                    addProperty("buyer_id", Token.id)
+                                    addProperty("product_id", data.id)
+                                }
+                                Chatcore.service.findChatRoomId(Token.token!!, findChatRoomIdData).enqueue(object : retrofit2.Callback<ChatRoomId>{
+                                    override fun onFailure(call: Call<ChatRoomId>, t: Throwable) {
+                                        t.printStackTrace()
+                                    }
+
+                                    override fun onResponse(
+                                        call: Call<ChatRoomId>,
+                                        response: Response<ChatRoomId>
+                                    ) {
+                                        if(response.isSuccessful){
+                                            SiiotUtils.openActivity(this@DetailActivity, ChatRoomActivity::class.java){
+                                                putInt("chatRoomId", response.body()!!.chatRoomId)
+                                                putString("otherPartyImg", data.seller.profileImg)
+                                                putString("otherPartyName", data.seller.name)
+                                            }
+                                        }
+                                    }
+                                })
                             }else{
-                                it.setColorActionBlue()
-                                it.isClickable = true
+                                SiiotUtils.youNeedToSign(this@DetailActivity)
                             }
+                        }
+                        if(data.sold){
+                            detailBottomOnSale.visibility = View.GONE
+                            detailBottomSold.visibility = View.VISIBLE
+                        }else{
+                            detailBottomOnSale.visibility = View.VISIBLE
+                            detailBottomSold.visibility = View.GONE
                         }
                     }
                 }

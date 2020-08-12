@@ -35,7 +35,7 @@
                     android:includeFontPadding="false"
                     android:text="마이페이지"
                     android:textColor="@color/gray700"
-                    android:textSize="16sp"
+                    android:textSize="16dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -66,7 +66,7 @@
                     android:layout_marginStart="16dp"
                     android:includeFontPadding="false"
                     android:textColor="@color/gray700"
-                    android:textSize="16sp"
+                    android:textSize="16dp"
                     app:layout_constraintStart_toEndOf="@+id/mypageProfile"
                     app:layout_constraintTop_toTopOf="@+id/mypageProfile" />
 
@@ -82,7 +82,7 @@
                     android:paddingEnd="8dp"
                     android:paddingBottom="6dp"
                     android:text="스토어 보기"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     app:layout_constraintBottom_toBottomOf="@+id/mypageProfile"
                     app:layout_constraintStart_toStartOf="@+id/mypageName"
                     app:layout_constraintTop_toBottomOf="@+id/mypageName" />
@@ -99,7 +99,7 @@
                     android:paddingEnd="8dp"
                     android:paddingBottom="6dp"
                     android:text="로그인 하기"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:visibility="gone"
                     app:layout_constraintBottom_toBottomOf="@+id/mypageProfile"
                     app:layout_constraintStart_toStartOf="@+id/mypageName"
@@ -143,7 +143,7 @@
                 android:paddingBottom="16dp"
                 android:text="판매 내역"
                 android:textColor="@color/gray700"
-                android:textSize="16sp" />
+                android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/mypagePurchasedItems"
@@ -162,7 +162,7 @@
                 android:paddingBottom="16dp"
                 android:text="구매 내역"
                 android:textColor="@color/gray700"
-                android:textSize="16sp" />
+                android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/mypageWallet"
@@ -181,8 +181,7 @@
                 android:paddingBottom="16dp"
                 android:text="정산 내역"
                 android:textColor="@color/gray700"
-                android:visibility="gone"
-                android:textSize="16sp" />
+                android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/mypageAnnouncement"
@@ -201,7 +200,7 @@
                 android:paddingBottom="16dp"
                 android:text="공지사항"
                 android:textColor="@color/gray700"
-                android:textSize="16sp" />
+                android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/mypageEvent"
@@ -220,7 +219,7 @@
                 android:paddingBottom="16dp"
                 android:text="이벤트"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 android:visibility="gone" />
 
             <TextView
@@ -240,7 +239,7 @@
                 android:paddingBottom="16dp"
                 android:text="고객센터"
                 android:textColor="@color/gray700"
-                android:textSize="16sp" />
+                android:textSize="16dp" />
         </LinearLayout>
     </ScrollView>
 

@@ -37,7 +37,7 @@
                 app:theme = "@style/EditTextStyle"
                 android:maxLength="12"
                 android:inputType="phone"
-                android:textSize="18sp"
+                android:textSize="18dp"
                 android:textColor="@color/gray700"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -50,7 +50,7 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/spoqahansansbold"
-                android:textSize="24sp"
+                android:textSize="24dp"
                 android:textColor="@color/gray700"
                 android:includeFontPadding="false"
                 android:text="휴대폰 본인 인증"
@@ -75,7 +75,7 @@
                     android:includeFontPadding="false"
                     android:text="시옷"
                     android:textColor="@color/gray400"
-                    android:textSize="14sp" />
+                    android:textSize="14dp" />
 
                 <TextView
                     android:id="@+id/phoneConfirmTermsOfUse"
@@ -85,7 +85,7 @@
                     android:includeFontPadding="false"
                     android:text=" 이용약관 "
                     android:textColor="@color/gray600"
-                    android:textSize="14sp" />
+                    android:textSize="14dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -94,7 +94,7 @@
                     android:includeFontPadding="false"
                     android:text="및"
                     android:textColor="@color/gray400"
-                    android:textSize="14sp" />
+                    android:textSize="14dp" />
 
                 <TextView
                     android:id="@+id/phoneConfirmPrivatePolicy"
@@ -104,7 +104,7 @@
                     android:includeFontPadding="false"
                     android:text=" 개인정보 처리방침 "
                     android:textColor="@color/gray600"
-                    android:textSize="14sp" />
+                    android:textSize="14dp" />
             </LinearLayout>
 
 
@@ -141,7 +141,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:layout_marginEnd="24dp"
-                    android:textSize="16sp"
+                    android:textSize="16dp"
                     android:fontFamily="@font/spoqahansansregular"
                     android:textColor="@color/gray700"
                     android:text="비밀번호 찾기>"
@@ -174,7 +174,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/alert"
                 android:visibility="gone"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/phoneConfirmPhone" />
         </androidx.constraintlayout.widget.ConstraintLayout>

@@ -86,8 +86,8 @@ class SearchResultActivity : AppCompatActivity() {
                                                             }
                                                             nextPageNum = response.body()!!.next
                                                             recyclerView.adapter!!.notifyDataSetChanged()
-                                                            onSending = false
                                                         }
+                                                        onSending = false
                                                     }
                                                 })
                                             }
@@ -147,8 +147,8 @@ class SearchResultActivity : AppCompatActivity() {
                                                             }
                                                             nextPageNum = response.body()!!.next
                                                             recyclerView.adapter!!.notifyDataSetChanged()
-                                                            onSending = false
                                                         }
+                                                        onSending = false
                                                     }
                                                 })
                                             }
@@ -207,8 +207,8 @@ class SearchResultActivity : AppCompatActivity() {
                                                                 }
                                                                 nextPageNum = response.body()!!.next
                                                                 recyclerView.adapter!!.notifyDataSetChanged()
-                                                                onSending = false
                                                             }
+                                                            onSending = false
                                                         }
                                                     })
                                                 }

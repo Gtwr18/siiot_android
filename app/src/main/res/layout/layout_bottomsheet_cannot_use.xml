@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="40dp"
         android:text="앗, 아직은 이용할 수 없는 기능이에요"
-        android:textSize="18sp"
+        android:textSize="18dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -26,7 +26,7 @@
         android:gravity="center_horizontal"
         android:text="현재 서비스 준비 기간이라 이용이 어렵습니다.\n조금 기다려주시면 완성된 서비스로\n멋지게 찾아뵙겠습니다! 정말 감사합니다!"
         android:textColor="@color/gray700"
-        android:textSize="14sp"
+        android:textSize="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView47" />

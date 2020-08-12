@@ -1,5 +1,7 @@
 package com.mondeique.siiot.Activities.Mypage.Deal.Purchased
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -58,6 +60,7 @@ class DealPurchasedItemDetailActivity : AppCompatActivity() {
                                     SiiotUtils.openActivityForResult(this@DealPurchasedItemDetailActivity, DealCancelActivity::class.java, 1997){
                                         putInt("tradeId", tempData.tradeId)
                                     }
+                                    dialog.dismiss()
                                 }
                             })
                         }
@@ -184,6 +187,11 @@ class DealPurchasedItemDetailActivity : AppCompatActivity() {
                 }
             })
         }
+    }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if(requestCode == 1997 && resultCode == Activity.RESULT_OK){
+            SiiotUtils.setResultTrue(this)
+        }
     }
 }

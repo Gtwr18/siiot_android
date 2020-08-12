@@ -21,7 +21,8 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning">
-        <activity android:name=".Activities.Mypage.Deal.DealCancelActivity"></activity>
+        <activity android:name=".Activities.Mypage.Wallet.WalletEditBankAccountActivity"></activity>
+        <activity android:name=".Activities.Mypage.Deal.DealCancelActivity" />
         <activity android:name=".Activities.Mypage.Deal.DealRejectActivity" />
         <activity android:name=".Activities.CommonPage.WaybillActivity" />
         <activity android:name=".Activities.Mypage.Deal.Sale.DealSaleItemDetailActivity" />
@@ -43,7 +44,7 @@
             android:name=".Activities.Mypage.NoticeActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".Activities.Mypage.WalletActivity"
+            android:name=".Activities.Mypage.Wallet.WalletActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Mypage.Deal.Purchased.PurchasedPageActivity"

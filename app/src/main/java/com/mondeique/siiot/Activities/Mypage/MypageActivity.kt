@@ -26,6 +26,7 @@ import com.gun0912.tedpermission.TedPermission
 import com.mondeique.siiot.Activities.CommonPage.StoreActivity
 import com.mondeique.siiot.Activities.Mypage.Deal.Purchased.PurchasedPageActivity
 import com.mondeique.siiot.Activities.Mypage.Deal.Sale.SalePageActivity
+import com.mondeique.siiot.Activities.Mypage.Wallet.WalletActivity
 import com.mondeique.siiot.Activities.SignInAndUp.LoginActivity
 import com.mondeique.siiot.Activities.SignInAndUp.SetNickNameActivity
 import com.mondeique.siiot.R
@@ -77,9 +78,13 @@ class MypageActivity : AppCompatActivity() {
             SiiotUtils.openActivity(this, SalePageActivity::class.java)
         }
         mypageWallet.setOnClickListener {
-//            SiiotUtils.showSorryBottomSheetDialog()
-//            SiiotUtils.openActivity(this, WalletActivity::class.java)
-            SiiotUtils.showSorryBottomSheetDialog2(this)
+            if(Token.sellerRegistered){
+                SiiotUtils.openActivity(this, WalletActivity::class.java)
+            }else{
+                SiiotUtils.youNeedToSign(this)
+            }
+
+//            SiiotUtils.showSorryBottomSheetDialog2(this)
         }
         mypageAnnouncement.setOnClickListener {
             SiiotUtils.openActivity(this, NoticeActivity::class.java)

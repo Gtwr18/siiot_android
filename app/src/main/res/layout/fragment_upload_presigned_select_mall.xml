@@ -48,7 +48,7 @@
                             android:fontFamily="@font/spoqahansansbold"
                             android:text="구매한 쇼핑몰을\n아래에서 선택하여 주세요!"
                             android:textColor="@color/gray700"
-                            android:textSize="24sp"
+                            android:textSize="24dp"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 

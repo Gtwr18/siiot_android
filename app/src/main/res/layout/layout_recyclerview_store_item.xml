@@ -50,7 +50,7 @@
             android:gravity="center"
             android:text="판매 완료"
             android:textColor="@color/white"
-            android:textSize="12sp"
+            android:textSize="12dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/imageView20" />
@@ -64,7 +64,7 @@
         android:fontFamily="@font/spoqahansansregular"
         android:includeFontPadding="false"
         android:textColor="@color/gray300"
-        android:textSize="12sp"
+        android:textSize="12dp"
         app:layout_constraintStart_toEndOf="@id/storeItemImg"
         app:layout_constraintTop_toTopOf="@id/storeItemImg" />
 
@@ -79,7 +79,7 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:textColor="@color/gray700"
-        android:textSize="14sp"
+        android:textSize="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@+id/storeItemDate"
         app:layout_constraintTop_toBottomOf="@id/storeItemDate" />
@@ -91,7 +91,7 @@
         android:fontFamily="@font/spoqahansansbold"
         android:includeFontPadding="false"
         android:textColor="@color/gray700"
-        android:textSize="14sp"
+        android:textSize="14dp"
         app:layout_constraintStart_toStartOf="@id/storeItemName"
         app:layout_constraintTop_toBottomOf="@id/storeItemName" />
 
@@ -111,7 +111,7 @@
         android:fontFamily="@font/spoqahansansregular"
         android:includeFontPadding="false"
         android:textColor="@color/gray300"
-        android:textSize="12sp"
+        android:textSize="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/imageView15"
         app:layout_constraintStart_toEndOf="@id/imageView15"
         app:layout_constraintTop_toTopOf="@id/imageView15" />
@@ -134,7 +134,7 @@
         android:fontFamily="@font/spoqahansansregular"
         android:includeFontPadding="false"
         android:textColor="@color/gray300"
-        android:textSize="12sp"
+        android:textSize="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/imageView16"
         app:layout_constraintStart_toEndOf="@id/imageView16"
         app:layout_constraintTop_toTopOf="@id/imageView15" />

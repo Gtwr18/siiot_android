@@ -19,7 +19,7 @@
             android:includeFontPadding="false"
             android:text="상품의 상태는 어떤가요?\n사용감이 있는 상품은 안돼요"
             android:textColor="@color/gray700"
-            android:textSize="24sp"
+            android:textSize="24dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -44,7 +44,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="미개봉"
                 android:textColor="@color/actionBlue"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -56,7 +56,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text="으로 포장된 상품이에요"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/textView18"
                 app:layout_constraintStart_toEndOf="@+id/textView18"
                 app:layout_constraintTop_toTopOf="@+id/textView18" />
@@ -92,7 +92,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="시험착용"
                 android:textColor="@color/actionBlue"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/textView22"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -104,7 +104,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text="만 해봤어요"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/textView20"
                 app:layout_constraintStart_toEndOf="@+id/textView20"
                 app:layout_constraintTop_toTopOf="@+id/textView20" />
@@ -127,7 +127,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text="집에서 "
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -154,7 +154,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="한두번 착용"
                 android:textColor="@color/actionBlue"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -166,7 +166,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:text=" 후 외출 경험이 있어요"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/textView23"
                 app:layout_constraintStart_toEndOf="@+id/textView23"
                 app:layout_constraintTop_toTopOf="@+id/textView23" />

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/chatRoomBox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="2dp"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/chatRoomThirdPartyImg"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/chatRoomItemImage"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/chatRoomUnreadCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/chatRoomItemImage"
+        app:layout_constraintEnd_toStartOf="@+id/chatRoomItemImage"
+        app:layout_constraintTop_toTopOf="@+id/chatRoomItemImage">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@color/actionBlue"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/chatRoomUnreadCountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="1dp"
+            android:fontFamily="@font/spoqahansansregular"
+            android:includeFontPadding="false"
+            android:lineSpacingExtra="0dp"
+            android:textColor="@color/white"
+            android:textSize="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/chatRoomItemName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/spoqahansansregular"
+        android:lines="1"
+        android:textColor="@color/gray600"
+        android:textSize="10dp"
+        app:layout_constraintEnd_toStartOf="@+id/chatRoomUnreadCount"
+        app:layout_constraintStart_toEndOf="@+id/chatRoomThirdPartyImg"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginEnd="8dp" />
+
+
+    <TextView
+        android:id="@+id/chatRoomLastMsg"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/spoqahansansbold"
+        android:lines="1"
+        android:textColor="@color/gray700"
+        android:textSize="12dp"
+        app:layout_constraintEnd_toStartOf="@+id/chatRoomUnreadCount"
+        app:layout_constraintStart_toEndOf="@+id/chatRoomThirdPartyImg"
+        app:layout_constraintTop_toBottomOf="@+id/chatRoomItemName"
+        app:layout_goneMarginEnd="8dp" />
+
+    <TextView
+        android:id="@+id/chatRoomThirdPartyName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/spoqahansansregular"
+        android:lines="1"
+        android:textColor="@color/gray300"
+        android:textSize="10dp"
+        app:layout_constraintStart_toEndOf="@+id/chatRoomThirdPartyImg"
+        app:layout_constraintTop_toBottomOf="@+id/chatRoomLastMsg" />
+
+    <TextView
+        android:id="@+id/chatRoomDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/spoqahansansregular"
+        android:lines="1"
+        android:textColor="@color/gray300"
+        android:textSize="10dp"
+        app:layout_constraintBottom_toBottomOf="@+id/chatRoomThirdPartyName"
+        app:layout_constraintStart_toEndOf="@+id/chatRoomThirdPartyName"
+        app:layout_constraintTop_toTopOf="@+id/chatRoomThirdPartyName" />
+</androidx.constraintlayout.widget.ConstraintLayout>

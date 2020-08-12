@@ -10,7 +10,7 @@ object Chatcore {
         //static final 이랑 동일."http://monde-dev.ap-northeast-2.elasticbeanstalk.com/"
 //    private const val baseUrl = "http://15.164.101.147:8000/"
 //    private const val baseUrl = "http://1567e764.ngrok.io/"
-    private const val baseUrl = "http://54.180.89.57:8000/"
+    private const val baseUrl = "http://13.124.198.139:8000/"
 //        private const val baseUrl = "http://3.34.169.192:8000/"
         lateinit var service : ChatService
 

@@ -19,7 +19,7 @@
             android:layout_marginStart="24dp"
             android:text="상품 링크를 첨부해주세요!\n판매에 큰 도움이 될거에요"
             android:textColor="@color/gray700"
-            android:textSize="24sp"
+            android:textSize="24dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -36,7 +36,7 @@
             android:inputType="text"
             android:textColor="@color/gray700"
             android:textColorHint="@color/gray200"
-            android:textSize="16sp"
+            android:textSize="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView27"
@@ -53,7 +53,7 @@
             android:fontFamily="@font/spoqahansansregular"
             android:shadowColor="@color/gray500"
             android:text="시옷은 현재 판매 중인 상품만을 다루고 있어요.\n링크가 내려간 상품도 업로드 가능하도록 추후 업데이트 예정이니 조금만 기다려주세요!"
-            android:textSize="14sp"
+            android:textSize="14dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
@@ -66,7 +66,7 @@
             android:fontFamily="@font/spoqahansansregular"
             android:text="상품 판매 링크가 없으면요?"
             android:textColor="@color/gray700"
-            android:textSize="14sp"
+            android:textSize="14dp"
             app:layout_constraintBottom_toTopOf="@+id/textView28"
             app:layout_constraintStart_toStartOf="@+id/textView28" />
 
@@ -78,7 +78,7 @@
             android:fontFamily="@font/spoqahansansregular"
             android:text="유효하지 않은 링크입니다."
             android:textColor="@color/alert"
-            android:textSize="16sp"
+            android:textSize="16dp"
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="@+id/checkLink"
             app:layout_constraintTop_toBottomOf="@+id/checkLink" />

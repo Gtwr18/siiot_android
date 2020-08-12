@@ -14,7 +14,7 @@
         android:fontFamily="@font/spoqahansansbold"
         android:text="로그인이 필요한 서비스입니다."
         android:textColor="@color/gray700"
-        android:textSize="18sp"
+        android:textSize="18dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -55,7 +55,7 @@
             android:paddingBottom="20dp"
             android:text="안할래요"
             android:textColor="@color/white"
-            android:textSize="16sp" />
+            android:textSize="16dp" />
 
         <TextView
             android:id="@+id/loginBottomsheetAgree"
@@ -73,6 +73,6 @@
             android:paddingBottom="20dp"
             android:text="로그인할래요"
             android:textColor="@color/white"
-            android:textSize="16sp" />
+            android:textSize="16dp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

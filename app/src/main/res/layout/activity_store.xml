@@ -48,7 +48,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:textColor="@color/gray700"
-                    android:textSize="16sp"
+                    android:textSize="16dp"
                     app:layout_constraintStart_toEndOf="@+id/storeProfile"
                     app:layout_constraintTop_toTopOf="@+id/storeProfile" />
 
@@ -103,7 +103,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:scrollbarSize="12sp"
+                    android:scrollbarSize="12dp"
                     app:layout_constraintBottom_toBottomOf="@+id/storeStar5"
                     app:layout_constraintStart_toEndOf="@+id/storeStar5"
                     app:layout_constraintTop_toTopOf="@+id/storeStar5" />

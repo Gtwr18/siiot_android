@@ -7,7 +7,7 @@
         android:layout_height="match_parent"
         android:layout_marginStart="20dp"
         android:fontFamily="@font/spoqahansansbold"
-        android:textSize="14sp"
+        android:textSize="14dp"
         android:textColor="@color/gray700"
         android:id="@+id/searchDevider"
         android:layout_marginTop="16dp"/>

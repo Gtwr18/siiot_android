@@ -25,7 +25,7 @@
                 android:layout_gravity="start|center_vertical"
                 android:includeFontPadding="false"
                 android:text="찜한 상품"
-                android:textSize="14sp" />
+                android:textSize="14dp" />
 
             <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:id="@+id/favoriteEditBtn"
@@ -39,7 +39,7 @@
                 android:paddingEnd="8dp"
                 android:paddingBottom="8dp"
                 android:text="편집"
-                android:textSize="14sp" />
+                android:textSize="14dp" />
 
             <com.mondeique.siiot.Util.CustomView.MediumFontTextViewActionBlue
                 android:id="@+id/favoriteEditCompleteBtn"
@@ -53,7 +53,7 @@
                 android:paddingEnd="8dp"
                 android:paddingBottom="8dp"
                 android:text="완료"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:visibility="gone" />
         </androidx.appcompat.widget.Toolbar>
     </com.google.android.material.appbar.AppBarLayout>
@@ -92,7 +92,7 @@
                 android:layout_marginTop="24dp"
                 android:text="아직 찜한 상품이 없어요"
                 android:textColor="@color/gray300"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintEnd_toEndOf="@+id/favoriteMidBox"
                 app:layout_constraintStart_toStartOf="@+id/favoriteMidBox"
                 app:layout_constraintTop_toBottomOf="@id/imageView4" />

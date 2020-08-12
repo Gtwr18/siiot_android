@@ -60,10 +60,15 @@ class MainRecyclerViewAdapter (itemList : ArrayList<MainProductClass>) : Recycle
         var tempData = mData[position]
         if(tempData.hasReceipt){
             holder.isReceipt.visibility = View.VISIBLE
+        }else{
+            holder.isReceipt.visibility = View.GONE
         }
         if (tempData.sold){
             holder.soldBackground.visibility = View.VISIBLE
             holder.soldText.visibility = View.VISIBLE
+        }else{
+            holder.soldBackground.visibility = View.GONE
+            holder.soldText.visibility = View.GONE
         }
         var layoutP = holder.img.layoutParams as ConstraintLayout.LayoutParams
         layoutP.width = (parentWidth * 0.433).toInt()

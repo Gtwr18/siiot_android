@@ -305,6 +305,65 @@ data class PayFormRootObject(
     @SerializedName("address") val address : PayFormAddressClass
 )
 
+data class WalletItemClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("status") val status : Int,
+    @SerializedName("thumbnail_image_url") val thumbnailImageUrl: String,
+    @SerializedName("amount") val amount : Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("age") val age : String,
+    @SerializedName("buyer_nickname") val buyerNickname : String,
+    @SerializedName("scheduled_date") val scheduledDate : String,
+    @SerializedName("settled_date") val settledDate : String?
+)
+
+data class WalletSimpleAccount(
+    @SerializedName("id") val id : Int,
+    @SerializedName("accounts") val accounts : String
+)
+
+data class ChatRoomProduct(
+    @SerializedName("id") val id : Int,
+    @SerializedName("name") val name : String,
+    @SerializedName("price") val price : Int,
+    @SerializedName("image_url") val imageUrl : String
+)
+
+data class ChatRoomUserClass(
+    @SerializedName("id") val id : Int,
+    @SerializedName("nickname") val name: String,
+    @SerializedName("profile_image_url") val profileImg: String
+)
+
+data class ChatRoomItem(
+    @SerializedName("id") val id : Int,
+    @SerializedName("product") val product : ChatRoomProduct,
+    @SerializedName("deal") val dealId : Int?,
+    @SerializedName("buyer") val buyer : ChatRoomUserClass,
+    @SerializedName("seller") val seller : ChatRoomUserClass,
+    @SerializedName("unread_count") val unreadCount : Int,
+    @SerializedName("updated_at") val updatedAt : String,
+    @SerializedName("last_message") val lastMsg : String
+)
+
+data class ChatRoomId(
+    @SerializedName("room_id") val chatRoomId : Int
+)
+
+data class ChatMsgClass(
+    @SerializedName("message_type") val type : Int,
+    @SerializedName("text") val text : String,
+    @SerializedName("created_at") val createdAt: String,
+    @SerializedName("message_image_url") val messageImageUrl : String?,
+    @SerializedName("owner") val owner : Int
+)
+
+data class ChatMsgRootObject(
+    @SerializedName("count") val count : Int,
+    @SerializedName("next") val nextPageNum : Int?,
+    @SerializedName("results") val results : ArrayList<ChatMsgClass>
+)
+
 
 
 

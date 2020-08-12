@@ -25,7 +25,7 @@
             android:layout_marginStart="24dp"
             android:layout_marginTop="16dp"
             android:text="원하는 닉네임이 있으신가요?"
-            android:textSize="24sp"
+            android:textSize="24dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -44,7 +44,7 @@
             android:maxLength="14"
             android:textColor="@color/gray700"
             android:textColorHint="@color/gray200"
-            android:textSize="18sp"
+            android:textSize="18dp"
             app:layout_constraintEnd_toStartOf="@+id/setNickNameRandom"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView26"
@@ -63,7 +63,7 @@
             android:paddingBottom="12dp"
             android:text="다른거 추천!"
             android:textColor="@color/actionBlue"
-            android:textSize="14sp"
+            android:textSize="14dp"
             app:layout_constraintBottom_toBottomOf="@+id/setNickNameEditText"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/setNickNameEditText" />
@@ -89,7 +89,7 @@
             android:fontFamily="@font/spoqahansansregular"
             android:text="닉네임은 한글/영어/숫자 최소 2자에서 최대 14자입니다.\n공백/특수문자는 사용하실 수 없습니다."
             android:textColor="@color/gray300"
-            android:textSize="12sp"
+            android:textSize="12dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/setNickNameAlert"
             app:layout_goneMarginTop="16dp" />

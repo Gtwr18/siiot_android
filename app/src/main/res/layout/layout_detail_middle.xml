@@ -49,7 +49,7 @@
                 android:paddingBottom="4dp"
                 android:text="x%"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="@+id/detailProductPrice"
                 app:layout_constraintStart_toStartOf="parent"
@@ -81,7 +81,7 @@
                     android:paddingBottom="4dp"
                     android:text="구매인증"
                     android:textColor="@color/actionBlue"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:visibility="gone" />
 
                 <TextView
@@ -100,7 +100,7 @@
                     android:paddingBottom="7dp"
                     android:text="무료배송"
                     android:textColor="@color/actionBlue"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -116,7 +116,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:maxLines="1"
                 android:textColor="@color/gray700"
-                android:textSize="18sp"
+                android:textSize="18dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/detailMarkBox"
@@ -133,7 +133,7 @@
                 android:includeFontPadding="false"
                 android:text="원"
                 android:textColor="@color/gray700"
-                android:textSize="24sp"
+                android:textSize="24dp"
                 app:layout_constraintStart_toEndOf="@+id/detailDicountRate"
                 app:layout_constraintTop_toBottomOf="@+id/detailProductName"
                 app:layout_goneMarginStart="20dp"
@@ -146,7 +146,7 @@
                 android:layout_marginStart="12dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray300"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/detailProductPrice"
                 app:layout_constraintStart_toEndOf="@+id/detailProductPrice"
                 app:layout_constraintTop_toTopOf="@+id/detailProductPrice" />
@@ -167,7 +167,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="2dp"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray400"
                 app:layout_constraintBottom_toBottomOf="@id/imageView11"
@@ -179,7 +179,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="2dp"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:fontFamily="@font/spoqahansansregular"
                 android:textColor="@color/gray400"
                 app:layout_constraintBottom_toBottomOf="@+id/imageView13"
@@ -204,7 +204,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/gray400"
                 android:fontFamily="@font/spoqahansansregular"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/imageView12"
                 app:layout_constraintStart_toEndOf="@id/imageView12"
                 app:layout_constraintTop_toTopOf="@id/imageView12" />
@@ -217,7 +217,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:includeFontPadding="false"
                 android:textColor="@color/gray400"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="@+id/detailDicountRate"
                 app:layout_constraintTop_toBottomOf="@+id/detailProductPrice"
                 app:layout_goneMarginStart="20dp" />
@@ -247,7 +247,7 @@
                 android:gravity="center"
                 android:text="판매자 설명"
                 android:textColor="@color/gray700"
-                android:textSize="16sp" />
+                android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/detailDescription"
@@ -259,7 +259,7 @@
                 android:fontFamily="@font/spoqahansansregular"
                 android:gravity="center_horizontal"
                 android:textColor="@color/gray700"
-                android:textSize="14sp" />
+                android:textSize="14dp" />
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
@@ -285,7 +285,7 @@
                 android:includeFontPadding="false"
                 android:text="실제 상품 링크를 통해 자세한 정보를 알아보세요!"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintEnd_toEndOf="@+id/detailMallImage"
                 app:layout_constraintStart_toStartOf="@+id/detailMallImage"
                 app:layout_constraintTop_toBottomOf="@+id/detailMallName"
@@ -308,7 +308,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text=""
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintEnd_toEndOf="@+id/detailMallImage"
                 app:layout_constraintHorizontal_bias="0.482"
                 app:layout_constraintStart_toStartOf="@+id/detailMallImage"
@@ -327,7 +327,7 @@
                 android:paddingBottom="12dp"
                 android:text="상품 링크 보러가기"
                 android:textColor="@color/actionBlue"
-                android:textSize="12sp"
+                android:textSize="12dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -350,14 +350,14 @@
                 android:includeFontPadding="false"
                 android:text="카테고리"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
             <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/gray300_roundcorner_40_stroke"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 android:textColor="@color/gray700"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
@@ -377,7 +377,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="색상 / 사이즈"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintStart_toStartOf="@+id/textview39"
                 app:layout_constraintTop_toBottomOf="@+id/textview39" />
 
@@ -408,7 +408,7 @@
                     android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:textColor="@color/gray700"
-                    android:textSize="16sp" />
+                    android:textSize="16dp" />
             </LinearLayout>
 
             <TextView
@@ -421,7 +421,7 @@
                 android:includeFontPadding="false"
                 android:text="착용상태"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/textView36"
                 app:layout_constraintTop_toBottomOf="@+id/textView36" />
@@ -437,7 +437,7 @@
                 android:paddingEnd="24dp"
                 android:paddingBottom="8dp"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/linearLayout3"
                 app:layout_constraintStart_toEndOf="@+id/linearLayout3"
                 app:layout_constraintTop_toTopOf="@+id/linearLayout3" />
@@ -451,14 +451,14 @@
                 android:includeFontPadding="false"
                 android:text="구매시기"
                 android:textColor="@color/gray700"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintStart_toStartOf="@+id/textView34"
                 app:layout_constraintTop_toBottomOf="@+id/textView34" />
             <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/gray300_roundcorner_40_stroke"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 android:textColor="@color/gray700"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
@@ -473,7 +473,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/gray300_roundcorner_40_stroke"
-                android:textSize="16sp"
+                android:textSize="16dp"
                 android:textColor="@color/gray700"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
@@ -509,7 +509,7 @@
                     android:includeFontPadding="false"
                     android:text="이 상품에 대해 궁금해요"
                     android:textColor="@color/gray700"
-                    android:textSize="18sp"
+                    android:textSize="18dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -521,7 +521,7 @@
                     android:layout_marginEnd="20dp"
                     android:text="전체보기"
                     android:textColor="@color/actionBlue"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     app:layout_constraintBottom_toBottomOf="@id/textView33"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/textView33" />
@@ -548,7 +548,7 @@
                     android:fontFamily="@font/spoqahansansbold"
                     android:includeFontPadding="false"
                     android:textColor="@color/gray700"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     app:layout_constraintStart_toEndOf="@id/detailQuestionImg"
                     app:layout_constraintTop_toTopOf="@id/detailQuestionImg" />
 
@@ -560,7 +560,7 @@
                     android:fontFamily="@font/spoqahansansregular"
                     android:includeFontPadding="false"
                     android:textColor="@color/gray400"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     app:layout_constraintStart_toStartOf="@id/detailQuestionName"
                     app:layout_constraintTop_toBottomOf="@id/detailQuestionName" />
 
@@ -603,7 +603,7 @@
                     android:fontFamily="@font/spoqahansansbold"
                     android:includeFontPadding="false"
                     android:textColor="@color/gray700"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     app:layout_constraintStart_toEndOf="@id/detailAnswerImg"
                     app:layout_constraintTop_toTopOf="@id/detailAnswerImg" />
 
@@ -615,7 +615,7 @@
                     android:fontFamily="@font/spoqahansansregular"
                     android:includeFontPadding="false"
                     android:textColor="@color/gray400"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     app:layout_constraintStart_toStartOf="@id/detailAnswerName"
                     app:layout_constraintTop_toBottomOf="@id/detailAnswerName" />
 
@@ -656,7 +656,7 @@
                 android:layout_marginTop="16dp"
                 android:includeFontPadding="false"
                 android:text=""
-                android:textSize="16sp"
+                android:textSize="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/detailSellerImg" />
@@ -709,7 +709,7 @@
                     android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:text="0.0"
-                    android:textSize="12sp" />
+                    android:textSize="12dp" />
             </LinearLayout>
 
             <TextView
@@ -721,7 +721,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:text="배송비"
                 android:textColor="@color/gray700"
-                android:textSize="18sp"
+                android:textSize="18dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/detailSellerRank" />
 
@@ -734,7 +734,7 @@
                 android:includeFontPadding="false"
                 android:text="기본 배송료"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/detailDeliveryCharge"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@id/detailDeliveryCharge" />
@@ -748,7 +748,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:includeFontPadding="false"
                 android:textColor="@color/gray700"
-                android:textSize="18sp"
+                android:textSize="18dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textView40" />
 
@@ -772,7 +772,7 @@
                 android:includeFontPadding="false"
                 android:text="도서산간"
                 android:textColor="@color/gray700"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintBottom_toBottomOf="@id/detailDeliveryChargeMountain"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@id/detailDeliveryChargeMountain" />
@@ -787,7 +787,7 @@
                 android:fontFamily="@font/spoqahansansbold"
                 android:includeFontPadding="false"
                 android:textColor="@color/gray700"
-                android:textSize="18sp"
+                android:textSize="18dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/detailDeliveryCharge" />

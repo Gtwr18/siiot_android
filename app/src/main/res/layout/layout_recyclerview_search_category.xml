@@ -26,7 +26,7 @@
         android:fontFamily="@font/spoqahansansregular"
         android:includeFontPadding="false"
         android:textColor="@color/gray700"
-        android:textSize="14sp"
+        android:textSize="14dp"
         app:layout_constraintBottom_toBottomOf="@id/searchCategoryImg"
         app:layout_constraintStart_toEndOf="@id/searchCategoryImg"
         app:layout_constraintTop_toTopOf="@id/searchCategoryImg" />

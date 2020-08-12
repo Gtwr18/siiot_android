@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Mypage.Wallet.WalletEditBankAccountActivity">
+    <com.mondeique.siiot.Util.CustomView.CustomTopTabBack
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/walletEditTop"/>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/walletEditTop">
+        <include layout="@layout/fragment_upload_presigned_register"/>
+    </FrameLayout>
+</RelativeLayout>

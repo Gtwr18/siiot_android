@@ -32,7 +32,7 @@
                 android:includeFontPadding="false"
                 android:text="인증 코드 입력"
                 android:textColor="@color/gray700"
-                android:textSize="24sp"
+                android:textSize="24dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -47,7 +47,7 @@
                 android:text="코드 재전송"
                 android:clickable="false"
                 android:textColor="@color/gray300"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -118,7 +118,7 @@
                 android:text="인증 코드가 일치하지 않습니다"
                 android:visibility="gone"
                 android:textColor="@color/alert"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
         </androidx.constraintlayout.widget.ConstraintLayout>

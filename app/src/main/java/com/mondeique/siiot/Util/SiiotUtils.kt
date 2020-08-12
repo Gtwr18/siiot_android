@@ -97,7 +97,7 @@ object SiiotUtils{
         return DecimalFormat("###,###").format(price).toString() + "원"
     }
 
-    fun setResultTrue(context: Activity){
+    fun setResultTrue(context: Activity,extras: Bundle.() -> Unit = {}){
         val intent = Intent()
         intent.putExtra("isChanged", true)
         context.setResult(Activity.RESULT_OK, intent)

@@ -19,7 +19,7 @@
             android:layout_marginStart="24dp"
             android:text="입금 받을 계좌번호를\n입력하여 주세요"
             android:textColor="@color/gray700"
-            android:textSize="24sp"
+            android:textSize="24dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -32,7 +32,7 @@
             android:fontFamily="@font/spoqahansansregular"
             android:text="상품이 판매되었을 때, 입금 될 계좌번호를\n입력하여 주세요"
             android:textColor="@color/gray700"
-            android:textSize="14sp"
+            android:textSize="14dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView30" />
 
@@ -62,7 +62,7 @@
             android:paddingEnd="16dp"
             android:textColor="@color/gray700"
             android:textColorHint="@color/gray300"
-            android:textSize="14sp"
+            android:textSize="14dp"
             android:theme="@style/EditTextStyle"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -84,7 +84,7 @@
             android:paddingEnd="16dp"
             android:textColor="@color/gray700"
             android:textColorHint="@color/gray300"
-            android:textSize="14sp"
+            android:textSize="14dp"
             android:theme="@style/EditTextStyle"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

@@ -88,13 +88,13 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:text="상품명"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:textColor="@color/gray700"
                 android:includeFontPadding="false"/>
             <EditText
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:hint="이름을 입력해주세요"
                 android:inputType="text"
                 android:theme="@style/EditTextStyle"
@@ -120,14 +120,14 @@
                     android:layout_marginBottom="8dp"
                     android:layout_marginStart="20dp"
                     android:text="판매가격"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:id="@+id/textView32"
                     android:textColor="@color/gray700"
                     android:includeFontPadding="false"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:textColor="@color/gray400"
                     android:fontFamily="@font/spoqahansansregular"
                     android:includeFontPadding="false"
@@ -151,7 +151,7 @@
                 android:paddingTop="16dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="16dp"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:theme="@style/EditTextStyle" />
             <com.mondeique.siiot.Util.CustomView.MediumFontTextView
                 android:layout_width="match_parent"
@@ -161,7 +161,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
                 android:text="구매시기"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:textColor="@color/gray700"
                 android:includeFontPadding="false"/>
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -182,7 +182,7 @@
                     android:maxLength="4"
                     android:paddingTop="16dp"
                     android:paddingBottom="16dp"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:theme="@style/EditTextStyle"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -212,7 +212,7 @@
                     android:maxLength="2"
                     android:paddingTop="16dp"
                     android:paddingBottom="16dp"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:theme="@style/EditTextStyle"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/textview32"
@@ -239,7 +239,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
                 android:text="추가 정보"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:textColor="@color/gray700"
                 android:includeFontPadding="false"/>
             <com.mondeique.siiot.Util.CustomView.CustomPickerBtn
@@ -270,7 +270,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
                 android:text="추가 설명 (선택사항)"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:textColor="@color/gray700"
                 android:includeFontPadding="false"/>
 
@@ -288,7 +288,7 @@
                 android:paddingTop="16dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="16dp"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:theme="@style/EditTextStyle" />
 
             <com.mondeique.siiot.Util.CustomView.MediumFontTextView
@@ -298,7 +298,7 @@
                 android:paddingEnd="20dp"
                 android:layout_marginTop="56dp"
                 android:text="배송비 포함 여부"
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:textColor="@color/gray700"
                 android:includeFontPadding="false"/>
             <TextView
@@ -310,7 +310,7 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:text="시옷의 기본 배송비는 일반 3000원, 도서산간 5000원으로 설정되어 있습니다. 배송비는 마이페이지에서 수정 가능합니다."
-                android:textSize="14sp"
+                android:textSize="14dp"
                 android:textColor="@color/gray700"
                 android:includeFontPadding="false"/>
             <LinearLayout
@@ -325,7 +325,7 @@
                     android:layout_height="wrap_content"
                     android:text="배송비 포함된 가격"
                     android:layout_weight="1"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:textColor="@color/actionBlue"
                     android:background="@drawable/actionblue_roundcorner_5_stroke"
                     android:includeFontPadding="false"
@@ -341,7 +341,7 @@
                     android:layout_height="wrap_content"
                     android:text="배송비 미포함 가격"
                     android:layout_weight="1"
-                    android:textSize="14sp"
+                    android:textSize="14dp"
                     android:textColor="@color/gray300"
                     android:background="@drawable/gray200_roundcorner_stroke"
                     android:includeFontPadding="false"
