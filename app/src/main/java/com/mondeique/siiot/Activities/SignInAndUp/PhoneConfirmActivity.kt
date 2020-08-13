@@ -65,6 +65,7 @@ class PhoneConfirmActivity : AppCompatActivity() {
             HttpCore.service.sendSMS(phone).enqueue(object : retrofit2.Callback<TempKeyClass>{
                 override fun onFailure(call: Call<TempKeyClass>, t: Throwable) {
                     t.printStackTrace()
+                    phoneConfirmGetMsg.isClickable = true
                 }
 
                 override fun onResponse(call: Call<TempKeyClass>, response: Response<TempKeyClass>) {

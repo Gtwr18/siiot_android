@@ -47,12 +47,12 @@ class DetailOwnerActivity : AppCompatActivity() {
         if(event?.action == KeyEvent.ACTION_DOWN){
             when(keyCode){
                 KeyEvent.KEYCODE_BACK->{
-                        if(isChanged){
-                            val intent = Intent()
-                            intent.putExtra("isChanged", isChanged)
-                            setResult(Activity.RESULT_OK, intent)
-                        }
-                        finish()
+                    if(isChanged){
+                        val intent = Intent()
+                        intent.putExtra("isChanged", isChanged)
+                        setResult(Activity.RESULT_OK, intent)
+                    }
+                    finish()
                     return true
                 }
             }
@@ -265,6 +265,7 @@ class DetailOwnerActivity : AppCompatActivity() {
                         detailDeliveryChargeMountain.text = SiiotUtils.changePriceFormat(data.deliveryPolicy.mountain)
 
                         detailOwnerSubmitBtn.setOnClickListener {
+                            it.isClickable = false
                             var imageList = arrayListOf<String>()
                             for(j in 0 until data.images.size){
                                 imageList.add(data.images[j].image)
@@ -305,7 +306,6 @@ class DetailOwnerActivity : AppCompatActivity() {
                                 it.isClickable = true
                             }
                         }
-
                         detailOwnerTopTab.inflateMenu(R.menu.detail_owner_menu)
                         if(data.sold){
                             detailOwnerTopTab.menu.findItem(R.id.sold).title = "판매중으로 바꾸기"
@@ -358,7 +358,6 @@ class DetailOwnerActivity : AppCompatActivity() {
                                         ) {
                                             if(response.isSuccessful){
                                                 isChanged = true
-                                                data.sold = !data.sold
                                                 if(data.sold){
                                                     SiiotUtils.makeToast(this@DetailOwnerActivity, "상품 판매상태가 정상적으로 변경되었습니다.")
                                                     detailOwnerSubmitBtn.apply {
@@ -376,6 +375,7 @@ class DetailOwnerActivity : AppCompatActivity() {
                                                         item.title = "판매완료로 바꾸기"
                                                     }
                                                 }
+                                                data.sold = !data.sold
                                             }else{
                                                 SiiotUtils.makeToast(this@DetailOwnerActivity, "상품 판매상태를 수정할 수 없습니다.")
                                             }

@@ -64,6 +64,7 @@ class UploadPresignedCheckLink : Fragment() {
         })
 
         submitBtn.setOnClickListener {
+            it.isClickable = false
             showLoadingPageListener!!.showLoadingPage()
             var data = JsonObject()
             var productUrl = linkText.text.toString()
@@ -72,20 +73,22 @@ class UploadPresignedCheckLink : Fragment() {
             HttpCore.service.checkUrlValid(data).enqueue(object : retrofit2.Callback<Unit>{
                 override fun onFailure(call: Call<Unit>, t: Throwable) {
                     t.printStackTrace()
+                    it.isClickable = true
                 }
 
                 override fun onResponse(call: Call<Unit>, response: Response<Unit>) {
                     if(response.code() == 200){
-                        listener!!.onLinkValidEvent(linkText.text.toString())
+                        listener!!.onLinkValidEvent(linkText.text.toString(), it)
                     }else if(response.code() == 204){
                         alertMsg.visibility = View.VISIBLE
                         hideLoadingPageListener!!.hideLoadingPage()
+                        it.isClickable = true
                     }else{
                         alertMsg.visibility = View.VISIBLE
                         hideLoadingPageListener!!.hideLoadingPage()
+                        it.isClickable = true
                     }
                 }
-
             })
         }
 
@@ -94,7 +97,7 @@ class UploadPresignedCheckLink : Fragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-            listener = context as OnLinkValidEvent
+        listener = context as OnLinkValidEvent
         showLoadingPageListener = context as ShowLoadingPage
         hideLoadingPageListener = context as HideLoadingPage
     }
@@ -106,7 +109,7 @@ class UploadPresignedCheckLink : Fragment() {
         hideLoadingPageListener = null
     }
     interface OnLinkValidEvent {
-        fun onLinkValidEvent(url: String)
+        fun onLinkValidEvent(url: String, btn : View)
     }
     interface HideLoadingPage{
         fun hideLoadingPage()

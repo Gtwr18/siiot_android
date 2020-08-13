@@ -50,7 +50,7 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
         checkLinkLoading.visibility = View.VISIBLE
     }
 
-    override fun onLinkValidEvent(url: String) {
+    override fun onLinkValidEvent(url: String, btn : View) {
 
         SiiotUtils.setSiiotActionWithString(this, "upload_4_try_check_link", null)
 
@@ -77,9 +77,10 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
                         }
                     }
                     SiiotUtils.setSiiotActionWithString(this@UploadPresignedActivity, "upload_4_check_link_failed", null)
-                    SiiotUtils.makeToast(this@UploadPresignedActivity, "데이터를 불러오지 못했어요! 다음에는 꼭 채워드릴게요")
+//                    SiiotUtils.makeToast(this@UploadPresignedActivity, "데이터를 불러오지 못했어요! 다음에는 꼭 채워드릴게요")
                     (this@UploadPresignedActivity as UploadPresignedCheckLink.HideLoadingPage).hideLoadingPage()
                 }
+                btn.isClickable = true
             }
 
             override fun onResponse(
@@ -114,6 +115,7 @@ class UploadPresignedActivity : AppCompatActivity(), UploadPresignedCondition.On
                     SiiotUtils.makeToast(this@UploadPresignedActivity, "Bad request..")
                 }
                 (this@UploadPresignedActivity as UploadPresignedCheckLink.HideLoadingPage).hideLoadingPage()
+                btn.isClickable = true
             }
         })
 

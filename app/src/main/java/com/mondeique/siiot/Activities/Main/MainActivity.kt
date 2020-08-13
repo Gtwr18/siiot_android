@@ -1,6 +1,7 @@
 package com.mondeique.siiot.Activities.Main
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
@@ -162,15 +163,24 @@ class MainActivity : AppCompatActivity() {
                         response: Response<MainRootObject>
                     ) {
                         if(response.isSuccessful){
-                            val tempData = response.body()!!.results
+                            itemList = response.body()!!.results
                             nextPageNum = response.body()!!.next
-                            itemList.clear()
-                            if(tempData.size != 0){
-                                for(i in 0 until tempData.size){
-                                    itemList.add(tempData[i])
+                            mAdapter = MainRecyclerViewAdapter(itemList)
+                            mAdapter.setOnMainItemClick(object : MainRecyclerViewAdapter.OnMainItemClick{
+                                override fun onMainItemClick(pos: Int) {
+                                    if(itemList[pos].isOwner){
+                                        SiiotUtils.openActivity(this@MainActivity, DetailOwnerActivity::class.java){
+                                            putInt("id", itemList[pos].id)
+                                        }
+                                    }else{
+                                        SiiotUtils.openActivity(this@MainActivity, DetailActivity::class.java){
+                                            putInt("id", itemList[pos].id)
+                                        }
+                                    }
                                 }
-                                mainRecyclerView.adapter!!.notifyDataSetChanged()
-                            }
+                            })
+
+                            mainRecyclerView.adapter = mAdapter
                             mainSwipeRefreshLayout.isRefreshing = false
                         }
                     }
@@ -214,6 +224,12 @@ class MainActivity : AppCompatActivity() {
                         .load(response.body()!![0].imageUrl)
                         .override(resources.displayMetrics.widthPixels)
                         .into(mainBanner)
+                    mainBanner.setOnClickListener {
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        val uri = Uri.parse("https://forms.gle/t3XGw5wDudbUmzbb6")
+                        intent.data = uri
+                        startActivity(intent)
+                    }
                 }
             }
         })
